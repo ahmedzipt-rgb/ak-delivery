@@ -6645,6 +6645,24 @@ body #overlay > .drawer{width:min(900px,calc(100vw - 210px))!important;max-width
 }
 </style>
 
+
+/* v248: فرض عمودين متجاورين لحقول معلومات الطلب، مع تجاوز قواعد التنسيق الأقدم */
+#overlay > .drawer .detailInfoColumn #detail > .info{
+ display:grid!important;
+ grid-template-columns:minmax(58px,.32fr) minmax(0,1fr) minmax(58px,.32fr) minmax(0,1fr)!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ gap:8px 10px!important;align-items:start!important;
+}
+#overlay > .drawer .detailInfoColumn #detail > .info > b,
+#overlay > .drawer .detailInfoColumn #detail > .info > span{
+ min-width:0!important;width:auto!important;max-width:none!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:760px){
+ #overlay > .drawer .detailInfoColumn #detail > .info{
+  grid-template-columns:minmax(48px,.30fr) minmax(0,1fr) minmax(48px,.30fr) minmax(0,1fr)!important;
+  gap:6px 7px!important;font-size:10px!important;line-height:1.35!important;
+ }
+}
 </body></html>`;
  let blob=new Blob(['\ufeff',html],{type:'application/vnd.ms-excel;charset=utf-8'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);
