@@ -10875,27 +10875,38 @@ try{document.documentElement.dataset.build='236';const h=document.querySelector(
 })();
 </script>
 
-<style id="ak-detail-close-floating-v240">
-/* v240: تثبيت زر إغلاق التفاصيل في أسفل الشاشة، لا داخل تدفق المحتوى */
-#overlay > .drawer{padding-bottom:76px!important;}
+<style id="ak-detail-close-floating-v242">
+/* v242: زر الإغلاق واضح وثابت بمحاذاة نافذة التفاصيل */
+#overlay{z-index:9998!important;}
+#overlay > .drawer{
+  z-index:9999!important;
+  padding-bottom:82px!important;
+}
 #detailCloseFloating{
   position:fixed!important;
   right:0!important;
+  left:auto!important;
   bottom:0!important;
-  z-index:10050!important;
-  width:min(760px,100vw)!important;
-  max-width:100vw!important;
+  z-index:10000!important;
+  width:min(510px,95vw)!important;
+  max-width:95vw!important;
+  min-height:62px!important;
   margin:0!important;
-  border-radius:0!important;
-  min-height:54px!important;
-  box-shadow:0 -4px 16px rgba(0,0,0,.18)!important;
+  padding:15px 12px!important;
+  border:2px solid #075985!important;
+  border-radius:12px 12px 0 0!important;
+  background:#087eae!important;
+  color:#fff!important;
+  font-size:16px!important;
+  font-weight:900!important;
+  box-shadow:0 -5px 18px rgba(0,0,0,.28)!important;
   white-space:nowrap!important;
+  opacity:1!important;
+  visibility:visible!important;
 }
-@media (min-width:651px){
-  html[data-view-mode="desktop"] #detailCloseFloating{width:min(760px,calc(100vw - 230px))!important;}
-}
-@media (max-width:650px){
-  #detailCloseFloating{width:100vw!important;right:0!important;}
+#detailCloseFloating:active{background:#075985!important;}
+@media(max-width:650px){
+  #detailCloseFloating{width:95vw!important;right:0!important;}
 }
 </style>
 
