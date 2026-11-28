@@ -1006,7 +1006,7 @@ html[data-role="worker"] #list .ak215-owner-export{display:none!important}
 <div id="ownerDeleteBox" style="margin-top:10px"></div>
 <button id="customerChangeOwnerBtn" class=btn onclick="openCustomerTransfer()">🔄 تغيير الزبون</button>
 <button class=c onclick="statusSet('مبرمج')">برمجة</button>
-<button class=c onclick="statusSet('موعد ثابت')">📅 موعد ثابت</button></div><h3>سجل حالة التوصيل</h3><div id=history class=log></div><hr><h3>التعليقات</h3><div id=remarks class=log></div><textarea id=remark placeholder="تعليق جديد"></textarea><button class=btn onclick=remarkAdd()>إضافة تعليق</button><button id="detailCloseFloating" class="btn gr" style="display:block;width:100%;margin-top:18px;padding:12px;font-weight:800" onclick="closeDrawer()">✕ إغلاق تفاصيل الطلب</button></div></div>
+<button class=c onclick="statusSet('موعد ثابت')">📅 موعد ثابت</button></div><div id=history class=log></div><hr><h3>التعليقات</h3><div id=remarks class=log></div><textarea id=remark placeholder="تعليق جديد"></textarea><button class=btn onclick=remarkAdd()>إضافة تعليق</button><button id="detailCloseFloating" class="btn gr" style="display:block;width:100%;margin-top:18px;padding:12px;font-weight:800" onclick="closeDrawer()">✕ إغلاق تفاصيل الطلب</button></div></div>
 <script>
 let appBootReady=false;
 let ownerMode=false,ownerTapCount=0,ownerTapTimer=null;
@@ -4978,7 +4978,7 @@ function openOrder(id){
  ${Array.isArray(o.customerTransfers)&&o.customerTransfers.length?`<b>آخر تحويل</b><span>${htmlEscape(o.customerTransfers[o.customerTransfers.length-1].label||'')}</span>`:''}
  ${(db.customerChangeRequests||[]).some(r=>!r.deletedAt&&String(r.orderId)===String(o.id)&&r.status==='pending')?`<b>تغيير الزبون</b><span class="badge">بانتظار استقبال الموزع</span>`:''}
  </div>
- <h3 style="margin-top:14px">المراحل التي مر بها الطلب</h3>
+ 
  ${orderLifecycleSummary(o)}`;
  history.innerHTML=orderLifecycleEntries(o).map(h=>`<div><b>${htmlEscape(h.time)}</b> : ${htmlEscape(h.text)}</div>`).join('')||'لا يوجد سجل';
  remarks.innerHTML=(o.remarks||[]).slice().reverse().map(r=>`<div><b>${r.time}</b> : ${r.text}</div>`).join('')||'لا توجد تعليقات';
