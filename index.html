@@ -5001,6 +5001,46 @@ function openOrder(id){
  }
  if(document.getElementById('editBox'))editBox.style.display='none';
  if(document.getElementById('customerTransferBox'))customerTransferBox.style.display='none';
+
+ // v245: تقسيم نافذة تفاصيل الطلب إلى معلومات وإجراءات دون تغيير وظائف الأزرار.
+ (function(){
+   const drawer=document.querySelector('#overlay > .drawer');
+   if(!drawer)return;
+   let layout=drawer.querySelector(':scope > .detailSplitLayout');
+   if(!layout){
+     layout=document.createElement('div');
+     layout.className='detailSplitLayout';
+     const info=document.createElement('section');info.className='detailInfoColumn';
+     const actions=document.createElement('section');actions.className='detailActionsColumn';
+     layout.append(info,actions);
+     const close=document.getElementById('detailCloseFloating');
+     const nodes=[
+       document.getElementById('detail'),
+       document.getElementById('ownerActions'),
+       document.getElementById('ownerAssignBox'),
+       document.getElementById('editBox'),
+       document.getElementById('customerTransferBox'),
+       drawer.querySelector(':scope > .actions'),
+       document.getElementById('history'),
+       drawer.querySelector(':scope > hr'),
+       drawer.querySelector(':scope > h3'),
+       document.getElementById('remarks'),
+       document.getElementById('remark'),
+       drawer.querySelector('button[onclick="remarkAdd()"]')
+     ];
+     nodes.forEach(node=>{
+       if(!node)return;
+       if(node.id==='detail'||node.id==='history'||node.id==='remarks'||node.id==='remark'||
+          node.tagName==='HR'||(node.tagName==='H3'&&node.textContent.includes('التعليقات'))||
+          (node.tagName==='BUTTON'&&node.getAttribute('onclick')==='remarkAdd()')){
+         info.appendChild(node);
+       }else actions.appendChild(node);
+     });
+     if(close)close.remove();
+     drawer.insertBefore(layout,close||drawer.lastChild);
+     if(close)drawer.appendChild(close);
+   }
+ })();
  overlay.style.display='block';
 }
 function closeDrawer(){overlay.style.display='none';current=null}
@@ -6567,6 +6607,25 @@ function exportExcel(){
   padding:12px!important;
   font-weight:800!important;
   box-shadow:0 -6px 12px rgba(0,0,0,.08)!important;
+}
+</style>
+
+
+<style id="ak-detail-split-v245">
+/* v245: عمود للمعلومات وعمود للإجراءات داخل نافذة تفاصيل الطلب فقط */
+#overlay > .drawer{width:min(900px,calc(100vw - 210px))!important;max-width:calc(100vw - 210px)!important}
+.detailSplitLayout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:12px;align-items:start;direction:rtl}
+.detailInfoColumn,.detailActionsColumn{min-width:0;background:#fff;border:1px solid #e0e5e9;border-radius:9px;padding:10px}
+.detailInfoColumn{grid-column:1;grid-row:1}
+.detailActionsColumn{grid-column:2;grid-row:1}
+.detailActionsColumn>.actions{margin:8px 0;padding:10px 0;border-block:1px solid #ddd}
+.detailInfoColumn #detail .info{grid-template-columns:115px minmax(0,1fr)}
+.detailInfoColumn #history,.detailInfoColumn #remarks{overflow-wrap:anywhere}
+#detailCloseFloating{width:100%!important}
+@media(max-width:760px){
+ #overlay > .drawer{width:calc(100vw - 135px)!important;max-width:calc(100vw - 135px)!important}
+ .detailSplitLayout{grid-template-columns:minmax(0,1fr);gap:10px}
+ .detailInfoColumn,.detailActionsColumn{grid-column:1;grid-row:auto}
 }
 </style>
 
