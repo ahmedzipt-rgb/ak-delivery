@@ -6824,7 +6824,7 @@ html[data-ak-theme="dark"] #ak217ExportPanel{background:#1f2937!important;color:
   try{
    session={role:'owner',workerId:null};
    ownerMode=true;
-   saveSession();
+   localStorage.setItem('delivery_session_v43',JSON.stringify(session));
    if(pinEl)pinEl.value='';
    document.documentElement.dataset.role='owner';
    const login=document.getElementById('loginScreen');
