@@ -4954,12 +4954,12 @@ function openOrder(id){
  ${Array.isArray(o.customerTransfers)&&o.customerTransfers.length?`<b>الزبائن السابقون</b><span>${o.customerTransfers.map(t=>htmlEscape(t.fromRecipient||'—')).join(' ← ')}</span>`:''}
  <b>العنوان</b><span>${o.address||'—'}</span>
  <b>المدينة</b><span>${o.city}</span>
- <b>الهاتف</b><span>
-   <a href="tel:${normalizePhoneNumber(o.phone)}" dir="ltr" style="direction:ltr;unicode-bidi:plaintext;display:inline-block;text-align:left">${o.phone}</a>
-   <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
-     <button class="btn g" onclick="contactPhone('${o.phone}')">📞 اتصال</button>
-     <button class="btn c" onclick="contactWhatsApp('${o.phone}','${o.recipient}')">💬 واتساب</button>
-   </div>
+ <b>الهاتف</b><span style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;white-space:nowrap">
+   <a href="tel:${normalizePhoneNumber(o.phone)}" dir="ltr" style="direction:ltr;unicode-bidi:plaintext;display:inline-block;text-align:left;font-size:12px">${o.phone}</a>
+   <span style="display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap">
+     <button class="btn g" style="padding:5px 6px;font-size:11px;white-space:nowrap" onclick="contactPhone('${o.phone}')">📞 اتصال</button>
+     <button class="btn c" style="padding:5px 6px;font-size:11px;white-space:nowrap" onclick="contactWhatsApp('${o.phone}','${o.recipient}')">💬 واتساب</button>
+   </span>
  </span>
  <b>قيمة الطلب</b><span>${cash(o.amount)}</span>
  <b>خصم ثمن التوصيل</b><span>- ${cash(deliveryFeeForOrder(o))}</span>
