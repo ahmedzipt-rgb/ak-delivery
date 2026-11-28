@@ -5480,14 +5480,14 @@ function renderDeliveryTransferControls(o){
 
  const t=latestDeliveryTransferForOrder(o.id);
  if((session&&session.role==='owner')||ownerMode===true){
+   // v241: تفاصيل الإرسال والاستلام معروضة بالفعل أعلى بيانات الطلب؛
+   // لا نكرر البطاقة السفلية بعد إنشاء سجل الإرسال، ونُبقي زر الإرسال قبل ذلك.
+   if(t){box.remove();return;}
    const w=db.workers.find(x=>String(x.id)===String(o.worker||'')&&!x.deletedAt);
+   if(!w){box.remove();return;}
    box.innerHTML=`<h3 style="margin-top:0">📤 إرسال الطلب للموزع</h3>
-     <div><b>الموزع:</b> ${htmlEscape(w?.name||'غير مسند')}</div>
-     <div style="margin:6px 0"><b>الحالة:</b> ${deliveryTransferStatusText(t)}</div>
-     ${t?`<div><b>تاريخ الإرسال:</b> ${htmlEscape(t.sentLabel||'—')}</div>`:''}
-     ${t&&t.status==='received'?`<div><b>تاريخ الاستلام:</b> ${htmlEscape(t.receivedLabel||'—')}</div>`:''}
-     ${!t&&w?`<button class="btn g" style="margin-top:8px" onclick="sendOrderToWorker('${o.id}')">📤 إرسال هذا الطلب للموزع</button>`:''}`;
- }else if(session&&session.role==='worker'){
+     <div><b>الموزع:</b> ${htmlEscape(w.name||'غير مسند')}</div>
+     <button class="btn g" style="margin-top:8px" onclick="sendOrderToWorker('${o.id}')">📤 إرسال هذا الطلب للموزع</button>`; }else if(session&&session.role==='worker'){
    if(!t||String(t.workerId)!==String(session.workerId)){box.style.display='none';}
    else{
      box.innerHTML=`<h3 style="margin-top:0">📥 استلام الطلب</h3>
