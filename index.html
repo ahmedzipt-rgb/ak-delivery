@@ -749,6 +749,7 @@ html[data-role="worker"] #list .ak215-owner-export{display:none!important}
 <button id="viewDesktopBtn" type="button" onclick="event.stopPropagation();saveViewMode('desktop')" style="width:auto;padding:5px 7px">🖥️</button>
 <button id="viewMobileBtn" type="button" onclick="event.stopPropagation();saveViewMode('mobile')" style="width:auto;padding:5px 7px">📱</button>
 <button id="langToggleBtn" type="button" onclick="event.stopPropagation();toggleAppLanguage()" title="Français / العربية">FR</button>
+<button id="akThemeToggleV1" type="button" onclick="event.stopPropagation();toggleAKThemeV1()" title="الوضع الفاتح / الوضع المظلم" style="width:auto;padding:5px 8px">🌙</button>
 <button id="ak217ExportBtn" type="button" onclick="event.stopPropagation();ak217ToggleExportMenu(event)" title="تنزيل Excel / PDF" aria-label="تنزيل Excel أو PDF">⬇️</button>
 </span>
 <span id="ownerCloudMini" style="display:none;margin-right:8px;font-size:12px;padding:4px 8px;border-radius:12px;background:#ffffff22">☁️ جاهز</span>
@@ -6733,6 +6734,73 @@ html body :is(#ak-force-bold, *){font-weight:700!important;}
 html body :is(#ak-force-bold, *)::before,
 html body :is(#ak-force-bold, *)::after{font-weight:700!important;}
 </style>
+
+<style id="ak-theme-dark-v1">
+html[data-ak-theme="dark"]{color-scheme:dark}
+html[data-ak-theme="dark"] body{background:#111827!important;color:#e5e7eb!important}
+html[data-ak-theme="dark"] .card,
+html[data-ak-theme="dark"] .login-card,
+html[data-ak-theme="dark"] .modal,
+html[data-ak-theme="dark"] .drawer,
+html[data-ak-theme="dark"] #overlay,
+html[data-ak-theme="dark"] .panel,
+html[data-ak-theme="dark"] .box,
+html[data-ak-theme="dark"] .stat,
+html[data-ak-theme="dark"] .stat-card,
+html[data-ak-theme="dark"] .table-wrap,
+html[data-ak-theme="dark"] .order-card,
+html[data-ak-theme="dark"] .detail-section,
+html[data-ak-theme="dark"] .settings-card{background-color:#1f2937!important;color:#e5e7eb!important;border-color:#475569!important;box-shadow:0 1px 5px #0005!important}
+html[data-ak-theme="dark"] main,
+html[data-ak-theme="dark"] section,
+html[data-ak-theme="dark"] .content,
+html[data-ak-theme="dark"] .page,
+html[data-ak-theme="dark"] .drawer-content{background-color:#111827!important;color:#e5e7eb!important}
+html[data-ak-theme="dark"] input,
+html[data-ak-theme="dark"] select,
+html[data-ak-theme="dark"] textarea{background:#0f172a!important;color:#f8fafc!important;border-color:#64748b!important;color-scheme:dark}
+html[data-ak-theme="dark"] input::placeholder,
+html[data-ak-theme="dark"] textarea::placeholder{color:#94a3b8!important}
+html[data-ak-theme="dark"] table,
+html[data-ak-theme="dark"] th,
+html[data-ak-theme="dark"] td{background-color:#1f2937!important;color:#e5e7eb!important;border-color:#475569!important}
+html[data-ak-theme="dark"] tr:nth-child(even) td{background-color:#243244!important}
+html[data-ak-theme="dark"] label,
+html[data-ak-theme="dark"] p,
+html[data-ak-theme="dark"] small,
+html[data-ak-theme="dark"] h1,
+html[data-ak-theme="dark"] h2,
+html[data-ak-theme="dark"] h3,
+html[data-ak-theme="dark"] h4,
+html[data-ak-theme="dark"] li,
+html[data-ak-theme="dark"] span{color:inherit}
+html[data-ak-theme="dark"] .btn:not(.logout),
+html[data-ak-theme="dark"] button:not(#appHeader button):not(.logout){border-color:#64748b}
+html[data-ak-theme="dark"] a{color:#93c5fd}
+html[data-ak-theme="dark"] hr{border-color:#475569}
+html[data-ak-theme="dark"] .login-screen{background:#0b1220!important}
+html[data-ak-theme="dark"] #ak217ExportPanel{background:#1f2937!important;color:#e5e7eb!important;border-color:#475569!important}
+</style>
+<script id="ak-theme-dark-script-v1">
+(function(){
+ const KEY='ak_delivery_theme_v1';
+ function apply(){
+  const dark=localStorage.getItem(KEY)==='dark';
+  document.documentElement.setAttribute('data-ak-theme',dark?'dark':'light');
+  const b=document.getElementById('akThemeToggleV1');
+  if(b){b.textContent=dark?'☀️':'🌙';b.title=dark?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع المظلم';}
+  const m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute('content',dark?'#111827':'#175d79');
+ }
+ window.toggleAKThemeV1=function(){
+  localStorage.setItem(KEY,localStorage.getItem(KEY)==='dark'?'light':'dark');
+  apply();
+ };
+ try{apply();}catch(e){console.error('AK theme init',e);}
+ document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+
 </body></html>`;
  let blob=new Blob(['\ufeff',html],{type:'application/vnd.ms-excel;charset=utf-8'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);
