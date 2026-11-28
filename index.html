@@ -6544,6 +6544,15 @@ function exportExcel(){
 
 
 
+
+<style>
+/* v237: compact order details slightly without changing content or actions */
+#overlay > .drawer{padding:13px!important}
+#detail .info{gap:4px!important;font-size:12.5px!important;line-height:1.4!important}
+#detail .info b,#detail .info span{min-width:0}
+#detail .info span > div{margin-top:4px!important}
+</style>
+
 </body></html>`;
  let blob=new Blob(['\ufeff',html],{type:'application/vnd.ms-excel;charset=utf-8'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);
