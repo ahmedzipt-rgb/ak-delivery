@@ -6801,6 +6801,35 @@ html[data-ak-theme="dark"] #ak217ExportPanel{background:#1f2937!important;color:
 })();
 </script>
 
+
+<style id="ak-owner-login-recovery-v1">
+#loginScreen.ak-owner-authenticated{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<script id="ak-owner-login-recovery-script-v1">
+(function(){
+ const previousOwnerLogin=window.ownerLogin;
+ window.ownerLogin=async function(ev){
+  let result;
+  try{result=await previousOwnerLogin.call(this,ev);}catch(e){console.error('Owner login recovery',e);}
+  try{
+   if(typeof session!=='undefined'&&session&&session.role==='owner'){
+    const login=document.getElementById('loginScreen');
+    if(login){
+     login.classList.add('ak-owner-authenticated');
+     login.style.setProperty('display','none','important');
+     login.style.setProperty('visibility','hidden','important');
+     login.style.setProperty('pointer-events','none','important');
+    }
+    try{document.documentElement.dataset.role='owner';}catch(_){}
+    try{directNavigate('home');}catch(e){console.error('Owner home navigation',e);}
+    try{safeUIRefresh();}catch(e){console.error('Owner UI refresh',e);}
+   }
+  }catch(e){console.error('Owner login recovery finalize',e);}
+  return result===undefined?false:result;
+ };
+})();
+</script>
+
 </body></html>`;
  let blob=new Blob(['\ufeff',html],{type:'application/vnd.ms-excel;charset=utf-8'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);
