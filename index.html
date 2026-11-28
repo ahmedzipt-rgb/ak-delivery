@@ -5039,9 +5039,8 @@ function openOrder(id){
          info.appendChild(node);
        }else actions.appendChild(node);
      });
-     if(close)close.remove();
+     // أدخل التخطيط قبل زر الإغلاق مع إبقاء الزر داخل النافذة طوال العملية.
      drawer.insertBefore(layout,close||drawer.lastChild);
-     if(close)drawer.appendChild(close);
    }
  })();
  overlay.style.display='block';
