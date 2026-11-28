@@ -6728,9 +6728,8 @@ body #overlay > .drawer{width:min(900px,calc(100vw - 210px))!important;max-width
 </style>
 
 <style id="ak-global-font-weight">
-/* تغليظ النص في جميع صفحات التطبيق مع الحفاظ على الأوزان الأثقل للعناوين */
-body{font-weight:600!important;}
-body button,body input,body select,body textarea{font-weight:600!important;}
+/* تغليظ خط النص في كامل التطبيق دون تغيير أحجام الخطوط */
+body,body button,body input,body select,body textarea{font-weight:700!important;}
 </style>
 </body></html>`;
  let blob=new Blob(['\ufeff',html],{type:'application/vnd.ms-excel;charset=utf-8'});
