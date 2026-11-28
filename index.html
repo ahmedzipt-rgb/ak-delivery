@@ -679,6 +679,7 @@ html[data-role="worker"] #list .ak215-owner-export{display:none!important}
 #overlay > .drawer .detailActionsColumn .btn{
  width:auto!important;max-width:none!important;min-width:0!important;
  flex:0 0 auto!important;white-space:nowrap!important;overflow-wrap:normal!important;
+ font-weight:700!important;
 }
 </style>
 <style id="ak216Style">
@@ -5067,8 +5068,7 @@ function openOrder(id){
      const info=document.createElement('section');info.className='detailInfoColumn';
      const actions=document.createElement('section');actions.className='detailActionsColumn';
      const infoTitle=document.createElement('h3');infoTitle.className='detailSplitTitle';infoTitle.textContent='بيانات ومعلومات الطلب';
-     const actionsTitle=document.createElement('h3');actionsTitle.className='detailSplitTitle';actionsTitle.textContent='أزرار الإجراءات';
-     info.appendChild(infoTitle);actions.appendChild(actionsTitle);
+     info.appendChild(infoTitle);
      layout.append(info,actions);
      const close=document.getElementById('detailCloseFloating');
      const nodes=[
