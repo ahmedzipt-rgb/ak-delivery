@@ -660,6 +660,26 @@ html[data-role="worker"] #list .ak215-owner-export{display:none!important}
   gap:7px 8px!important;font-size:11px!important;
  }
 }
+/* v251: إعادة أزرار الإجراءات إلى ترتيبها وحجمها الطبيعي */
+#overlay > .drawer .detailSplitLayout{flex-direction:column!important}
+#overlay > .drawer .detailInfoColumn .detailActionsColumn{
+ display:block!important;width:100%!important;max-width:none!important;
+ margin:8px 0 12px!important;padding:8px 0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-sizing:border-box!important;
+}
+#overlay > .drawer .detailActionsColumn .detailSplitTitle{margin-bottom:8px!important}
+#overlay > .drawer .detailActionsColumn .actions{
+ display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+ align-items:center!important;justify-content:flex-start!important;
+ width:auto!important;gap:8px!important;margin:6px 0!important;padding:0!important;
+ border:0!important;
+}
+#overlay > .drawer .detailActionsColumn button,
+#overlay > .drawer .detailActionsColumn .btn{
+ width:auto!important;max-width:none!important;min-width:0!important;
+ flex:0 0 auto!important;white-space:nowrap!important;overflow-wrap:normal!important;
+}
 </style>
 <style id="ak216Style">
 /* v216 — أدوات تنزيل مدمجة + تحسين وضوح مسار الرجوع والحسابات. */
@@ -5068,12 +5088,21 @@ function openOrder(id){
      ];
      nodes.forEach(node=>{
        if(!node)return;
-       if(node.id==='detail'||node.id==='history'||node.id==='remarks'||node.id==='remark'||
+       if(node.id==='detail'){
+         info.appendChild(node);
+       }else if(node.id==='history'){
+         // ضع مجموعة الأزرار بعد بيانات الطلب مباشرة وقبل مجريات الطلب.
+         if(actions.parentNode!==info)info.appendChild(actions);
+         info.appendChild(node);
+       }else if(node.id==='remarks'||node.id==='remark'||
           node.tagName==='HR'||(node.tagName==='H3'&&node.textContent.includes('التعليقات'))||
           (node.tagName==='BUTTON'&&node.getAttribute('onclick')==='remarkAdd()')){
          info.appendChild(node);
-       }else actions.appendChild(node);
+       }else{
+         actions.appendChild(node);
+       }
      });
+     if(actions.parentNode!==info)info.appendChild(actions);
      // أدخل التخطيط قبل زر الإغلاق مع إبقاء الزر داخل النافذة طوال العملية.
      drawer.insertBefore(layout,close||drawer.lastChild);
    }
