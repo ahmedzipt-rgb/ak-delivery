@@ -6805,27 +6805,61 @@ html[data-ak-theme="dark"] #ak217ExportPanel{background:#1f2937!important;color:
 <style id="ak-owner-login-recovery-v1">
 #loginScreen.ak-owner-authenticated{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
-<script id="ak-owner-login-recovery-script-v1">
+<script id="ak-owner-login-recovery-script-v2">
 (function(){
- const previousOwnerLogin=window.ownerLogin;
- window.ownerLogin=async function(ev){
-  let result;
-  try{result=await previousOwnerLogin.call(this,ev);}catch(e){console.error('Owner login recovery',e);}
+ window.ownerLogin=function(ev){
+  if(ev&&ev.preventDefault)ev.preventDefault();
+  const pinEl=document.getElementById('ownerLoginPin');
+  const status=document.getElementById('ownerLoginStatusV214');
+  const pin=String(pinEl&&pinEl.value||'').trim();
+  const expected=String(localStorage.getItem('owner_pin_v13')||'0534').trim();
+  if(!pin){
+   if(status){status.textContent='أدخل رمز المالك';status.style.color='#b91c1c';}
+   return false;
+  }
+  if(pin!==expected){
+   if(status){status.textContent='رمز المالك غير صحيح';status.style.color='#b91c1c';}
+   return false;
+  }
   try{
-   if(typeof session!=='undefined'&&session&&session.role==='owner'){
-    const login=document.getElementById('loginScreen');
-    if(login){
-     login.classList.add('ak-owner-authenticated');
-     login.style.setProperty('display','none','important');
-     login.style.setProperty('visibility','hidden','important');
-     login.style.setProperty('pointer-events','none','important');
-    }
-    try{document.documentElement.dataset.role='owner';}catch(_){}
-    try{directNavigate('home');}catch(e){console.error('Owner home navigation',e);}
-    try{safeUIRefresh();}catch(e){console.error('Owner UI refresh',e);}
+   session={role:'owner',workerId:null};
+   ownerMode=true;
+   saveSession();
+   if(pinEl)pinEl.value='';
+   document.documentElement.dataset.role='owner';
+   const login=document.getElementById('loginScreen');
+   if(login){
+    login.classList.add('ak-owner-authenticated');
+    login.style.setProperty('display','none','important');
+    login.style.setProperty('visibility','hidden','important');
+    login.style.setProperty('pointer-events','none','important');
    }
-  }catch(e){console.error('Owner login recovery finalize',e);}
-  return result===undefined?false:result;
+   filter='الكل';
+   document.querySelectorAll('main > .page').forEach(p=>p.classList.remove('on'));
+   const home=document.getElementById('list');
+   if(!home)throw new Error('تعذر العثور على الصفحة الرئيسية');
+   home.classList.add('on');
+   try{applyPermissions();}catch(e){console.error(e);}
+   try{menu();}catch(e){console.error(e);}
+   try{render();}catch(e){console.error(e);}
+   try{renderWorkers();}catch(e){console.error(e);}
+   try{accountsRender();}catch(e){console.error(e);}
+   if(status){status.textContent='';}
+   if(navigator.onLine){
+    setTimeout(async()=>{
+     try{
+      if(localStorage.getItem(CLOUD_PENDING_KEY)==='1')await syncNow(true);
+      else await ak208OwnerAdoptCloud(true);
+      safeUIRefresh();
+     }catch(e){console.error('Owner cloud refresh',e);}
+    },500);
+   }
+   return false;
+  }catch(err){
+   console.error('Owner login v2',err);
+   if(status){status.textContent='تعذر فتح التطبيق: '+(err&&err.message?err.message:'خطأ غير معروف');status.style.color='#b91c1c';}
+   return false;
+  }
  };
 })();
 </script>
