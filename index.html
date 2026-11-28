@@ -1006,7 +1006,7 @@ html[data-role="worker"] #list .ak215-owner-export{display:none!important}
 <div id="ownerDeleteBox" style="margin-top:10px"></div>
 <button id="customerChangeOwnerBtn" class=btn onclick="openCustomerTransfer()">🔄 تغيير الزبون</button>
 <button class=c onclick="statusSet('مبرمج')">برمجة</button>
-<button class=c onclick="statusSet('موعد ثابت')">📅 موعد ثابت</button></div><div id=history class=log></div><hr><h3>التعليقات</h3><div id=remarks class=log></div><textarea id=remark placeholder="تعليق جديد"></textarea><button class=btn onclick=remarkAdd()>إضافة تعليق</button></div><button id="detailCloseFloating" type="button" onclick="closeDrawer()">✕ إغلاق تفاصيل الطلب</button></div>
+<button class=c onclick="statusSet('موعد ثابت')">📅 موعد ثابت</button></div><div id=history class=log></div><hr><h3>التعليقات</h3><div id=remarks class=log></div><textarea id=remark placeholder="تعليق جديد"></textarea><button class=btn onclick=remarkAdd()>إضافة تعليق</button><button id="detailCloseFloating" class="btn gr" style="display:block;width:100%;margin-top:18px;padding:12px;font-weight:800" onclick="closeDrawer()">✕ إغلاق تفاصيل الطلب</button></div></div>
 <script>
 let appBootReady=false;
 let ownerMode=false,ownerTapCount=0,ownerTapTimer=null;
@@ -10875,40 +10875,25 @@ try{document.documentElement.dataset.build='236';const h=document.querySelector(
 })();
 </script>
 
-<style id="ak-detail-close-floating-v243">
-/* v243: زر الإغلاق شقيق للوحة التمرير، مثبت في طبقة النافذة نفسها */
-#overlay{z-index:9998!important;}
-#overlay > .drawer{
-  z-index:1!important;
-  padding-bottom:88px!important;
-  box-sizing:border-box!important;
-}
-#overlay > #detailCloseFloating{
-  position:absolute!important;
+<style id="ak-detail-close-floating-v244">
+/* v244: إعادة زر إغلاق التفاصيل إلى موضعه الأصلي أسفل المحتوى */
+#overlay > .drawer{padding-bottom:16px!important;}
+#detailCloseFloating{
+  position:static!important;
   display:block!important;
-  right:0!important;
-  left:auto!important;
-  bottom:0!important;
-  z-index:5!important;
-  width:min(510px,95vw)!important;
-  max-width:95vw!important;
-  min-height:66px!important;
-  margin:0!important;
-  padding:16px 12px!important;
-  box-sizing:border-box!important;
-  border:2px solid #064e78!important;
-  border-radius:12px 12px 0 0!important;
-  background:#087eae!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  margin-top:18px!important;
+  padding:12px!important;
+  border:0!important;
+  border-radius:5px!important;
+  background:#697681!important;
   color:#fff!important;
-  font-size:17px!important;
-  font-weight:900!important;
-  text-align:center!important;
-  box-shadow:0 -5px 18px rgba(0,0,0,.32)!important;
-  opacity:1!important;
-  visibility:visible!important;
-  pointer-events:auto!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  box-shadow:none!important;
 }
-#overlay > #detailCloseFloating:active{background:#064e78!important;}
 </style>
 
 </body></html>
