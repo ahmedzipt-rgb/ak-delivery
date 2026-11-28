@@ -6728,8 +6728,10 @@ body #overlay > .drawer{width:min(900px,calc(100vw - 210px))!important;max-width
 </style>
 
 <style id="ak-global-font-weight">
-/* تغليظ جميع النصوص والعناصر النصية في كامل التطبيق مع إبقاء أحجامها كما هي */
-body,body *{font-weight:700!important;}
+/* خط عريض موحد لجميع عناصر التطبيق دون تغيير أحجام الخطوط */
+html body :is(#ak-force-bold, *){font-weight:700!important;}
+html body :is(#ak-force-bold, *)::before,
+html body :is(#ak-force-bold, *)::after{font-weight:700!important;}
 </style>
 </body></html>`;
  let blob=new Blob(['\ufeff',html],{type:'application/vnd.ms-excel;charset=utf-8'});
