@@ -5012,6 +5012,9 @@ function openOrder(id){
      layout.className='detailSplitLayout';
      const info=document.createElement('section');info.className='detailInfoColumn';
      const actions=document.createElement('section');actions.className='detailActionsColumn';
+     const infoTitle=document.createElement('h3');infoTitle.className='detailSplitTitle';infoTitle.textContent='بيانات ومعلومات الطلب';
+     const actionsTitle=document.createElement('h3');actionsTitle.className='detailSplitTitle';actionsTitle.textContent='أزرار الإجراءات';
+     info.appendChild(infoTitle);actions.appendChild(actionsTitle);
      layout.append(info,actions);
      const close=document.getElementById('detailCloseFloating');
      const nodes=[
@@ -6613,9 +6616,9 @@ function exportExcel(){
 
 <style id="ak-detail-split-v245">
 /* v245: عمود للمعلومات وعمود للإجراءات داخل نافذة تفاصيل الطلب فقط */
-#overlay > .drawer{width:min(900px,calc(100vw - 210px))!important;max-width:calc(100vw - 210px)!important}
+body #overlay > .drawer{width:min(900px,calc(100vw - 210px))!important;max-width:calc(100vw - 210px)!important}
 .detailSplitLayout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:12px;align-items:start;direction:rtl}
-.detailInfoColumn,.detailActionsColumn{min-width:0;background:#fff;border:1px solid #e0e5e9;border-radius:9px;padding:10px}
+.detailInfoColumn,.detailActionsColumn{min-width:0;background:#fff;border:1px solid #e0e5e9;border-radius:9px;padding:10px}\n.detailSplitTitle{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #e5e9ed;font-size:16px;color:#123B63}
 .detailInfoColumn{grid-column:1;grid-row:1}
 .detailActionsColumn{grid-column:2;grid-row:1}
 .detailActionsColumn>.actions{margin:8px 0;padding:10px 0;border-block:1px solid #ddd}
@@ -6623,7 +6626,7 @@ function exportExcel(){
 .detailInfoColumn #history,.detailInfoColumn #remarks{overflow-wrap:anywhere}
 #detailCloseFloating{width:100%!important}
 @media(max-width:760px){
- #overlay > .drawer{width:calc(100vw - 135px)!important;max-width:calc(100vw - 135px)!important}
+ body #overlay > .drawer{width:calc(100vw - 135px)!important;max-width:calc(100vw - 135px)!important}
  .detailSplitLayout{grid-template-columns:minmax(0,1fr);gap:10px}
  .detailInfoColumn,.detailActionsColumn{grid-column:1;grid-row:auto}
 }
