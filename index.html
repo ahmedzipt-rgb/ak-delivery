@@ -6546,11 +6546,12 @@ function exportExcel(){
 
 
 <style>
-/* v237: compact order details slightly without changing content or actions */
-#overlay > .drawer{padding:13px!important}
-#detail .info{gap:4px!important;font-size:12.5px!important;line-height:1.4!important}
-#detail .info b,#detail .info span{min-width:0}
-#detail .info span > div{margin-top:4px!important}
+/* v238: target the actual .info block inside the order drawer */
+#overlay > .drawer{padding:12px!important}
+.drawer .info{gap:3px!important;font-size:12px!important;line-height:1.3!important}
+.drawer .info b,.drawer .info span{min-width:0}
+.drawer .info span > div{margin-top:3px!important}
+.drawer h3{margin-top:10px!important;margin-bottom:6px!important}
 </style>
 
 </body></html>`;
