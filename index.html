@@ -10999,4 +10999,46 @@ html[data-ak-theme="dark"] .login-screen{background:#0b1220!important}
  };
 })();
 </script>
+
+<style id="ak-detail-sidebar-fit-v1">
+#overlay{z-index:1000!important}
+#overlay > .drawer{
+ position:fixed!important;
+ top:0!important;bottom:0!important;
+ right:var(--ak-sidebar-width,210px)!important;
+ left:0!important;
+ width:calc(100vw - var(--ak-sidebar-width,210px))!important;
+ max-width:calc(100vw - var(--ak-sidebar-width,210px))!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+ overflow-x:hidden!important;
+}
+#overlay > .drawer > *{max-width:100%;box-sizing:border-box}
+#overlay > .drawer .detailSplitLayout,
+#overlay > .drawer .detailInfoColumn,
+#overlay > .drawer .detailActionsColumn{min-width:0!important;max-width:100%!important}
+@media(max-width:650px){
+ #overlay > .drawer{
+  right:var(--ak-sidebar-width,135px)!important;
+  width:calc(100vw - var(--ak-sidebar-width,135px))!important;
+  max-width:calc(100vw - var(--ak-sidebar-width,135px))!important;
+ }
+}
+</style>
+<script id="ak-detail-sidebar-fit-script-v1">
+(function(){
+ function fit(){
+  try{
+   var side=document.querySelector('.app > aside');
+   var w=side?Math.ceil(side.getBoundingClientRect().width):0;
+   if(w>0)document.documentElement.style.setProperty('--ak-sidebar-width',w+'px');
+  }catch(e){console.error('Detail/sidebar fit',e);}
+ }
+ fit();
+ window.addEventListener('resize',fit,{passive:true});
+ document.addEventListener('DOMContentLoaded',fit);
+ setTimeout(fit,250);
+ setTimeout(fit,1000);
+})();
+</script>
 </body></html>
