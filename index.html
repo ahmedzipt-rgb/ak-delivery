@@ -4450,7 +4450,7 @@ function pdfFindPhone(v,code){
  if(code)text=text.replace(new RegExp(String(code),'ig'),' ');
  // Do not let a phone match span hyphens, decimal points, or neighboring fields.
  // Moroccan mobile numbers are read as one digit sequence, optionally spaced.
- const candidates=text.match(/(?:\\+?212\\s*)?(?:0\\s*)?[5-7](?:\\s*\\d){8}/g)||[];
+ const candidates=text.match(/(?:\+?212\s*)?(?:0\s*)?[5-7](?:\s*\d){8}/g)||[];
  for(const c of candidates){
    let n=pdfPhoneDigits(c);
    if(n.startsWith('212')&&n.length===12)n='0'+n.slice(3);
