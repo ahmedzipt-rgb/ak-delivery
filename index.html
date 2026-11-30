@@ -4423,7 +4423,9 @@ function pdfExistingCodeSet(){
  });
  return set;
 }
-function pdfCleanLine(v){return String(v||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim()}
+function pdfCleanLine(v){
+ return String(v||'').replace(/[\u00a0\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/[٠-٩۰-۹]/g,ch=>String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)%10)).replace(/\s+/g,' ').trim();
+}
 function pdfLooksHeader(v){
  const t=pdfCleanLine(v).toLowerCase();
  return !t||/^date\s*:/.test(t)||t==='bon de livraisons'||/^n\s+destinataire/.test(t)||t==='commentaire';
@@ -4436,41 +4438,44 @@ function pdfFindCode(v){
  return m?pdfNormCode(m[0]):'';
 }
 function pdfFindAmount(v){
- const t=String(v||'').replace(',','.');
+ const t=pdfCleanLine(v).replace(',','.');
  let m=t.match(/(?:DHS?|MAD)\s*(\d+(?:\.\d+)?)/i);
  if(m)return +(m[1]||0);
  m=t.match(/(\d+(?:\.\d+)?)\s*(?:DHS?|MAD)/i);
  return m?+(m[1]||0):0;
 }
+function pdfPhoneDigits(v){return pdfCleanLine(v).replace(/\D/g,'')}
 function pdfFindPhone(v,code){
- let text=String(v||'');
- const raw=String(code||'');
- if(raw)text=text.replace(new RegExp(raw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),' ');
- const chunks=text.match(/(?:\+?212|0)?[5-7]?[\d\s.-]{7,14}\d/g)||[];
- let best='';
- for(const c of chunks){
-   const d=c.replace(/\D/g,'');
-   if(d.length>=9&&d.length<=12){
-     let n=d;
-     if(n.startsWith('212')&&n.length===12)n='0'+n.slice(3);
-     if(n.length===9&&/^[5-7]/.test(n))n='0'+n;
-     if(n.length===10&&/^0[5-7]/.test(n)){best=n;break}
-   }
+ let text=pdfCleanLine(v);
+ if(code)text=text.replace(new RegExp(String(code),'ig'),' ');
+ const candidates=text.match(/(?:\+?\s*212|0)?[\s().\-\/]*[5-7](?:[\s().\-\/]*\d){8}/g)||[];
+ for(const c of candidates){
+   let n=pdfPhoneDigits(c);
+   if(n.startsWith('212')&&n.length===12)n='0'+n.slice(3);
+   if(n.length===9&&/^[5-7]/.test(n))n='0'+n;
+   if(n.length===10&&/^0[5-7]\d{8}$/.test(n))return n;
  }
- return best;
+ const runs=text.match(/(?:\d[\s().\-\/]*){9,15}/g)||[];
+ for(const c of runs){
+   let n=pdfPhoneDigits(c);
+   if(n.startsWith('212')&&n.length===12)n='0'+n.slice(3);
+   if(n.length===9&&/^[5-7]/.test(n))n='0'+n;
+   if(n.length===10&&/^0[5-7]\d{8}$/.test(n))return n;
+ }
+ return '';
 }
 function pdfInferName(line,code,phone,amount){
  let t=' '+pdfCleanLine(line)+' ';
- const variants=[code, code&&code.replace(/^([A-Z]{2,4})(\d+)$/,'$2$1')].filter(Boolean);
- variants.forEach(v=>t=t.replace(new RegExp(v,'ig'),' '));
- if(phone){const d=phone.replace(/\D/g,'');t=t.replace(new RegExp(d.split('').join('[\\s.-]*'),'g'),' ')}
- t=t.replace(/(?:DHS?|MAD)\s*\d+(?:[.,]\d+)?/ig,' ').replace(/\d+(?:[.,]\d+)?\s*(?:DHS?|MAD)/ig,' ');
- t=t.replace(/^\s*\d+\s+/,' ').replace(/\s+\d+\s*$/,' ').replace(/^[\s\-–—]+|[\s\-–—]+$/g,' ');
- let parts=t.split(/\s+-\s+/).map(pdfCleanLine).filter(Boolean);
- if(parts.length){
-   parts=parts.filter(x=>!/^\d+(?:\.\d+)?$/.test(x)&&!/^dhs?$/i.test(x));
-   if(parts.length)return parts.sort((a,b)=>b.length-a.length)[0];
+ if(code)t=t.replace(new RegExp(String(code),'ig'),' ');
+ t=t.replace(/(?:\+?\s*212|0)?[\s().\-\/]*[5-7](?:[\s().\-\/]*\d){8}/g,' ');
+ if(phone){
+   const d=pdfPhoneDigits(phone);
+   if(d)t=t.replace(new RegExp(d.split('').join('[\\s().\\-/]*'),'g'),' ');
  }
+ t=t.replace(/(?:DHS?|MAD)\s*\d+(?:[.,]\d+)?/ig,' ').replace(/\d+(?:[.,]\d+)?\s*(?:DHS?|MAD)/ig,' ');
+ t=t.replace(/^\s*\d+\s+/,' ').replace(/\s+\d+\s*$/,' ').replace(/^[\s\-–—|]+|[\s\-–—|]+$/g,' ');
+ const parts=t.split(/\s+-\s+|\s+[|]\s+/).map(pdfCleanLine).filter(Boolean).filter(x=>!/\d{5,}/.test(x)&&!/^\d+(?:[.,]\d+)?$/.test(x)&&!/^dhs?$/i.test(x));
+ if(parts.length)return parts.sort((x,y)=>y.length-x.length)[0];
  return pdfCleanLine(t)||'بدون اسم';
 }
 function pdfGuessCity(address){
@@ -4480,32 +4485,28 @@ function pdfGuessCity(address){
  return '';
 }
 function parsePdfLines(lines){
- const rows=[];
- let cur=null;
- for(let raw of lines){
-   let line=pdfCleanLine(raw);
-   if(pdfLooksHeader(line))continue;
-   const code=pdfFindCode(line);
-   if(code){
-     if(cur)rows.push(cur);
-     const amount=pdfFindAmount(line);
-     const phone=pdfFindPhone(line,code);
-     cur={code,name:pdfInferName(line,code,phone,amount),phone,amount,address:'',city:'',raw:line};
-   }else if(cur){
-     if(/^\d{1,2}$/.test(line))continue; // عمود التعليق
-     if(!cur.address)cur.address=line; else cur.address+=' '+line;
-   }
+ const rows=[];let cur=null;
+ function finish(){
+   if(!cur)return;
+   const all=cur.parts.join(' ');
+   const phone=pdfFindPhone(all,cur.code)||pdfFindPhone(cur.raw,cur.code);
+   const amount=pdfFindAmount(all)||cur.amount||0;
+   cur.phone=phone;cur.amount=amount;
+   cur.name=pdfInferName(cur.raw,cur.code,phone,amount);
+   cur.address=cur.parts.filter(x=>x!==cur.raw&&!pdfFindCode(x)&&!pdfFindPhone(x,'')&&!pdfFindAmount(x)).join(' ').trim();
+   rows.push(cur);
  }
- if(cur)rows.push(cur);
+ for(let raw of lines){
+   let line=pdfCleanLine(raw);if(pdfLooksHeader(line))continue;
+   const code=pdfFindCode(line);
+   if(code){finish();cur={code,name:'',phone:'',amount:pdfFindAmount(line),address:'',city:'',raw:line,parts:[line]};}
+   else if(cur){if(/^\d{1,2}$/.test(line))continue;cur.parts.push(line);}
+ }
+ finish();
  const existing=pdfExistingCodeSet(),seen=new Set();
  return rows.filter(o=>{
-   o.code=pdfNormCode(o.code);
-   if(!o.code||seen.has(o.code))return false;
-   seen.add(o.code);
-   o.city=pdfGuessCity(o.address)||'وجدة';
-   o.duplicate=existing.has(o.code);
-   o.selected=!o.duplicate;
-   return true;
+   o.code=pdfNormCode(o.code);if(!o.code||seen.has(o.code))return false;seen.add(o.code);
+   o.city=pdfGuessCity(o.address)||'وجدة';o.duplicate=existing.has(o.code);o.selected=!o.duplicate;return true;
  });
 }
 async function ensurePdfJs(){
