@@ -4546,7 +4546,18 @@ async function readOrdersPdf(e){
      groups.forEach(g=>{
        const normal=g.items.slice().sort((a,b)=>a.x-b.x).map(x=>x.s).join(' ');
        const reverse=g.items.slice().sort((a,b)=>b.x-a.x).map(x=>x.s).join(' ');
-       const chosen=(pdfFindCode(normal)||normal.length>=reverse.length)?normal:reverse;
+       const score=line=>{
+         const code=pdfFindCode(line),phone=pdfFindPhone(line,code),amount=pdfFindAmount(line);
+         const name=pdfInferName(line,code,phone,amount);
+         let n=0;
+         if(code)n+=8;
+         if(phone)n+=8;
+         if(amount)n+=3;
+         if(name&&name!=='بدون اسم'&&!/^\\d+$/.test(name))n+=4;
+         if(/[\\u0600-\\u06FF]/.test(name)||/[A-Za-z]{2,}/.test(name))n+=2;
+         return n;
+       };
+       const chosen=score(reverse)>score(normal)?reverse:normal;
        if(pdfCleanLine(chosen))lines.push(chosen);
      });
    }
