@@ -4455,7 +4455,7 @@ function pdfFindPhone(v,code){
    let n=pdfPhoneDigits(c);
    if(n.startsWith('212')&&n.length===12)n='0'+n.slice(3);
    if(n.length===9&&/^[5-7]/.test(n))n='0'+n;
-   if(n.length===10&&/^0[5-7]\\d{8}$/.test(n))return n;
+   if(n.length===10&&n[0]==='0'&&'567'.includes(n[1])&&n.slice(2).split('').every(ch=>ch>='0'&&ch<='9'))return n;
  }
  return '';
 }
