@@ -4448,14 +4448,22 @@ function pdfPhoneDigits(v){return pdfCleanLine(v).replace(/\D/g,'')}
 function pdfFindPhone(v,code){
  let text=pdfCleanLine(v);
  if(code)text=text.replace(new RegExp(String(code),'ig'),' ');
- // Do not let a phone match span hyphens, decimal points, or neighboring fields.
- // Moroccan mobile numbers are read as one digit sequence, optionally spaced.
- const candidates=text.match(/(?:\+?212\s*)?(?:0\s*)?[5-7](?:\s*\d){8}/g)||[];
+ // Accept Moroccan mobile numbers even when PDF extraction inserts spaces,
+ // dots, parentheses, slashes, or hyphens between digits.
+ const candidates=text.match(/(?:\+?\s*212|0)?[\s().\-\/]*[5-7](?:[\s().\-\/]*\d){8}/g)||[];
  for(const c of candidates){
    let n=pdfPhoneDigits(c);
    if(n.startsWith('212')&&n.length===12)n='0'+n.slice(3);
    if(n.length===9&&/^[5-7]/.test(n))n='0'+n;
-   if(n.length===10&&n[0]==='0'&&'567'.includes(n[1])&&n.slice(2).split('').every(ch=>ch>='0'&&ch<='9'))return n;
+   if(n.length===10&&/^0[5-7]\d{8}$/.test(n))return n;
+ }
+ // Fallback for PDF text where digits are separated unpredictably.
+ const runs=text.match(/(?:\d[\s().\-\/]*){9,15}/g)||[];
+ for(const c of runs){
+   let n=pdfPhoneDigits(c);
+   if(n.startsWith('212')&&n.length===12)n='0'+n.slice(3);
+   if(n.length===9&&/^[5-7]/.test(n))n='0'+n;
+   if(n.length===10&&/^0[5-7]\d{8}$/.test(n))return n;
  }
  return '';
 }
