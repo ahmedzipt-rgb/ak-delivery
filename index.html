@@ -4448,6 +4448,13 @@ function pdfPhoneDigits(v){return pdfCleanLine(v).replace(/\D/g,'')}
 function pdfFindPhone(v,code){
  let text=pdfCleanLine(v);
  if(code)text=text.replace(new RegExp(String(code),'ig'),' ');
+ // Some RTL PDFs expose the last six digits before the mobile prefix,
+ // e.g. "419791-0604" instead of "0604-419791".
+ const reversed=text.match(/(?:^|[^\d])(\d{6})[\s().\-\/]+(0[5-7]\d{2})(?=$|[^\d])/);
+ if(reversed){
+   const n=reversed[2]+reversed[1];
+   if(/^0[5-7]\d{8}$/.test(n))return n;
+ }
  // Accept Moroccan mobile numbers even when PDF extraction inserts spaces,
  // dots, parentheses, slashes, or hyphens between digits.
  const candidates=text.match(/(?:\+?\s*212|0)?[\s().\-\/]*[5-7](?:[\s().\-\/]*\d){8}/g)||[];
