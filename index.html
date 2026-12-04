@@ -4448,23 +4448,29 @@ function pdfPhoneDigits(v){return pdfCleanLine(v).replace(/\D/g,'')}
 function pdfFindPhone(v,code){
  let text=pdfCleanLine(v);
  if(code)text=text.replace(new RegExp(String(code),'ig'),' ');
- // Accept Moroccan mobile numbers even when PDF extraction inserts spaces,
- // dots, parentheses, slashes, or hyphens between digits.
- const candidates=text.match(/(?:\+?\s*212|0)?[\s().\-\/]*[5-7](?:[\s().\-\/]*\d){8}/g)||[];
- for(const c of candidates){
-   let n=pdfPhoneDigits(c);
+ function normalizePhone(n){
+   n=String(n||'').replace(/\D/g,'');
    if(n.startsWith('212')&&n.length===12)n='0'+n.slice(3);
    if(n.length===9&&/^[5-7]/.test(n))n='0'+n;
-   if(n.length===10&&/^0[5-7]\d{8}$/.test(n))return n;
+   return n.length===10&&/^0[5-7]\d{8}$/.test(n)?n:'';
+ }
+ // Standard Moroccan mobile numbers with separators inserted by PDF extraction.
+ const candidates=text.match(/(?:\+?\s*212|0)?[\s().\-\/]*[5-7](?:[\s().\-\/]*\d){8}/g)||[];
+ for(const c of candidates){const n=normalizePhone(c);if(n)return n;}
+ // RTL Arabic PDFs may reverse the visual order of digit groups:
+ // "419791-0604" represents the Moroccan number "0604419791".
+ const grouped=text.match(/\d{2,7}(?:[\s().\-\/]+\d{2,7})+/g)||[];
+ for(const c of grouped){
+   const parts=c.split(/[\s().\-\/]+/).filter(Boolean);
+   if(parts.length<2||parts.some(x=>x.length<2||x.length>7))continue;
+   const normal=normalizePhone(parts.join(''));
+   if(normal)return normal;
+   const reversed=normalizePhone(parts.slice().reverse().join(''));
+   if(reversed)return reversed;
  }
  // Fallback for PDF text where digits are separated unpredictably.
  const runs=text.match(/(?:\d[\s().\-\/]*){9,15}/g)||[];
- for(const c of runs){
-   let n=pdfPhoneDigits(c);
-   if(n.startsWith('212')&&n.length===12)n='0'+n.slice(3);
-   if(n.length===9&&/^[5-7]/.test(n))n='0'+n;
-   if(n.length===10&&/^0[5-7]\d{8}$/.test(n))return n;
- }
+ for(const c of runs){const n=normalizePhone(c);if(n)return n;}
  return '';
 }
 function pdfInferName(line,code,phone,amount){
