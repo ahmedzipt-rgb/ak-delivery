@@ -4504,6 +4504,8 @@ function parsePdfLines(lines){
    cur.phone=phone;cur.amount=amount;
    cur.name=pdfInferName(cur.raw,cur.code,phone,amount);
    cur.address=cur.parts.filter(x=>x!==cur.raw&&!pdfFindCode(x)&&!pdfFindPhone(x,'')&&!pdfFindAmount(x)).join(' ').trim();
+   // Temporary owner-side PDF diagnostic: preserve the exact text assembled for this order.
+   cur.pdfDebugText=all;
    rows.push(cur);
  }
  for(let raw of lines){
@@ -4581,7 +4583,7 @@ function renderPdfImportPreview(){
  const total=pdfParsedOrders.length,dup=pdfParsedOrders.filter(x=>x.duplicate).length,sel=pdfParsedOrders.filter(x=>x.selected&&!x.duplicate).length;
  pdfImportStatus.innerHTML=`الملف: <b>${htmlEscape(pdfImportFileName)}</b> — تم التعرف على <b>${total}</b> طلب — جديد مختار: <b>${sel}</b> — موجود سابقًا: <b>${dup}</b>`;
  if(!total){pdfImportPreview.innerHTML='<b>لم يتم التعرف على طلبات في هذا الملف.</b>';return}
- pdfImportPreview.innerHTML=`<div class="pdf-import-table-wrap"><table class="pdf-import-table"><tr><th>اختيار</th><th>رمز الطلب</th><th>المستلم</th><th>الهاتف</th><th>القيمة</th><th>العنوان</th><th>الحالة</th></tr>${pdfParsedOrders.map((o,i)=>`<tr class="${o.duplicate?'pdf-dup':'pdf-new'}"><td><input type="checkbox" ${o.selected&&!o.duplicate?'checked':''} ${o.duplicate?'disabled':''} onchange="togglePdfOrder(${i},this.checked)"></td><td><b>${htmlEscape(o.code)}</b></td><td>${htmlEscape(o.name)}</td><td dir="ltr">${htmlEscape(o.phone||'')}</td><td>${cash(o.amount||0)}</td><td>${htmlEscape(o.address||'')}</td><td>${o.duplicate?'موجود سابقًا':'جديد'}</td></tr>`).join('')}</table></div>`;
+ pdfImportPreview.innerHTML=`<div class="pdf-import-table-wrap"><table class="pdf-import-table"><tr><th>اختيار</th><th>رمز الطلب</th><th>المستلم</th><th>الهاتف</th><th>القيمة</th><th>العنوان</th><th>الحالة</th><th>النص الذي قرأه التطبيق (تشخيص مؤقت)</th></tr>${pdfParsedOrders.map((o,i)=>`<tr class="${o.duplicate?'pdf-dup':'pdf-new'}"><td><input type="checkbox" ${o.selected&&!o.duplicate?'checked':''} ${o.duplicate?'disabled':''} onchange="togglePdfOrder(${i},this.checked)"></td><td><b>${htmlEscape(o.code)}</b></td><td>${htmlEscape(o.name)}</td><td dir="ltr">${htmlEscape(o.phone||'')}</td><td>${cash(o.amount||0)}</td><td>${htmlEscape(o.address||'')}</td><td>${o.duplicate?'موجود سابقًا':'جديد'}</td><td dir="auto" style="min-width:260px;max-width:420px;white-space:normal;overflow-wrap:anywhere;font-size:12px">${htmlEscape(o.pdfDebugText||'')}</td></tr>`).join('')}</table></div>`;
 }
 function togglePdfOrder(i,v){if(pdfParsedOrders[i]&&!pdfParsedOrders[i].duplicate){pdfParsedOrders[i].selected=!!v;renderPdfImportPreview()}}
 function selectPdfOrders(v){pdfParsedOrders.forEach(o=>{if(!o.duplicate)o.selected=!!v});renderPdfImportPreview()}
