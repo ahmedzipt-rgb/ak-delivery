@@ -806,7 +806,7 @@ html[data-role="worker"] #list .ak215-owner-export{display:none!important}
 <section id=excelImport class=page><div class=card><h2>📊 استيراد الطلبات من Excel</h2>
 <p>يستخدم هذا القسم نفس سجل الطلبات الموجود في استيراد PDF لمنع تكرار الطلب، مهما كانت طريقة الاستيراد.</p>
 <div style="margin-bottom:10px"><label style="display:block;font-weight:800;margin-bottom:6px">👤 اختر موزع هذه الحزمة</label><select id="excelWorkerSelect" onchange="setImportWorkerV206(this.value)" style="width:100%"></select></div>
-<input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" onchange="readOrdersExcel(event)">
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn" style="min-height:46px;padding:12px 18px;font-size:16px;touch-action:manipulation" onclick="document.getElementById('excelFileInput').click()">📂 اختيار ملف Excel من الجهاز</button><span id="excelSelectedFile" class="pdf-import-note">لم يتم اختيار ملف بعد</span></div><input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" onchange="document.getElementById('excelSelectedFile').textContent=this.files&&this.files[0]?this.files[0].name:'لم يتم اختيار ملف بعد';readOrdersExcel(event)">
 <div class="pdf-import-actions"><button type="button" class="btn" onclick="selectExcelOrders(true)">☑ اختيار الكل</button><button type="button" class="btn gr" onclick="selectExcelOrders(false)">☐ إلغاء الاختيار</button><button type="button" class="btn g" onclick="importSelectedExcelOrders()">إضافة الطلبات المختارة</button></div>
 <div id="excelImportStatus" class="pdf-import-note"></div><div id="excelImportPreview" style="margin-top:12px"></div>
 </div></section>
