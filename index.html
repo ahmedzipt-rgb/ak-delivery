@@ -7275,7 +7275,7 @@ function directNavigate(key){
       target='list';
     }else{
       const map={
-        home:'list',deletedOrders:'deletedOrders',add:'add',bulk:'bulk',pdfImport:'pdfImport',
+        home:'list',deletedOrders:'deletedOrders',add:'add',bulk:'bulk',pdfImport:'pdfImport',excelImport:'excelImport',
         returnCreate:'returnBatches',returnBatches:'returnBatches',returnedOrders:'returnedOrders',customerChanges:'customerChanges',
         deliveryTransfers:'deliveryTransfers',workers:'workers',
         accounts:'accounts',invoices:'invoices',backupSafe:'backupSafe',systemHealth:'systemHealth',
@@ -7286,7 +7286,7 @@ function directNavigate(key){
       if(key==='home')filter='الكل';
     }
     if(!target)return false;
-    if(session.role==='worker'&&['deletedOrders','add','bulk','pdfImport','returnCreate','workers','accounts','invoices','backupSafe','systemHealth','ak189Recovery','cloudSetup','emergencySync'].includes(target))return false;
+    if(session.role==='worker'&&['deletedOrders','add','bulk','pdfImport','excelImport','returnCreate','workers','accounts','invoices','backupSafe','systemHealth','ak189Recovery','cloudSetup','emergencySync'].includes(target))return false;
 
     sidebarActiveKey=key==='returnCreate'?'returnBatches':key;
     document.querySelectorAll('main > .page').forEach(p=>p.classList.remove('on'));
