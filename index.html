@@ -11048,6 +11048,32 @@ html[data-ak-theme="dark"] input,html[data-ak-theme="dark"] select,html[data-ak-
 html[data-ak-theme="dark"] table,html[data-ak-theme="dark"] th,html[data-ak-theme="dark"] td{background-color:#1f2937!important;color:#e5e7eb!important;border-color:#475569!important}
 html[data-ak-theme="dark"] tr:nth-child(even) td{background-color:#243244!important}
 html[data-ak-theme="dark"] .login-screen{background:#0b1220!important}
+
+/* AK Delivery: إظهار عناوين جدول الطلبات بوضوح في جميع أحجام الشاشات */
+#orderListCard>table>thead{
+  display:table-header-group!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+#orderListCard>table>thead>tr>th{
+  display:table-cell!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:sticky!important;
+  top:0!important;
+  z-index:9!important;
+  background:#e8f1f7!important;
+  color:#17324d!important;
+  border-bottom:2px solid #9fb8ca!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+html[data-ak-theme="dark"] #orderListCard>table>thead>tr>th{
+  background:#123b63!important;
+  color:#ffffff!important;
+  border-color:#527da4!important;
+  box-shadow:0 2px 5px #0006!important;
+}
 </style>
 <script id="ak-theme-dark-script-v1">
 (function(){const KEY='ak_delivery_theme_v1';function apply(){const dark=localStorage.getItem(KEY)==='dark';document.documentElement.setAttribute('data-ak-theme',dark?'dark':'light');const b=document.getElementById('akThemeToggleV1');if(b){b.textContent=dark?'☀️':'🌙';b.title=dark?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع المظلم';}const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#111827':'#175d79');}window.toggleAKThemeV1=function(){localStorage.setItem(KEY,localStorage.getItem(KEY)==='dark'?'light':'dark');apply();};try{apply();}catch(e){console.error('AK theme init',e);}document.addEventListener('DOMContentLoaded',apply);})();
