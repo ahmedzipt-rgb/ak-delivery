@@ -4141,7 +4141,10 @@ function updateReturnRequestCount(){
    const keys=new Set();
    for(const item of model){
      if(item.batch.status==='owner_confirmed'||item.batch.ownerConfirmedAt)continue;
-     for(const o of item.orders){if(o.status!=='طلب رجوع')continue;const k=orderUniqueKey(o);if(k)keys.add(k);}
+     for(const o of item.orders){
+       if(o.status!=='طلب رجوع'||isOrderReturnArchived(o))continue;
+       const k=orderUniqueKey(o);if(k)keys.add(k);
+     }
    }
    for(const o of (db.orders||[])){
      if(!o||o.deletedAt||o.duplicateHidden||isOrderReturnArchived(o)||o.status!=='طلب رجوع')continue;
@@ -11251,3 +11254,14 @@ try{
 }catch(_){}
 </script>
 
+
+
+<script id="ak-return-counter-confirmed-orders-v246">
+/* v246: لا يحتسب العداد طلب الرجوع بعد تأكيد المالك استلامه فردياً،
+   حتى إن بقيت الحزمة/الكيس مفتوحة لاستلام بقية الطلبات. */
+try{
+ document.documentElement.dataset.build='246';
+ const h=document.querySelector('#systemHealth h2');
+ if(h)h.textContent='🩺 صحة النظام — AK Delivery 246';
+}catch(_){}
+</script>
