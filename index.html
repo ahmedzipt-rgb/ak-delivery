@@ -4183,11 +4183,20 @@ function isOrderSettled(o){
 // v144: لا يدخل الطلب أرشيف الرجوع ولا يخرج من العدادات إلا بعد أن يؤكد المالك استلامه.
 function returnedOrderIdSet(){
   if(!Array.isArray(db.returnBatches))db.returnBatches=[];
-  const batches=db.returnBatches
-    .filter(b=>b&&!b.deletedAt&&!b.duplicateHidden&&(b.status==='owner_confirmed'||b.ownerConfirmedAt)&&Array.isArray(b.orderIds))
-    .flatMap(b=>b.orderIds).map(String);
+  const confirmedBatches=db.returnBatches.filter(b=>b&&!b.deletedAt&&!b.duplicateHidden&&
+    (b.status==='owner_confirmed'||b.ownerConfirmedAt)&&Array.isArray(b.orderIds));
+  const batches=confirmedBatches.flatMap(b=>b.orderIds).map(String);
+  // أكياس الرجوع v232 لها مراحل مستقلة عن الحزم القديمة:
+  // تأكيد المالك لكل طلب يسجل في ownerReceivedOrderIds،
+  // واكتمال الكيس يسجل في allOrdersReceivedAt / bagStatus.
+  const confirmedBagOrders=db.returnBatches.filter(b=>b&&!b.deletedAt&&!b.duplicateHidden&&
+    b.bagType==='worker_return_bag').flatMap(b=>{
+      const received=(b.ownerReceivedOrderIds||[]).map(String);
+      const allReceived=!!(b.allOrdersReceivedAt||b.bagStatus==='owner_confirmed');
+      return allReceived?[...(b.orderIds||[]).map(String),...received]:received;
+    });
   const individual=(db.orders||[]).filter(o=>o&&!o.deletedAt&&o.returnOwnerConfirmedAt).map(o=>String(o.id));
-  return new Set([...batches,...individual]);
+  return new Set([...batches,...confirmedBagOrders,...individual]);
 }
 function isOrderReturnArchived(o){
   // v157: لا تُخْفِ طلباً عاد إلى حالة عمل نشطة بسبب حزمة رجوع قديمة.
@@ -11195,4 +11204,50 @@ html[data-ak-theme="dark"] .page small{
   color:#cbd5e1!important;
 }
 </style>
+
+
+
+<style id="ak-unified-dark-blue-fields-v245">
+/* v245: توحيد الخانات الفاتحة في جميع الصفحات مع إبقاء النص واضحاً. */
+html[data-ak-theme="dark"] .ak218-account-stat,
+html[data-ak-theme="dark"] .ak218-worker-stats .ak218-account-stat,
+html[data-ak-theme="dark"] .page .stat,
+html[data-ak-theme="dark"] .page .stat-card,
+html[data-ak-theme="dark"] .page .summary-card,
+html[data-ak-theme="dark"] .page .metric-card,
+html[data-ak-theme="dark"] .page [style*="background:#fff"],
+html[data-ak-theme="dark"] .page [style*="background: #fff"],
+html[data-ak-theme="dark"] .page [style*="background-color:#fff"],
+html[data-ak-theme="dark"] .page [style*="background-color: #fff"],
+html[data-ak-theme="dark"] .page [style*="background:#f8fafb"],
+html[data-ak-theme="dark"] .page [style*="background: #f8fafb"],
+html[data-ak-theme="dark"] .page [style*="background:#f8f9fa"],
+html[data-ak-theme="dark"] .page [style*="background: #f8f9fa"],
+html[data-ak-theme="dark"] .page [style*="background-color: white"]{
+  background:#123b63!important;
+  background-color:#123b63!important;
+  color:#f8fafc!important;
+  border-color:#527da4!important;
+}
+html[data-ak-theme="dark"] .ak218-account-stat small,
+html[data-ak-theme="dark"] .ak218-account-stat b,
+html[data-ak-theme="dark"] .page .stat *,
+html[data-ak-theme="dark"] .page .stat-card *,
+html[data-ak-theme="dark"] .page .summary-card *,
+html[data-ak-theme="dark"] .page .metric-card *{
+  color:#f8fafc!important;
+}
+html[data-ak-theme="dark"] .page input:not([type="checkbox"]):not([type="radio"]),
+html[data-ak-theme="dark"] .page select,
+html[data-ak-theme="dark"] .page textarea{
+  background:#0f2742!important;color:#f8fafc!important;border-color:#527da4!important;
+}
+</style>
+<script id="ak-return-count-and-theme-v245">
+try{
+  document.documentElement.dataset.build='245';
+  const h=document.querySelector('#systemHealth h2');
+  if(h)h.textContent='🩺 صحة النظام — AK Delivery 245';
+}catch(_){}
+</script>
 
