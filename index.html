@@ -4477,10 +4477,21 @@ var pdfParsedOrders=[];
 var pdfImportFileName='';
 
 function pdfNormCode(v){
- let x=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ let x=String(v||'').replace(/[٠-٩۰-۹]/g,ch=>String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)%10)).toUpperCase().replace(/[^A-Z0-9]/g,'');
  let m=x.match(/^(\d{6,})([A-Z]{2,4})$/);
  if(m)x=m[2]+m[1];
  return x;
+}
+function pdfUniqueImportRows(rows){
+ const seen=pdfExistingCodeSet(),unique=[];
+ let rejected=0;
+ (rows||[]).forEach(o=>{
+   const code=pdfNormCode(o&&o.code);
+   if(!code||seen.has(code)){rejected++;return;}
+   seen.add(code);
+   unique.push(o);
+ });
+ return {rows:unique,rejected};
 }
 function pdfExistingCodeSet(){
  const set=new Set();
@@ -4657,9 +4668,9 @@ function togglePdfOrder(i,v){if(pdfParsedOrders[i]&&!pdfParsedOrders[i].duplicat
 function selectPdfOrders(v){pdfParsedOrders.forEach(o=>{if(!o.duplicate)o.selected=!!v});renderPdfImportPreview()}
 function importSelectedPdfOrders(){
  if(session.role!=='owner')return;
- const existing=pdfExistingCodeSet();
- const selected=pdfParsedOrders.filter(o=>o.selected&&!o.duplicate&&!existing.has(pdfNormCode(o.code)));
- if(!selected.length)return alert('لم يتم اختيار أي طلب جديد للنسخ.');
+ const checked=pdfUniqueImportRows(pdfParsedOrders.filter(o=>o.selected&&!o.duplicate));
+ const selected=checked.rows;
+ if(!selected.length)return alert(checked.rejected?'تم رفض الطلبات المكررة أو الموجودة مسبقًا. لا يمكن استيرادها.':'لم يتم اختيار أي طلب جديد للنسخ.');
  const importW=selectedImportWorkerV206('pdfWorkerSelect');
  if(!importW)return alert('اختر موزع هذه الحزمة قبل نسخ طلبات PDF.');
  if(!confirm('سيتم نسخ '+selected.length+' طلب وإسنادها مباشرة إلى '+(importW.name||'الموزع')+'. متابعة؟'))return;
@@ -4684,7 +4695,7 @@ async function readOrdersExcel(ev){const file=ev.target.files&&ev.target.files[0
 function renderExcelImportPreview(){const total=excelParsedOrders.length,dup=excelParsedOrders.filter(x=>x.duplicate).length,sel=excelParsedOrders.filter(x=>x.selected&&!x.duplicate).length;excelImportStatus.innerHTML='الملف: <b>'+htmlEscape(excelImportFileName)+'</b> — تم التعرف على <b>'+total+'</b> طلب — جديد مختار: <b>'+sel+'</b> — موجود سابقًا أو مكرر داخل الملف: <b>'+dup+'</b>';if(!total){excelImportPreview.innerHTML='<b>لم يتم العثور على رموز طلبات صالحة.</b>';return;}excelImportPreview.innerHTML='<div class="pdf-import-table-wrap"><table class="pdf-import-table"><tr><th>اختيار</th><th>رمز الطلب</th><th>المستلم</th><th>الهاتف</th><th>القيمة</th><th>العنوان</th><th>الحالة</th></tr>'+excelParsedOrders.map((o,i)=>'<tr class="'+(o.duplicate?'pdf-dup':'pdf-new')+'"><td><input type="checkbox" '+(o.selected&&!o.duplicate?'checked':'')+' '+(o.duplicate?'disabled':'')+' onchange="toggleExcelOrder('+i+',this.checked)"></td><td><b>'+htmlEscape(o.code)+'</b></td><td>'+htmlEscape(o.name)+'</td><td dir="ltr">'+htmlEscape(o.phone||'')+'</td><td>'+cash(o.amount||0)+'</td><td>'+htmlEscape(o.address||'')+'</td><td>'+(o.duplicate?'موجود سابقًا / مكرر':'جديد')+'</td></tr>').join('')+'</table></div>';}
 function toggleExcelOrder(i,v){if(excelParsedOrders[i]&&!excelParsedOrders[i].duplicate){excelParsedOrders[i].selected=!!v;renderExcelImportPreview();}}
 function selectExcelOrders(v){excelParsedOrders.forEach(o=>{if(!o.duplicate)o.selected=!!v;});renderExcelImportPreview();}
-function importSelectedExcelOrders(){if(session.role!=='owner')return;const existing=pdfExistingCodeSet();const selected=excelParsedOrders.filter(o=>o.selected&&!o.duplicate&&!existing.has(pdfNormCode(o.code)));if(!selected.length)return alert('لم يتم اختيار أي طلب جديد. الطلبات الموجودة أو المكررة مستبعدة تلقائيًا.');const importW=selectedImportWorkerV206('excelWorkerSelect');if(!importW)return alert('اختر موزع هذه الحزمة قبل إضافة طلبات Excel.');if(!confirm('سيتم إضافة '+selected.length+' طلب وإسنادها مباشرة إلى '+(importW.name||'الموزع')+'. متابعة؟'))return;let nums=db.orders.map(o=>{let m=String(o.seq||'').match(/^AK(\d+)$/i);return m?+m[1]:(/^\d+$/.test(String(o.seq||''))?+o.seq:0)}),n=(nums.length?Math.max(...nums):0),t=tm(),stamp=Date.now();selected.forEach((x,i)=>{const seq='AK'+String(n+i+1).padStart(6,'0');const o={id:'XLS'+stamp+i,seq,clientNo:x.code,sender:'',recipient:x.name||'بدون اسم',phone:x.phone||'',address:x.address||'',city:x.city||'وجدة',product:'',amount:+x.amount||0,worker:String(importW.id),status:'في الطريق',statusEnteredAt:isoNow(),importSource:'EXCEL',importFile:excelImportFileName,history:[{time:t,text:'طلب جديد — استيراد Excel — بواسطة '+actorName()},{time:t,text:'في الطريق — بانتظار الوصول إلى الموزع — بواسطة '+actorName()}],remarks:[],modifiedAt:isoNow(),modifiedBy:actorName()};db.orders.push(o);createPendingDeliveryTransfer(o,importW,'إرسال تلقائي إلى الموزع '+importW.name+' — في الطريق');});localStorage.setItem(K,JSON.stringify(db));save();alert('تمت إضافة '+selected.length+' طلبات Excel بنجاح.');excelParsedOrders=[];excelImportPreview.innerHTML='';excelImportStatus.textContent='';excelFileInput.value='';go('deliveryTransfers','deliveryTransfers');}
+function importSelectedExcelOrders(){if(session.role!=='owner')return;const checked=pdfUniqueImportRows(excelParsedOrders.filter(o=>o.selected&&!o.duplicate));const selected=checked.rows;if(!selected.length)return alert(checked.rejected?'تم رفض الطلبات المكررة أو الموجودة مسبقًا. لا يمكن استيرادها.':'لم يتم اختيار أي طلب جديد. الطلبات الموجودة أو المكررة مستبعدة تلقائيًا.');const importW=selectedImportWorkerV206('excelWorkerSelect');if(!importW)return alert('اختر موزع هذه الحزمة قبل إضافة طلبات Excel.');if(!confirm('سيتم إضافة '+selected.length+' طلب وإسنادها مباشرة إلى '+(importW.name||'الموزع')+'. متابعة؟'))return;let nums=db.orders.map(o=>{let m=String(o.seq||'').match(/^AK(\d+)$/i);return m?+m[1]:(/^\d+$/.test(String(o.seq||''))?+o.seq:0)}),n=(nums.length?Math.max(...nums):0),t=tm(),stamp=Date.now();selected.forEach((x,i)=>{const seq='AK'+String(n+i+1).padStart(6,'0');const o={id:'XLS'+stamp+i,seq,clientNo:x.code,sender:'',recipient:x.name||'بدون اسم',phone:x.phone||'',address:x.address||'',city:x.city||'وجدة',product:'',amount:+x.amount||0,worker:String(importW.id),status:'في الطريق',statusEnteredAt:isoNow(),importSource:'EXCEL',importFile:excelImportFileName,history:[{time:t,text:'طلب جديد — استيراد Excel — بواسطة '+actorName()},{time:t,text:'في الطريق — بانتظار الوصول إلى الموزع — بواسطة '+actorName()}],remarks:[],modifiedAt:isoNow(),modifiedBy:actorName()};db.orders.push(o);createPendingDeliveryTransfer(o,importW,'إرسال تلقائي إلى الموزع '+importW.name+' — في الطريق');});localStorage.setItem(K,JSON.stringify(db));save();alert('تمت إضافة '+selected.length+' طلبات Excel بنجاح.');excelParsedOrders=[];excelImportPreview.innerHTML='';excelImportStatus.textContent='';excelFileInput.value='';go('deliveryTransfers','deliveryTransfers');}
 /* v130: إصلاح الطلبات القديمة في الطريق التي لم يكن لها موزع بسبب الاستيراد السابق. */
 try{
   const activeWorkers130=(db.workers||[]).filter(w=>w&&!w.deletedAt&&!w.blocked&&w.approved!==false);
