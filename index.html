@@ -764,6 +764,24 @@ html[data-ak-theme="dark"] #appHeader #ak217ExportBtn{
   color:#ffffff!important;
 }
 </style>
+<style id="ak-pdf-duplicate-red-fix">
+/* إصلاح أولوية ألوان التكرار أمام ألوان الوضع الداكن */
+html[data-ak-theme="dark"] table.pdf-import-table tr.pdf-dup,
+html[data-ak-theme="dark"] table.pdf-import-table tr.pdf-dup > td,
+html[data-ak-theme="dark"] table.pdf-import-table tr.pdf-dup:nth-child(even) > td,
+table.pdf-import-table tr.pdf-dup,
+table.pdf-import-table tr.pdf-dup > td{
+  background:#c62828!important;
+  background-color:#c62828!important;
+  background-image:none!important;
+  color:#fff!important;
+  font-weight:700!important;
+}
+html[data-ak-theme="dark"] table.pdf-import-table tr.pdf-dup > td *,
+table.pdf-import-table tr.pdf-dup > td *{
+  color:#fff!important;
+}
+</style>
 </head>
 <body>
 <div id="loginScreen" class="login-screen">
