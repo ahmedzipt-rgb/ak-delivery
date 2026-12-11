@@ -4594,11 +4594,18 @@ function parsePdfLines(lines){
    else if(cur){if(/^\d{1,2}$/.test(line))continue;cur.parts.push(line);}
  }
  finish();
- const existing=pdfExistingCodeSet(),seen=new Set();
- return rows.filter(o=>{
-   o.code=pdfNormCode(o.code);if(!o.code||seen.has(o.code))return false;seen.add(o.code);
-   o.city=pdfGuessCity(o.address)||'وجدة';o.duplicate=existing.has(o.code);o.selected=!o.duplicate;return true;
+ const existing=pdfExistingCodeSet(),seen=new Set(),out=[];
+ rows.forEach(o=>{
+   o.code=pdfNormCode(o.code);if(!o.code)return;
+   const repeatedInFile=seen.has(o.code);
+   const alreadyExists=existing.has(o.code);
+   o.city=pdfGuessCity(o.address)||'وجدة';
+   o.duplicate=alreadyExists||repeatedInFile;
+   o.selected=!o.duplicate;
+   seen.add(o.code);
+   out.push(o);
  });
+ return out;
 }
 async function ensurePdfJs(){
  if(window.pdfjsLib)return window.pdfjsLib;
