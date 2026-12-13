@@ -5,7 +5,7 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#175d79"><!-- AK Delivery v229: corrected order detail layout and swapped marked groups -->
+<meta name="theme-color" content="#175d79"><!-- AK Delivery v227: reassignment transfer repair; preserves previous history -->
 <title>مسيّر التوصيل</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f6f8;color:#222}header{background:#175d79;color:#fff;padding:15px;font-size:21px;font-weight:bold}.app{display:flex;min-height:100vh}aside{width:210px;background:#11191d;color:#ccd4d8;padding:15px 0}aside h3{padding:0 15px;color:white}aside button{width:100%;text-align:right;padding:11px 15px;border:0;background:none;color:inherit}aside button:hover{background:#263238}main{flex:1;padding:14px;overflow:auto}.card{background:white;padding:14px;border-radius:9px;margin-bottom:12px;box-shadow:0 1px 5px #0001}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}input,select,textarea{width:100%;padding:9px;border:1px solid #d6dce1;border-radius:6px}button{cursor:pointer}.btn{border:0;border-radius:5px;padding:8px 11px;color:white;background:#1882b3}table{width:100%;border-collapse:collapse}th,td{padding:9px;border-bottom:1px solid #eee;text-align:right;font-size:13px}.code{color:#1769aa;text-decoration:underline;font-weight:bold;cursor:pointer}.page{display:none}.page.on{display:block}.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:10}.drawer{position:absolute;right:0;top:0;width:min(510px,100%);height:100%;background:white;padding:16px;overflow:auto}.close{float:left;font-size:25px;border:0;background:none}.info{display:grid;grid-template-columns:115px 1fr;gap:7px;font-size:13px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;padding:12px 0;border-block:1px solid #ddd}.actions button{border:0;border-radius:5px;padding:8px;color:#fff}.g{background:#168b55}.y{background:#e2ad09;color:#222!important}.r{background:#dc3d4b}.gr{background:#697681}.c{background:#05aeca}.log{font-size:12px;line-height:1.8}.badge{background:#e8eef3;padding:4px 7px;border-radius:12px}.transit-badge{background:#ff3b30!important;color:#fff!important;font-weight:800!important;min-width:28px;display:inline-block;text-align:center;box-shadow:0 0 0 2px #ffffff33}aside .badge,aside .menu-count{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:2px 7px;margin:0;position:absolute;left:14px;top:50%;transform:translateY(-50%);border-radius:999px;background:#ffd54f;color:#111;font-weight:900;font-size:12px;box-shadow:0 0 0 2px #ffffff22}aside button{position:relative;padding-left:54px!important}aside .transit-badge{background:#ff3b30!important;color:#fff!important}aside button.menu-active{background:#175d79!important;color:#fff!important;font-weight:800;box-shadow:inset -4px 0 0 #39b8ff}aside button.menu-active .badge,aside button.menu-active .menu-count{box-shadow:0 0 0 2px #fff6}@media(max-width:650px){aside{width:135px;font-size:11px}main{padding:7px}.drawer{width:95%}th,td{font-size:11px;padding:6px}}
 .phone-ltr{direction:ltr!important;unicode-bidi:bidi-override;display:inline-block;text-align:left}
@@ -5139,32 +5139,27 @@ function openOrder(id){
  if(!o)return;
  let w=db.workers.find(x=>x.id===o.worker);
  dcode.textContent=o.clientNo||'بدون رمز';
- detail.innerHTML=`<div class="info" style="display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:start!important;direction:rtl!important">
- <div class="info-swap-group" style="display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:7px 8px;align-content:start;min-width:0">
- <b>خصم ثمن التوصيل</b><span>- ${cash(deliveryFeeForOrder(o))}</span>
- <b>إرسال الطلب للموزع</b><span>${latestDeliveryTransferForOrder(o.id)?('✓ '+htmlEscape(latestDeliveryTransferForOrder(o.id).sentLabel||o.deliverySentLabel||'تم الإرسال')):'لم يُرسل بعد'}</span>
- <b>المنتج</b><span>${o.product||'—'}</span>
- </div>
- <div class="info-swap-group" style="display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:7px 8px;align-content:start;min-width:0">
- <b>المرسل</b><span>${o.sender}</span>
- <b>المستلم</b><span>${o.recipient}</span>
- <b>المدينة</b><span>${o.city}</span>
- <b>قيمة الطلب</b><span>${cash(o.amount)}</span>
- </div>
- <div class="info-rest" style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr) minmax(0,.72fr) minmax(0,1fr);gap:7px 8px;min-width:0">
+ detail.innerHTML=`<div class=info>
  <b>رقم الترتيب</b><span dir="ltr"><b>${formatSeq(o.seq)}</b></span>
+ <b>المرسل</b><span>${o.sender}</span>
  <b>رمز الطلب</b><span>${o.clientNo||'—'}</span>
+ <b>المستلم</b><span>${o.recipient}</span>
  ${Array.isArray(o.customerTransfers)&&o.customerTransfers.length?`<b>الزبائن السابقون</b><span>${o.customerTransfers.map(t=>htmlEscape(t.fromRecipient||'—')).join(' ← ')}</span>`:''}
  <b>العنوان</b><span>${o.address||'—'}</span>
- <b>الهاتف</b><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0">
+ <b>المدينة</b><span>${o.city}</span>
+ <b>الهاتف</b><span style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;white-space:nowrap">
    <a href="tel:${normalizePhoneNumber(o.phone)}" dir="ltr" style="direction:ltr;unicode-bidi:plaintext;display:inline-block;text-align:left;font-size:12px">${o.phone}</a>
    <span style="display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap">
      <button class="btn g" style="padding:5px 6px;font-size:11px;white-space:nowrap" onclick="contactPhone('${o.phone}')">📞 اتصال</button>
      <button class="btn c" style="padding:5px 6px;font-size:11px;white-space:nowrap" onclick="contactWhatsApp('${o.phone}','${o.recipient}')">💬 واتساب</button>
    </span>
  </span>
+ <b>قيمة الطلب</b><span>${cash(o.amount)}</span>
+ <b>خصم ثمن التوصيل</b><span>- ${cash(deliveryFeeForOrder(o))}</span>
  <b>الصافي بعد التوصيل</b><span><b>${cash((+o.amount||0)-deliveryFeeForOrder(o))}</b></span>
+ <b>إرسال الطلب للموزع</b><span>${latestDeliveryTransferForOrder(o.id)?('✓ '+htmlEscape(latestDeliveryTransferForOrder(o.id).sentLabel||o.deliverySentLabel||'تم الإرسال')):'لم يُرسل بعد'}</span>
  <b>تأكيد استلام الموزع</b><span>${latestDeliveryTransferForOrder(o.id)?.status==='received'?('✓ '+htmlEscape(latestDeliveryTransferForOrder(o.id).receivedLabel||o.deliveryReceivedLabel||'تم التأكيد')):'لم يؤكد بعد'}</span>
+ <b>المنتج</b><span>${o.product||'—'}</span>
  <b>الموزع</b><span>${w?.name||'—'}</span>
  <b>الحالة</b><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span>${statusDisplayName(o.status)}${o.deletedAt?' — <span class="badge" style="background:#b91c1c;color:white">محذوف</span>':''}</span>${daysBadge(o)}</span>
  ${o.deletedAt?`<b>تاريخ الحذف</b><span>${new Date(o.deletedAt).toLocaleString('ar-MA')}${o.deletedBy?' — بواسطة '+htmlEscape(o.deletedBy):''}</span>`:''}
@@ -5175,7 +5170,6 @@ function openOrder(id){
  ${o.postponeDate?`<b>مؤجل إلى</b><span>${o.postponeDate}</span>`:''}
  ${Array.isArray(o.customerTransfers)&&o.customerTransfers.length?`<b>آخر تحويل</b><span>${htmlEscape(o.customerTransfers[o.customerTransfers.length-1].label||'')}</span>`:''}
  ${(db.customerChangeRequests||[]).some(r=>!r.deletedAt&&String(r.orderId)===String(o.id)&&r.status==='pending')?`<b>تغيير الزبون</b><span class="badge">بانتظار استقبال الموزع</span>`:''}
- </div>
  </div>
  
  ${orderLifecycleSummary(o)}`;
