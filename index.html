@@ -5173,6 +5173,25 @@ function openOrder(id){
  </div>
  
  ${orderLifecycleSummary(o)}`;
+
+// v251: تبديل مواضع مجموعتي الحقول المحددتين فقط داخل شبكة التفاصيل.
+// نبدّل أماكن أزواج العنوان والقيمة مع إبقاء محتوى كل زوج كما هو.
+(function(){
+ const grid=detail.querySelector('.info');
+ if(!grid)return;
+ const items=Array.from(grid.children);
+ function swapPair(labelA,labelB){
+   const findPair=label=>items.findIndex(el=>el.tagName==='B'&&el.textContent.trim()===label);
+   const a=findPair(labelA),b=findPair(labelB);
+   if(a<0||b<0||!items[a+1]||!items[b+1])return;
+   [items[a],items[b]]=[items[b],items[a]];
+   [items[a+1],items[b+1]]=[items[b+1],items[a+1]];
+ }
+ swapPair('المستلم','خصم ثمن التوصيل');
+ swapPair('المدينة','إرسال الطلب للموزع');
+ swapPair('قيمة الطلب','المنتج');
+ items.forEach(node=>grid.appendChild(node));
+})();
  history.innerHTML=orderLifecycleEntries(o).map(h=>`<div><b>${htmlEscape(h.time)}</b> : ${htmlEscape(h.text)}</div>`).join('')||'لا يوجد سجل';
  remarks.innerHTML=(o.remarks||[]).slice().reverse().map(r=>`<div><b>${r.time}</b> : ${r.text}</div>`).join('')||'لا توجد تعليقات';
  ownerPanelRender();
