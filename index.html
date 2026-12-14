@@ -876,7 +876,7 @@ table.pdf-import-table tr.pdf-dup > td *{
 <div id="excelImportStatus" class="pdf-import-note"></div><div id="excelImportPreview" style="margin-top:12px"></div>
 </div></section>
 <section id=deletedOrders class=page><div class=card><h2>🗑️ المحذوفات</h2><input id=deletedOrdersSearch type=search placeholder="ابحث برمز الطلب أو الاسم أو الهاتف" oninput="renderDeletedOrders()"><div id=deletedOrdersList></div></div></section>
-<section id=add class=page><div class=card><h2>إضافة طلب جديد</h2><form onsubmit="add(event)"><div class=grid><input id=seq type=text placeholder="رقم الترتيب" readonly><input id=sender placeholder="اسم الزبون المرسل" required><input id=clientNo placeholder="رمز الطلب المرسل من الزبون"><input id=recipient placeholder="اسم المستلم" required><input id=phone placeholder="الهاتف" required><input id=address placeholder="العنوان"><input id=city placeholder="المدينة" value="وجدة"><input id=product placeholder="المنتج"><input id=amount type=number step=.01 placeholder="القيمة">
+<section id=add class=page><div class=card><h2>إضافة طلب جديد</h2><form onsubmit="add(event)"><div class=grid><input id=seq type=text placeholder="رقم الترتيب" readonly><input id=sender placeholder="اسم الزبون المرسل" required><input id=clientNo placeholder="رمز الطلب المرسل من الزبون"><input id=recipient placeholder="اسم المستلم" required><input id=phone placeholder="الهاتف" required><input id=address placeholder="العنوان"><input id=city placeholder="المدينة" value="وجدة"><input id=product placeholder="المنتج"><label style="display:flex;align-items:center;gap:7px;font-weight:700"><input id=hasProductChange type=checkbox style="width:auto"> تبديل المنتج (CH)</label><input id=amount type=number step=.01 placeholder="القيمة">
 <div>
   <label style="display:block;font-weight:700;margin:0 0 5px">إسناد الطلب إلى الموزع</label>
   <select id=worker></select>
@@ -1069,6 +1069,7 @@ table.pdf-import-table tr.pdf-dup > td *{
 <input id=eAddress placeholder="العنوان">
 <input id=eCity placeholder="المدينة">
 <input id=eProduct placeholder="المنتج">
+<label style="display:flex;align-items:center;gap:7px;font-weight:700"><input id=eHasProductChange type=checkbox style="width:auto"> تبديل المنتج (CH)</label>
 <input id=eAmount type=number step=.01 placeholder="القيمة">
 <select id=eWorker></select>
 <select id=eStatus>
@@ -4757,7 +4758,7 @@ function add(e){
  if(hasExistingOrderCode(clientNo.value))return alert('هذا الطلب موجود بالفعل ولن يتم تكراره: '+clientNo.value);
  let t=tm(),code='MP'+String(Date.now()).slice(-9);seq.value=nextSeq();
  const wid=String(worker.value||'');
- const o={id:code,seq:seq.value,sender:sender.value,clientNo:clientNo.value,recipient:recipient.value,phone:phone.value,address:address.value,city:city.value,product:product.value,amount:+amount.value,worker:wid,status:'في الطريق',statusEnteredAt:isoNow(),history:[{time:t,text:'طلب جديد — بواسطة '+actorName()},{time:t,text:'في الطريق — بانتظار الوصول إلى الموزع — بواسطة '+actorName()}],remarks:firstComment.value?[{time:t,text:firstComment.value+' — بواسطة '+actorName()}]:[],modifiedAt:isoNow(),modifiedBy:actorName()};
+ const o={id:code,seq:seq.value,sender:sender.value,clientNo:clientNo.value,recipient:recipient.value,phone:phone.value,address:address.value,city:city.value,product:product.value,hasProductChange:!!hasProductChange.checked,amount:+amount.value,worker:wid,status:'في الطريق',statusEnteredAt:isoNow(),history:[{time:t,text:'طلب جديد — بواسطة '+actorName()},{time:t,text:'في الطريق — بانتظار الوصول إلى الموزع — بواسطة '+actorName()}],remarks:firstComment.value?[{time:t,text:firstComment.value+' — بواسطة '+actorName()}]:[],modifiedAt:isoNow(),modifiedBy:actorName()};
  db.orders.push(o);
  if(wid){
    const w=db.workers.find(x=>String(x.id)===wid&&!x.deletedAt);
@@ -5030,7 +5031,7 @@ function render(){
  const searching=!!String(search?.value||'').trim();
  title.textContent=searching?'نتائج البحث في جميع الطلبات':statusDisplayName(filter);
  let a=visibleOrders();
- rows.innerHTML=a.map(o=>{try{return `<tr${o.deletedAt?' style="opacity:.78;background:#fff3f3"':''}><td><b dir="ltr">${formatSeq(o.seq)}</b></td><td class=code onclick="openOrder('${o.id}')"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;vertical-align:middle"><span>${htmlEscape(o.clientNo||'—')}</span>${o.clientNo?`<button type="button" class="btn gr" title="نسخ رمز الطلب" aria-label="نسخ رمز الطلب" style="display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;font-size:15px;line-height:1;min-width:28px;width:28px;height:26px;flex:0 0 28px" data-copy-order-code="${encodeURIComponent(String(o.clientNo))}" onclick="event.stopPropagation();copyOrderCodeV228(decodeURIComponent('${encodeURIComponent(String(o.clientNo))}'),this)">▢</button>`:''}</span>${o.deletedAt?'<div><span class="badge" style="background:#b91c1c;color:white">محذوف</span></div>':''}${deliveryCompletedTimeLabel(o)?`<div class="ak-delivered-time">🕒 (${htmlEscape(o.status||"—")}): ${htmlEscape(deliveryCompletedTimeLabel(o))}</div>`:''}</td><td>${htmlEscape(o.recipient||'—')}</td><td>${htmlEscape(o.address||'—')}${o.city?'، '+htmlEscape(o.city):''}</td><td class="stay-days-col" style="text-align:center">${daysBadge(o)}</td><td>
+ rows.innerHTML=a.map(o=>{try{return `<tr${o.deletedAt?' style="opacity:.78;background:#fff3f3"':''}><td><b dir="ltr">${formatSeq(o.seq)}</b></td><td class=code onclick="openOrder('${o.id}')"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;vertical-align:middle"><span>${htmlEscape(o.clientNo||'—')}</span>${o.hasProductChange?'<div style="margin-top:3px"><span class="badge" style="background:#fff0c2;color:#805500;font-weight:900;letter-spacing:1px">CH</span></div>':''}${o.clientNo?`<button type="button" class="btn gr" title="نسخ رمز الطلب" aria-label="نسخ رمز الطلب" style="display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;font-size:15px;line-height:1;min-width:28px;width:28px;height:26px;flex:0 0 28px" data-copy-order-code="${encodeURIComponent(String(o.clientNo))}" onclick="event.stopPropagation();copyOrderCodeV228(decodeURIComponent('${encodeURIComponent(String(o.clientNo))}'),this)">▢</button>`:''}</span>${o.deletedAt?'<div><span class="badge" style="background:#b91c1c;color:white">محذوف</span></div>':''}${deliveryCompletedTimeLabel(o)?`<div class="ak-delivered-time">🕒 (${htmlEscape(o.status||"—")}): ${htmlEscape(deliveryCompletedTimeLabel(o))}</div>`:''}</td><td>${htmlEscape(o.recipient||'—')}</td><td>${htmlEscape(o.address||'—')}${o.city?'، '+htmlEscape(o.city):''}</td><td class="stay-days-col" style="text-align:center">${daysBadge(o)}</td><td>
 <div dir="ltr" style="direction:ltr;unicode-bidi:bidi-override;display:inline-block">${htmlEscape(o.phone||"")}</div>
 <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">
 <button class="btn g" style="padding:5px 7px;font-size:11px" onclick="contactPhone(decodeURIComponent('${encodeURIComponent(String(o.phone||''))}'))">📞</button>
@@ -7290,6 +7291,7 @@ function openEdit(){
   eAddress.value=o.address||'';
   eCity.value=o.city||'';
   eProduct.value=o.product||'';
+  eHasProductChange.checked=!!o.hasProductChange;
   eAmount.value=o.amount||0;
   eOwnerNote.value=o.ownerNote||'';
   eWorker.innerHTML='<option value="">اختر الموزع</option>'+db.workers.map(w=>`<option value="${w.id}" ${w.id===o.worker?'selected':''}>${w.name}</option>`).join(''); eStatus.value=o.status||'قيد التوزيع';
@@ -7306,6 +7308,7 @@ function saveEdit(){
   o.address=eAddress.value.trim();
   o.city=eCity.value.trim();
   o.product=eProduct.value.trim();
+  o.hasProductChange=!!eHasProductChange.checked;
   o.amount=+eAmount.value||0;
   const previousStatus=o.status;
   o.worker=eWorker.value;
