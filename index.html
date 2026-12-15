@@ -5118,6 +5118,7 @@ function orderLifecycleSummary(o){
 }
 
 function openOrder(id){
+ document.body.classList.add('ak-order-detail-open');
  const _overlay=document.getElementById('overlay');
  if(_overlay&&window.innerWidth<=650){
    // إعادة طبقة التفاصيل إلى مستوى الصفحة لتغطي الشاشة كاملة على الهاتف.
@@ -6856,13 +6857,6 @@ function exportPDF(){
 </style></head><body><h1>بيانات الطلبات - ${htmlEscape(filter)}</h1><p>عدد الطلبات: ${data.length}</p><table><tr><th>رقم الترتيب</th><th>رمز الطلب</th><th>المرسل</th><th>المستلم</th><th>العنوان</th><th>الهاتف</th><th>المنتج</th><th>القيمة</th><th>الموزع</th><th>الحالة</th><th>التعليق</th></tr>${rowsHtml}</table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
 
 
-<style id="ak-detail-hide-horizontal-header-v1">
-/* إخفاء شريط عناوين القائمة أثناء فتح تفاصيل الطلب فقط؛ يعود تلقائياً عند الإغلاق. */
-body.ak-order-detail-open #orderHeaderFixed,
-body.ak-order-detail-open #orderListCard>table>thead{
-  display:none!important;visibility:hidden!important;pointer-events:none!important;
-}
-</style>
 </body></html>`);
  w.document.close();
 }
@@ -11776,3 +11770,9 @@ body{
 </style>
 
 
+
+<style id="ak-detail-hide-horizontal-header-v2">
+/* عند فتح تفاصيل الطلب، أخفِ شريط عناوين القائمة الثابت فقط. */
+body.ak-order-detail-open #orderHeaderFixed{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+body.ak-order-detail-open #orderListCard>table>thead{display:none!important;visibility:hidden!important;}
+</style>
