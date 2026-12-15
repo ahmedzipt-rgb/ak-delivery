@@ -5098,20 +5098,20 @@ function orderLifecycleSummary(o){
 
 function openOrder(id){
  const _overlay=document.getElementById('overlay');
- const _main=document.querySelector('.app > main');
- if(_overlay&&_main&&window.innerWidth<=650){
-   // ضع طبقة التفاصيل داخل مساحة المحتوى نفسها حتى لا تعبر فوق القائمة الجانبية.
-   if(_overlay.parentElement!==_main)_main.appendChild(_overlay);
-   _overlay.style.setProperty('position','absolute','important');
-   _overlay.style.setProperty('top',_main.scrollTop+'px','important');
-   _overlay.style.setProperty('left',_main.scrollLeft+'px','important');
-   _overlay.style.setProperty('right','auto','important');
-   _overlay.style.setProperty('bottom','auto','important');
-   _overlay.style.setProperty('width',_main.clientWidth+'px','important');
-   _overlay.style.setProperty('height',_main.clientHeight+'px','important');
+ if(_overlay&&window.innerWidth<=650){
+   // إعادة طبقة التفاصيل إلى مستوى الصفحة لتغطي الشاشة كاملة على الهاتف.
+   if(_overlay.parentElement!==document.body)document.body.appendChild(_overlay);
+   _overlay.style.setProperty('position','fixed','important');
+   _overlay.style.setProperty('inset','0','important');
+   _overlay.style.setProperty('top','0','important');
+   _overlay.style.setProperty('right','0','important');
+   _overlay.style.setProperty('bottom','0','important');
+   _overlay.style.setProperty('left','0','important');
+   _overlay.style.setProperty('width','100vw','important');
+   _overlay.style.setProperty('height','100dvh','important');
    _overlay.style.setProperty('box-sizing','border-box','important');
-   _overlay.style.setProperty('overflow','hidden','important');
-   _overlay.style.setProperty('z-index','1000','important');
+   _overlay.style.setProperty('overflow','auto','important');
+   _overlay.style.setProperty('z-index','10000','important');
  }
  const _drawer=document.querySelector('#overlay > .drawer');
  if(_drawer){
@@ -5124,6 +5124,14 @@ function openOrder(id){
    _drawer.style.setProperty('position',window.innerWidth<=650?'absolute':'fixed','important');
    _drawer.style.setProperty('top','0','important');
    _drawer.style.setProperty('bottom','0','important');
+   if(window.innerWidth<=650){
+     _drawer.style.setProperty('left','0','important');
+     _drawer.style.setProperty('right','0','important');
+     _drawer.style.setProperty('width','100%','important');
+     _drawer.style.setProperty('height','100%','important');
+     _drawer.style.setProperty('max-width','none','important');
+     _drawer.style.setProperty('box-sizing','border-box','important');
+   }
    if(desktopMode){
      // العربية: القائمة يمين، الفرنسية: القائمة يسار.
      if(isFr){
