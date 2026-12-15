@@ -6785,7 +6785,7 @@ function exportExcel(){
  if(!data.length)return alert('لا توجد طلبات لتصديرها');
  let headers=['رقم الترتيب','رمز الطلب','المرسل','المستلم','العنوان','المدينة','الهاتف','المنتج','القيمة','الموزع','الحالة','سبب الرفض','مؤجل إلى','تاريخ الإدخال','آخر تعليق'];
  let body=data.map(r=>'<tr><td>'+htmlEscape(r.seq)+'</td><td>'+htmlEscape(r.code)+'</td><td>'+htmlEscape(r.sender)+'</td><td>'+htmlEscape(r.recipient)+'</td><td>'+htmlEscape(r.address)+'</td><td>'+htmlEscape(r.city)+'</td><td>'+htmlEscape(r.phone)+'</td><td>'+htmlEscape(r.product)+'</td><td>'+r.amount+'</td><td>'+htmlEscape(r.worker)+'</td><td>'+htmlEscape(r.status)+'</td><td>'+htmlEscape(r.reject)+'</td><td>'+htmlEscape(r.postpone)+'</td><td>'+htmlEscape(r.created)+'</td><td>'+htmlEscape(r.comment)+'</td></tr>').join('');
- let html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table border="1"><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+body+'</table></body></html>';
+ let html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table border="1"><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+body+'</table>';
  let blob=new Blob(['\\ufeff',html],{type:'application/vnd.ms-excel;charset=utf-8'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='بيانات_الطلبات_'+String(filter).replace(/\\s+/g,'_')+'.xls';
@@ -11494,3 +11494,64 @@ main>.page.on{
 }
 </style>
 
+
+<style id="ak-stationary-layout-final-v2">
+/* تخطيط التمرير النهائي: القائمة الجانبية ثابتة، ومحتوى الصفحة وحده قابل للتمرير */
+html,body{
+  width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+  margin:0!important;overflow:hidden!important;
+}
+body{display:flex!important;flex-direction:column!important;}
+#appHeader{
+  position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+  flex:0 0 auto!important;width:100%!important;z-index:200!important;
+}
+.app{
+  display:flex!important;flex:1 1 0!important;
+  width:100%!important;height:0!important;min-height:0!important;max-height:none!important;
+  overflow:hidden!important;align-items:stretch!important;
+}
+.app>aside{
+  position:relative!important;top:auto!important;align-self:stretch!important;
+  flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+  z-index:100!important;
+}
+.app>main{
+  position:relative!important;flex:1 1 0!important;width:0!important;min-width:0!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+}
+.app>main>.page.on{
+  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+}
+#list.page.on{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;}
+#orderHeaderFixed{
+  display:block!important;position:sticky!important;top:0!important;z-index:150!important;
+  width:100%!important;max-width:100%!important;margin-top:0!important;
+  background:#fff!important;
+}
+#orderHeaderFixed .order-header-x{
+  display:block!important;width:100%!important;max-width:100%!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#orderHeaderFixed table{margin:0!important;}
+#orderListCard{
+  width:100%!important;max-width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  overflow-x:auto!important;overflow-y:visible!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#orderListCard>table>thead{display:none!important;}
+@media(max-width:650px){
+  .app>aside{flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important;}
+  .app>main{width:0!important;min-width:0!important;padding:7px!important;}
+}
+</style>
+
+</body></html>
