@@ -11916,3 +11916,83 @@ body.ak-order-detail-open #orderListCard>table>thead{display:none!important;visi
 }
 </style>
 
+
+
+<style id="ak-responsive-viewport-mode-override-v2">
+/* v2: تجاوز عرض وضع الكمبيوتر الإجباري عندما تكون الشاشة صغيرة فعلياً. */
+@media(max-width:900px){
+  html,html[data-view-mode="desktop"],html[data-view-mode="mobile"],html[data-view-mode="auto"]{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    overflow-x:hidden!important;
+  }
+  body,html[data-view-mode="desktop"] body,html[data-view-mode="mobile"] body,html[data-view-mode="auto"] body{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    overflow-x:hidden!important;
+  }
+  html[data-view-mode="desktop"] .app,
+  html[data-view-mode="mobile"] .app,
+  html[data-view-mode="auto"] .app,
+  .app{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    overflow-x:hidden!important;
+  }
+  html[data-view-mode="desktop"] #appHeader,
+  html[data-view-mode="desktop"] header,
+  #appHeader,header{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+  }
+  html[data-view-mode="desktop"] .app>aside,
+  .app>aside{
+    flex:0 0 135px!important;width:135px!important;
+    min-width:135px!important;max-width:135px!important;
+  }
+  html[data-view-mode="desktop"] .app>main,
+  html[data-view-mode="desktop"] main,
+  .app>main{
+    flex:1 1 0!important;width:0!important;
+    min-width:0!important;max-width:100%!important;
+    overflow-x:hidden!important;
+  }
+  html[data-view-mode="desktop"] main>.page.on,
+  html[data-view-mode="desktop"] #list.page.on,
+  main>.page.on,.page.on{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+  }
+  /* فرض العرض المرن على الجداول التي كانت تملك min-width أعلى specificity. */
+  html[data-view-mode="desktop"] #orderListCard table,
+  html[data-view-mode="desktop"] .page table,
+  html[data-view-mode="desktop"] .ak218-table-scroll>table,
+  html[data-view-mode="desktop"] .transfer-table,
+  #orderListCard table,.page table,.ak218-table-scroll>table,.transfer-table{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  html[data-view-mode="desktop"] #orderHeaderFixed .order-header-x,
+  html[data-view-mode="desktop"] #orderListCard,
+  html[data-view-mode="desktop"] .ak218-table-scroll,
+  html[data-view-mode="desktop"] .transfer-table-wrap,
+  html[data-view-mode="desktop"] .pdf-import-table-wrap,
+  #orderHeaderFixed .order-header-x,#orderListCard,
+  .ak218-table-scroll,.transfer-table-wrap,.pdf-import-table-wrap{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    overflow-x:hidden!important;
+  }
+  html[data-view-mode="desktop"] #orderListCard th,
+  html[data-view-mode="desktop"] #orderListCard td,
+  html[data-view-mode="desktop"] .page table th,
+  html[data-view-mode="desktop"] .page table td,
+  #orderListCard th,#orderListCard td,.page table th,.page table td{
+    min-width:0!important;max-width:100%!important;
+    padding:4px 2px!important;font-size:10px!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;
+    word-break:normal!important;line-height:1.4!important;
+  }
+  #orderListCard>table{display:table!important;overflow:visible!important;}
+  #orderListCard>table>thead,#orderListCard>table>tbody{
+    width:100%!important;min-width:0!important;
+  }
+  #orderHeaderFixed{width:100%!important;min-width:0!important;max-width:100%!important;}
+  #orderHeaderFixed table{width:100%!important;min-width:0!important;table-layout:fixed!important;}
+}
+</style>
+
