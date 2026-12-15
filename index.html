@@ -11236,6 +11236,41 @@ html[data-ak-theme="dark"] #orderListCard>table>thead>tr>th{
 
 
 
+
+<style id="ak-free-screen-scroll-v1">
+/* إلغاء أقفال التمرير والسماح بتحريك الصفحة أفقياً وعمودياً بحرية */
+html,html[data-view-mode="desktop"],html[data-view-mode="mobile"],html[data-view-mode="auto"]{
+  height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow:auto!important;overscroll-behavior:auto!important;touch-action:pan-x pan-y!important;
+}
+body,html[data-view-mode="desktop"] body,html[data-view-mode="mobile"] body,html[data-view-mode="auto"] body{
+  display:flex!important;flex-direction:column!important;
+  height:auto!important;min-height:100vh!important;max-height:none!important;
+  overflow:visible!important;overscroll-behavior:auto!important;touch-action:pan-x pan-y!important;
+}
+.app,html[data-view-mode="desktop"] .app,html[data-view-mode="mobile"] .app,html[data-view-mode="auto"] .app{
+  flex:1 0 auto!important;height:auto!important;min-height:calc(100vh - 58px)!important;
+  max-height:none!important;overflow:visible!important;align-items:stretch!important;
+}
+aside{height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow:visible!important;overscroll-behavior:auto!important;touch-action:pan-x pan-y!important;}
+main,html[data-view-mode="desktop"] main,html[data-view-mode="mobile"] main,html[data-view-mode="auto"] main{
+  flex:1 1 auto!important;height:auto!important;min-height:calc(100vh - 58px)!important;
+  max-height:none!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior:auto!important;touch-action:pan-x pan-y!important;
+}
+main>.page.on{height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;overscroll-behavior:auto!important;touch-action:pan-x pan-y!important;}
+#list.page.on{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;}
+#list.page.on>#orderListCard{height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:auto!important;
+  touch-action:pan-x pan-y!important;}
+#orderListCard,#orderHeaderFixed .order-header-x,
+.transfer-table-wrap,.pdf-import-table-wrap{
+  overscroll-behavior:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;
+}
+</style>
 </body></html>
 
 
