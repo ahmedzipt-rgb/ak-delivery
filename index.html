@@ -5315,8 +5315,39 @@ function openOrder(id){
    }
  })();
  overlay.style.display='block';
+ // إخفاء شريط العناوين ورؤوس الجدول مباشرةً أثناء فتح التفاصيل.
+ ['orderHeaderFixed','orderListCard'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el)return;
+  const nodes=id==='orderHeaderFixed'?[el]:[el.querySelector(':scope > table > thead')];
+  nodes.forEach(node=>{
+   if(!node)return;
+   if(!node.hasAttribute('data-ak-detail-display')){
+    node.setAttribute('data-ak-detail-display',JSON.stringify({
+     value:node.style.getPropertyValue('display'),
+     priority:node.style.getPropertyPriority('display')
+    }));
+   }
+   node.style.setProperty('display','none','important');
+  });
+ });
 }
-function closeDrawer(){document.body.classList.remove('ak-order-detail-open');overlay.style.display='none';current=null}
+function closeDrawer(){
+ document.body.classList.remove('ak-order-detail-open');
+ ['orderHeaderFixed','orderListCard'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el)return;
+  const nodes=id==='orderHeaderFixed'?[el]:[el.querySelector(':scope > table > thead')];
+  nodes.forEach(node=>{
+   if(!node||!node.hasAttribute('data-ak-detail-display'))return;
+   let old={};try{old=JSON.parse(node.getAttribute('data-ak-detail-display')||'{}')}catch(_){}
+   if(old.value)node.style.setProperty('display',old.value,old.priority||'');
+   else node.style.removeProperty('display');
+   node.removeAttribute('data-ak-detail-display');
+  });
+ });
+ overlay.style.display='none';current=null;
+}
 
 function openCustomerTransfer(){
  const isOwner=(session&&session.role==='owner')||ownerMode===true;
