@@ -11380,3 +11380,117 @@ try{
 }
 #orderListCard tbody td:first-child b{display:inline-block!important;visibility:visible!important;opacity:1!important}
 </style>
+
+
+<style id="ak-stationary-sidebar-and-sticky-column-bar-v1">
+/* تثبيت القائمة الجانبية والشريط الأفقي للعناوين، مع تمرير محتوى الصفحة وحده */
+html,body{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+}
+body{
+  display:flex!important;
+  flex-direction:column!important;
+}
+#appHeader,header#appHeader{
+  position:relative!important;
+  flex:0 0 auto!important;
+  z-index:100!important;
+}
+.app{
+  display:flex!important;
+  flex:1 1 0!important;
+  width:100%!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden!important;
+  align-items:stretch!important;
+}
+.app>aside{
+  position:relative!important;
+  flex:0 0 210px!important;
+  width:210px!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+  align-self:stretch!important;
+  z-index:60!important;
+}
+.app>main{
+  position:relative!important;
+  flex:1 1 0!important;
+  width:0!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-height:100%!important;
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-x pan-y!important;
+}
+main>.page.on{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#list.page.on{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+#orderHeaderFixed{
+  position:sticky!important;
+  top:0!important;
+  z-index:30!important;
+  margin-top:0!important;
+  background:#fff!important;
+}
+#orderHeaderFixed .order-header-x{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  background:inherit!important;
+}
+#orderHeaderFixed table{
+  margin:0!important;
+}
+#orderListCard{
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#orderListCard table{
+  position:relative!important;
+}
+#orderListCard thead th{
+  position:static!important;
+}
+@media(max-width:650px){
+  .app>aside{
+    flex:0 0 135px!important;
+    width:135px!important;
+  }
+  .app>main{
+    width:0!important;
+    min-width:0!important;
+  }
+}
+</style>
+
