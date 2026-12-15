@@ -5315,7 +5315,7 @@ function openOrder(id){
  })();
  overlay.style.display='block';
 }
-function closeDrawer(){overlay.style.display='none';current=null}
+function closeDrawer(){document.body.classList.remove('ak-order-detail-open');overlay.style.display='none';current=null}
 
 function openCustomerTransfer(){
  const isOwner=(session&&session.role==='owner')||ownerMode===true;
@@ -6855,6 +6855,14 @@ function exportPDF(){
 .logout{float:left;background:#b42318!important;color:#fff!important;width:auto!important;border-radius:5px;margin:0 8px;padding:7px 10px!important}
 </style></head><body><h1>بيانات الطلبات - ${htmlEscape(filter)}</h1><p>عدد الطلبات: ${data.length}</p><table><tr><th>رقم الترتيب</th><th>رمز الطلب</th><th>المرسل</th><th>المستلم</th><th>العنوان</th><th>الهاتف</th><th>المنتج</th><th>القيمة</th><th>الموزع</th><th>الحالة</th><th>التعليق</th></tr>${rowsHtml}</table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
 
+
+<style id="ak-detail-hide-horizontal-header-v1">
+/* إخفاء شريط عناوين القائمة أثناء فتح تفاصيل الطلب فقط؛ يعود تلقائياً عند الإغلاق. */
+body.ak-order-detail-open #orderHeaderFixed,
+body.ak-order-detail-open #orderListCard>table>thead{
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+</style>
 </body></html>`);
  w.document.close();
 }
