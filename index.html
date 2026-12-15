@@ -5097,6 +5097,23 @@ function orderLifecycleSummary(o){
 }
 
 function openOrder(id){
+ const _overlay=document.getElementById('overlay');
+ const _main=document.querySelector('.app > main');
+ if(_overlay&&_main&&window.innerWidth<=650){
+   // احسب مساحة المحتوى الفعلية من الشاشة؛ لا نفترض جهة القائمة أو عرضها.
+   const _r=_main.getBoundingClientRect();
+   const _left=Math.max(0,Math.round(_r.left));
+   const _right=Math.max(0,Math.round(window.innerWidth-_r.right));
+   _overlay.style.setProperty('position','fixed','important');
+   _overlay.style.setProperty('top',Math.max(0,Math.round(_r.top))+'px','important');
+   _overlay.style.setProperty('bottom',Math.max(0,Math.round(window.innerHeight-_r.bottom))+'px','important');
+   _overlay.style.setProperty('left',_left+'px','important');
+   _overlay.style.setProperty('right',_right+'px','important');
+   _overlay.style.setProperty('width',Math.max(0,Math.round(_r.width))+'px','important');
+   _overlay.style.setProperty('height',Math.max(0,Math.round(_r.height))+'px','important');
+   _overlay.style.setProperty('box-sizing','border-box','important');
+   _overlay.style.setProperty('overflow','hidden','important');
+ }
  const _drawer=document.querySelector('#overlay > .drawer');
  if(_drawer){
    // v185: مكان اللوحة واتجاهها يتبعان اللغة ووضع العرض فعلياً.
