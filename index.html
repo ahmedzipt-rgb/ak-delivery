@@ -782,42 +782,25 @@ table.pdf-import-table tr.pdf-dup > td *{
   color:#fff!important;
 }
 </style>
-<style id="ak-detail-fullscreen-final-v2">
-/* نافذة تفاصيل الطلب على الهاتف: طبقة مستقلة تغطي إطار العرض كاملاً */
-@media (max-width:650px){
-  body > #overlay{
-    position:fixed!important;
-    inset:0!important;
-    top:0!important;right:0!important;bottom:0!important;left:0!important;
-    width:100vw!important;
-    height:100vh!important;
-    height:100dvh!important;
-    max-width:none!important;
-    margin:0!important;
-    padding:0!important;
-    box-sizing:border-box!important;
-    overflow:hidden!important;
-    z-index:2147483000!important;
-    background:rgba(0,0,0,.48)!important;
-  }
-  body > #overlay > .drawer{
-    position:absolute!important;
-    inset:0!important;
-    top:0!important;right:0!important;bottom:0!important;left:0!important;
-    width:100%!important;
-    max-width:none!important;
-    min-width:0!important;
-    height:100%!important;
-    max-height:none!important;
-    margin:0!important;
-    box-sizing:border-box!important;
-    transform:none!important;
-    border-radius:0!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
-    -webkit-overflow-scrolling:touch!important;
-    z-index:2147483001!important;
-  }
+<style id="ak-detail-fullscreen-final-v3">
+/* إزالة طبقة التعتيم المرئية وجعل لوحة التفاصيل نفسها تغطي شاشة الهاتف */
+@media(max-width:650px){
+ body > #overlay{
+  position:fixed!important;inset:0!important;
+  top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  background:transparent!important;z-index:2147483000!important;
+ }
+ body > #overlay > .drawer{
+  position:fixed!important;inset:0!important;
+  top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100vw!important;max-width:none!important;min-width:0!important;
+  height:100vh!important;height:100dvh!important;max-height:none!important;
+  margin:0!important;transform:none!important;box-sizing:border-box!important;
+  border-radius:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;z-index:2147483001!important;
+ }
 }
 </style>
 </head>
@@ -5148,8 +5131,9 @@ function openOrder(id){
    _overlay.style.setProperty('width','100vw','important');
    _overlay.style.setProperty('height','100dvh','important');
    _overlay.style.setProperty('box-sizing','border-box','important');
-   _overlay.style.setProperty('overflow','auto','important');
-   _overlay.style.setProperty('z-index','10000','important');
+   _overlay.style.setProperty('overflow','hidden','important');
+   _overlay.style.setProperty('background','transparent','important');
+   _overlay.style.setProperty('z-index','2147483000','important');
  }
  const _drawer=document.querySelector('#overlay > .drawer');
  if(_drawer){
@@ -5159,9 +5143,12 @@ function openOrder(id){
    const lang=(root.dataset.lang||root.lang||'ar').toLowerCase();
    const isFr=lang==='fr';
    const desktopMode=(mode==='desktop'&&window.innerWidth>650);
-   _drawer.style.setProperty('position',window.innerWidth<=650?'absolute':'fixed','important');
+   _drawer.style.setProperty('position','fixed','important');
+   _drawer.style.setProperty('inset','0','important');
    _drawer.style.setProperty('top','0','important');
+   _drawer.style.setProperty('right','0','important');
    _drawer.style.setProperty('bottom','0','important');
+   _drawer.style.setProperty('left','0','important');
    if(window.innerWidth<=650){
      _drawer.style.setProperty('left','0','important');
      _drawer.style.setProperty('right','0','important');
@@ -11256,31 +11243,6 @@ html[data-ak-theme="dark"] #orderListCard>table>thead>tr>th{
 })();
 </script>
 
-<style id="ak-detail-sidebar-fit-v1">
-#overlay{z-index:1000!important}
-#overlay > .drawer{
- position:fixed!important;
- top:0!important;bottom:0!important;
- right:var(--ak-sidebar-width,210px)!important;
- left:0!important;
- width:calc(100vw - var(--ak-sidebar-width,210px))!important;
- max-width:calc(100vw - var(--ak-sidebar-width,210px))!important;
- min-width:0!important;
- box-sizing:border-box!important;
- overflow-x:hidden!important;
-}
-#overlay > .drawer > *{max-width:100%;box-sizing:border-box}
-#overlay > .drawer .detailSplitLayout,
-#overlay > .drawer .detailInfoColumn,
-#overlay > .drawer .detailActionsColumn{min-width:0!important;max-width:100%!important}
-@media(max-width:650px){
- #overlay > .drawer{
-  right:var(--ak-sidebar-width,135px)!important;
-  width:calc(100vw - var(--ak-sidebar-width,135px))!important;
-  max-width:calc(100vw - var(--ak-sidebar-width,135px))!important;
- }
-}
-</style>
 <script id="ak-detail-sidebar-fit-script-v1">
 (function(){
  function fit(){
@@ -11806,88 +11768,3 @@ body{
 </style>
 
 
-<style id="ak-mobile-detail-sidebar-overlap-repair-v2">
-/* حصر طبقة التعتيم ونافذة التفاصيل في مساحة المحتوى فقط؛ يبقى الشريط الجانبي خارج الطبقة. */
-@media (max-width:650px){
-  #overlay{
-    position:fixed!important;
-    top:0!important;
-    bottom:0!important;
-    left:0!important;
-    right:var(--ak-sidebar-width,135px)!important;
-    width:calc(100vw - var(--ak-sidebar-width,135px))!important;
-    height:100dvh!important;
-    z-index:1000!important;
-    overflow:hidden!important;
-  }
-  #overlay > .drawer{
-    position:absolute!important;
-    top:0!important;
-    right:0!important;
-    bottom:0!important;
-    left:0!important;
-    width:100%!important;
-    max-width:100%!important;
-    min-width:0!important;
-    height:100%!important;
-    margin:0!important;
-    transform:none!important;
-    box-sizing:border-box!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
-    -webkit-overflow-scrolling:touch!important;
-  }
-  #overlay > .drawer #detail{
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    box-sizing:border-box!important;
-  }
-}
-</style>
-
-
-<style id="ak-mobile-detail-sidebar-overlap-repair-v3">
-/* تصحيح أولوية المحددات القديمة: نافذة التفاصيل كانت تُجبر مجدداً على عرض الشاشة الكامل،
-   رغم أن طبقة التعتيم محصورة في مساحة المحتوى. */
-@media(max-width:650px){
-  html:not([data-view-mode="desktop"]) #overlay{
-    position:fixed!important;
-    top:0!important;
-    bottom:0!important;
-    left:0!important;
-    right:135px!important;
-    width:calc(100vw - 135px)!important;
-    max-width:calc(100vw - 135px)!important;
-    height:100dvh!important;
-    overflow:hidden!important;
-    box-sizing:border-box!important;
-    z-index:1000!important;
-  }
-  html:not([data-view-mode="desktop"]) #overlay > .drawer{
-    position:absolute!important;
-    top:0!important;
-    right:0!important;
-    bottom:0!important;
-    left:0!important;
-    width:100%!important;
-    max-width:100%!important;
-    min-width:0!important;
-    height:100%!important;
-    margin:0!important;
-    transform:none!important;
-    box-sizing:border-box!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
-    -webkit-overflow-scrolling:touch!important;
-    z-index:1001!important;
-  }
-  html:not([data-view-mode="desktop"]) #overlay > .drawer #detail{
-    display:block!important;
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    box-sizing:border-box!important;
-  }
-}
-</style>
