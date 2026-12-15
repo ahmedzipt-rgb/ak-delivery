@@ -11554,4 +11554,36 @@ body{display:flex!important;flex-direction:column!important;}
 }
 </style>
 
+
+<style id="ak-stationary-layout-color-restore-v3">
+/* إصلاح لون شريط العناوين مع الإبقاء على ثبات الشريطين */
+#orderHeaderFixed,
+#orderHeaderFixed .order-header-x,
+#orderHeaderFixed table,
+#orderHeaderFixed thead,
+#orderHeaderFixed tr,
+#orderHeaderFixed th{
+  background:#123b63!important;
+  background-color:#123b63!important;
+  color:#f8fafc!important;
+}
+#orderHeaderFixed th{
+  color:#f8fafc!important;
+  border-color:#527da4!important;
+  white-space:nowrap!important;
+}
+html[data-ak-theme="dark"] #orderHeaderFixed,
+html[data-ak-theme="dark"] #orderHeaderFixed .order-header-x,
+html[data-ak-theme="dark"] #orderHeaderFixed table,
+html[data-ak-theme="dark"] #orderHeaderFixed th{
+  background:#123b63!important;background-color:#123b63!important;color:#f8fafc!important;
+}
+#orderHeaderFixed{display:block!important;position:sticky!important;top:0!important;z-index:150!important;}
+.app>aside{overflow-y:auto!important;overflow-x:hidden!important;}
+.app>main{overflow-y:auto!important;overflow-x:hidden!important;}
+@media(max-width:650px){
+ .app>aside{flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important;}
+}
+</style>
+
 </body></html>
