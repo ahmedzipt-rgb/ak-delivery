@@ -11756,8 +11756,7 @@ body{
 </body></html>
 
 <style id="ak-home-touch-scroll-repair-v2">
-/* إصلاح تمرير الصفحة الرئيسية: لا تجعل بطاقة الطلبات تحبس السحب العمودي،
-   مع إبقاء التمرير الأفقي للجدول متاحاً. */
+/* إصلاح السحب العمودي للصفحة دون تغيير تخطيط جدول الطلبات أو فرض عرض أفقي عليه. */
 .app>main{
   touch-action:pan-y!important;
   overscroll-behavior-y:auto!important;
@@ -11774,26 +11773,11 @@ body{
   height:auto!important;
   min-height:0!important;
   max-height:none!important;
-  overflow:visible!important;
+  overflow-x:visible!important;
+  overflow-y:visible!important;
   touch-action:pan-y!important;
   overscroll-behavior-y:auto!important;
 }
-#orderListCard>table{
-  display:block!important;
-  width:100%!important;
-  max-width:100%!important;
-  overflow-x:auto!important;
-  overflow-y:visible!important;
-  touch-action:pan-x pan-y!important;
-  -webkit-overflow-scrolling:touch!important;
-}
-#orderListCard>table>thead,
-#orderListCard>table>tbody{
-  width:max-content!important;
-  min-width:100%!important;
-}
-#orderListCard>table th,
-#orderListCard>table td{white-space:nowrap!important;}
 @media(max-width:650px){
   .app>main{overscroll-behavior-y:auto!important;}
   #orderListCard{padding:8px!important;}
@@ -11809,190 +11793,9 @@ body.ak-order-detail-open #orderListCard>table>thead{display:none!important;visi
 </style>
 
 
-<style id="ak-responsive-all-pages-no-horizontal-scroll-v1">
-/* عرض متجاوب لجميع الصفحات: إظهار النصوص كاملة دون تمرير أفقي على الهاتف. */
-@media(max-width:650px){
-  html,body,.app,.app>main,main,.page,.page.on{
-    max-width:100%!important;
-    box-sizing:border-box!important;
-  }
-  .app>main{
-    overflow-x:hidden!important;
-    touch-action:pan-y!important;
-  }
-  .app>main>.page,
-  .app>main>.page.on{
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-  }
-
-  /* إلغاء العروض الدنيا التي كانت تجبر الجداول على تجاوز الشاشة. */
-  .page table,
-  #orderHeaderFixed table,
-  #orderListCard>table,
-  .transfer-table,
-  .ak218-table-scroll>table{
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    table-layout:fixed!important;
-    border-collapse:collapse!important;
-  }
-  .page table th,.page table td,
-  #orderHeaderFixed th,#orderHeaderFixed td,
-  #orderListCard th,#orderListCard td{
-    min-width:0!important;
-    max-width:100%!important;
-    padding:5px 3px!important;
-    font-size:10px!important;
-    line-height:1.45!important;
-    white-space:normal!important;
-    overflow-wrap:anywhere!important;
-    word-break:normal!important;
-    vertical-align:middle!important;
-  }
-  #orderHeaderFixed .order-header-x,
-  #orderListCard,
-  #orderListCard>table,
-  .ak218-table-scroll,
-  .transfer-table-wrap,
-  .pdf-import-table-wrap{
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    overflow-x:hidden!important;
-  }
-  #orderListCard>table{
-    display:table!important;
-  }
-  #orderListCard>table>thead,
-  #orderListCard>table>tbody{
-    display:table-row-group!important;
-    width:100%!important;
-    min-width:0!important;
-  }
-  #orderListCard>table>thead{display:none!important;}
-  #orderHeaderFixed{width:100%!important;max-width:100%!important;overflow:hidden!important;}
-  #orderHeaderFixed table{display:table!important;}
-  #orderHeaderFixed th{white-space:normal!important;overflow-wrap:anywhere!important;}
-
-  /* السماح للأزرار ومجموعات الحقول بالانتقال إلى سطر جديد. */
-  .page button,.page .btn,
-  .transfer-table button,.pdf-import-actions button{
-    max-width:100%!important;
-    white-space:normal!important;
-    overflow-wrap:anywhere!important;
-    height:auto!important;
-    line-height:1.35!important;
-  }
-  .page [style*="white-space:nowrap"],
-  .page [style*="white-space: nowrap"]{
-    white-space:normal!important;
-    overflow-wrap:anywhere!important;
-  }
-  .page .grid{
-    grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))!important;
-  }
-  .page input,.page select,.page textarea{
-    min-width:0!important;
-    max-width:100%!important;
-  }
-  .page .card,.page .panel,.page .modal,
-  .page .transfer-shell{
-    min-width:0!important;
-    max-width:100%!important;
-  }
-  .transfer-table th,.transfer-table td{
-    padding:5px 3px!important;
-    font-size:10px!important;
-    white-space:normal!important;
-    overflow-wrap:anywhere!important;
-  }
-}
-/* على الشاشات الأوسع نحافظ على التخطيط المعتاد مع منع تجاوز حاويات الصفحات. */
-@media(min-width:651px){
-  .app>main,.app>main>.page.on{min-width:0!important;max-width:100%!important;}
-}
-</style>
 
 
 
-<style id="ak-responsive-viewport-mode-override-v2">
-/* v2: تجاوز عرض وضع الكمبيوتر الإجباري عندما تكون الشاشة صغيرة فعلياً. */
-@media(max-width:900px){
-  html,html[data-view-mode="desktop"],html[data-view-mode="mobile"],html[data-view-mode="auto"]{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    overflow-x:hidden!important;
-  }
-  body,html[data-view-mode="desktop"] body,html[data-view-mode="mobile"] body,html[data-view-mode="auto"] body{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    overflow-x:hidden!important;
-  }
-  html[data-view-mode="desktop"] .app,
-  html[data-view-mode="mobile"] .app,
-  html[data-view-mode="auto"] .app,
-  .app{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    overflow-x:hidden!important;
-  }
-  html[data-view-mode="desktop"] #appHeader,
-  html[data-view-mode="desktop"] header,
-  #appHeader,header{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-  }
-  html[data-view-mode="desktop"] .app>aside,
-  .app>aside{
-    flex:0 0 135px!important;width:135px!important;
-    min-width:135px!important;max-width:135px!important;
-  }
-  html[data-view-mode="desktop"] .app>main,
-  html[data-view-mode="desktop"] main,
-  .app>main{
-    flex:1 1 0!important;width:0!important;
-    min-width:0!important;max-width:100%!important;
-    overflow-x:hidden!important;
-  }
-  html[data-view-mode="desktop"] main>.page.on,
-  html[data-view-mode="desktop"] #list.page.on,
-  main>.page.on,.page.on{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-  }
-  /* فرض العرض المرن على الجداول التي كانت تملك min-width أعلى specificity. */
-  html[data-view-mode="desktop"] #orderListCard table,
-  html[data-view-mode="desktop"] .page table,
-  html[data-view-mode="desktop"] .ak218-table-scroll>table,
-  html[data-view-mode="desktop"] .transfer-table,
-  #orderListCard table,.page table,.ak218-table-scroll>table,.transfer-table{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    table-layout:fixed!important;
-  }
-  html[data-view-mode="desktop"] #orderHeaderFixed .order-header-x,
-  html[data-view-mode="desktop"] #orderListCard,
-  html[data-view-mode="desktop"] .ak218-table-scroll,
-  html[data-view-mode="desktop"] .transfer-table-wrap,
-  html[data-view-mode="desktop"] .pdf-import-table-wrap,
-  #orderHeaderFixed .order-header-x,#orderListCard,
-  .ak218-table-scroll,.transfer-table-wrap,.pdf-import-table-wrap{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    overflow-x:hidden!important;
-  }
-  html[data-view-mode="desktop"] #orderListCard th,
-  html[data-view-mode="desktop"] #orderListCard td,
-  html[data-view-mode="desktop"] .page table th,
-  html[data-view-mode="desktop"] .page table td,
-  #orderListCard th,#orderListCard td,.page table th,.page table td{
-    min-width:0!important;max-width:100%!important;
-    padding:4px 2px!important;font-size:10px!important;
-    white-space:normal!important;overflow-wrap:anywhere!important;
-    word-break:normal!important;line-height:1.4!important;
-  }
-  #orderListCard>table{display:table!important;overflow:visible!important;}
-  #orderListCard>table>thead,#orderListCard>table>tbody{
-    width:100%!important;min-width:0!important;
-  }
-  #orderHeaderFixed{width:100%!important;min-width:0!important;max-width:100%!important;}
-  #orderHeaderFixed table{width:100%!important;min-width:0!important;table-layout:fixed!important;}
-}
-</style>
+
+
 
