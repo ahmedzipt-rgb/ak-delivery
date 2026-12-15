@@ -5104,8 +5104,8 @@ function openOrder(id){
    const mode=root.getAttribute('data-view-mode')||'auto';
    const lang=(root.dataset.lang||root.lang||'ar').toLowerCase();
    const isFr=lang==='fr';
-   const desktopMode=(mode==='desktop');
-   _drawer.style.setProperty('position','fixed','important');
+   const desktopMode=(mode==='desktop'&&window.innerWidth>650);
+   _drawer.style.setProperty('position',window.innerWidth<=650?'absolute':'fixed','important');
    _drawer.style.setProperty('top','0','important');
    _drawer.style.setProperty('bottom','0','important');
    if(desktopMode){
@@ -5123,9 +5123,9 @@ function openOrder(id){
    }else{
      _drawer.style.setProperty('left','0','important');
      _drawer.style.setProperty('right','0','important');
-     _drawer.style.setProperty('width','100vw','important');
+     _drawer.style.setProperty('width','100%','important');
      _drawer.style.setProperty('min-width','0','important');
-     _drawer.style.setProperty('max-width','100vw','important');
+     _drawer.style.setProperty('max-width','100%','important');
    }
    _drawer.style.setProperty('margin','0','important');
    _drawer.style.setProperty('transform','none','important');
