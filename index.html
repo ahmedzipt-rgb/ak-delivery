@@ -11695,3 +11695,49 @@ body{
 }
 </style>
 </body></html>
+
+<style id="ak-home-touch-scroll-repair-v2">
+/* إصلاح تمرير الصفحة الرئيسية: لا تجعل بطاقة الطلبات تحبس السحب العمودي،
+   مع إبقاء التمرير الأفقي للجدول متاحاً. */
+.app>main{
+  touch-action:pan-y!important;
+  overscroll-behavior-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  scroll-behavior:auto!important;
+}
+#list.page.on{
+  touch-action:pan-y!important;
+  overflow:visible!important;
+  height:auto!important;
+  min-height:0!important;
+}
+#orderListCard{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  touch-action:pan-y!important;
+  overscroll-behavior-y:auto!important;
+}
+#orderListCard>table{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  touch-action:pan-x pan-y!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#orderListCard>table>thead,
+#orderListCard>table>tbody{
+  width:max-content!important;
+  min-width:100%!important;
+}
+#orderListCard>table th,
+#orderListCard>table td{white-space:nowrap!important;}
+@media(max-width:650px){
+  .app>main{overscroll-behavior-y:auto!important;}
+  #orderListCard{padding:8px!important;}
+}
+</style>
+
