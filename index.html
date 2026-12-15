@@ -11470,213 +11470,8 @@ try{
 </style>
 
 
-<style id="ak-stationary-sidebar-and-sticky-column-bar-v1">
-/* تثبيت القائمة الجانبية والشريط الأفقي للعناوين، مع تمرير محتوى الصفحة وحده */
-html,body{
-  width:100%!important;
-  height:100%!important;
-  min-height:0!important;
-  max-height:100%!important;
-  overflow:hidden!important;
-}
-body{
-  display:flex!important;
-  flex-direction:column!important;
-}
-#appHeader,header#appHeader{
-  position:relative!important;
-  flex:0 0 auto!important;
-  z-index:100!important;
-}
-.app{
-  display:flex!important;
-  flex:1 1 0!important;
-  width:100%!important;
-  height:0!important;
-  min-height:0!important;
-  max-height:none!important;
-  overflow:hidden!important;
-  align-items:stretch!important;
-}
-.app>aside{
-  position:relative!important;
-  flex:0 0 210px!important;
-  width:210px!important;
-  height:100%!important;
-  min-height:0!important;
-  max-height:100%!important;
-  overflow:hidden!important;
-  align-self:stretch!important;
-  z-index:60!important;
-}
-.app>main{
-  position:relative!important;
-  flex:1 1 0!important;
-  width:0!important;
-  height:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  max-height:100%!important;
-  overflow-x:auto!important;
-  overflow-y:auto!important;
-  overscroll-behavior:contain!important;
-  -webkit-overflow-scrolling:touch!important;
-  touch-action:pan-x pan-y!important;
-}
-main>.page.on{
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  overflow:visible!important;
-}
-#list.page.on{
-  display:block!important;
-  height:auto!important;
-  min-height:0!important;
-  overflow:visible!important;
-}
-#orderHeaderFixed{
-  position:sticky!important;
-  top:0!important;
-  z-index:30!important;
-  margin-top:0!important;
-  background:#fff!important;
-}
-#orderHeaderFixed .order-header-x{
-  display:block!important;
-  width:100%!important;
-  max-width:100%!important;
-  overflow-x:auto!important;
-  overflow-y:hidden!important;
-  -webkit-overflow-scrolling:touch!important;
-  background:inherit!important;
-}
-#orderHeaderFixed table{
-  margin:0!important;
-}
-#orderListCard{
-  width:100%!important;
-  max-width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  overflow-x:auto!important;
-  overflow-y:visible!important;
-  -webkit-overflow-scrolling:touch!important;
-}
-#orderListCard table{
-  position:relative!important;
-}
-#orderListCard thead th{
-  position:static!important;
-}
-@media(max-width:650px){
-  .app>aside{
-    flex:0 0 135px!important;
-    width:135px!important;
-  }
-  .app>main{
-    width:0!important;
-    min-width:0!important;
-  }
-}
-</style>
-
-
-<style id="ak-stationary-layout-final-v2">
-/* تخطيط التمرير النهائي: القائمة الجانبية ثابتة، ومحتوى الصفحة وحده قابل للتمرير */
-html,body{
-  width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
-  margin:0!important;overflow:hidden!important;
-}
-body{display:flex!important;flex-direction:column!important;}
-#appHeader{
-  position:relative!important;top:auto!important;left:auto!important;right:auto!important;
-  flex:0 0 auto!important;width:100%!important;z-index:200!important;
-}
-.app{
-  display:flex!important;flex:1 1 0!important;
-  width:100%!important;height:0!important;min-height:0!important;max-height:none!important;
-  overflow:hidden!important;align-items:stretch!important;
-}
-.app>aside{
-  position:relative!important;top:auto!important;align-self:stretch!important;
-  flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;
-  height:100%!important;min-height:0!important;max-height:100%!important;
-  overflow-x:hidden!important;overflow-y:auto!important;
-  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
-  z-index:100!important;
-}
-.app>main{
-  position:relative!important;flex:1 1 0!important;width:0!important;min-width:0!important;
-  height:100%!important;min-height:0!important;max-height:100%!important;
-  overflow-x:hidden!important;overflow-y:auto!important;
-  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
-  touch-action:pan-y!important;
-}
-.app>main>.page.on{
-  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
-}
-#list.page.on{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;}
-#orderHeaderFixed{
-  display:block!important;position:sticky!important;top:0!important;z-index:150!important;
-  width:100%!important;max-width:100%!important;margin-top:0!important;
-  background:#fff!important;
-}
-#orderHeaderFixed .order-header-x{
-  display:block!important;width:100%!important;max-width:100%!important;
-  overflow-x:auto!important;overflow-y:hidden!important;
-  -webkit-overflow-scrolling:touch!important;
-}
-#orderHeaderFixed table{margin:0!important;}
-#orderListCard{
-  width:100%!important;max-width:100%!important;height:auto!important;
-  min-height:0!important;max-height:none!important;
-  overflow-x:auto!important;overflow-y:visible!important;
-  -webkit-overflow-scrolling:touch!important;
-}
-#orderListCard>table>thead{display:none!important;}
-@media(max-width:650px){
-  .app>aside{flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important;}
-  .app>main{width:0!important;min-width:0!important;padding:7px!important;}
-}
-</style>
-
-
-<style id="ak-stationary-layout-color-restore-v3">
-/* إصلاح لون شريط العناوين مع الإبقاء على ثبات الشريطين */
-#orderHeaderFixed,
-#orderHeaderFixed .order-header-x,
-#orderHeaderFixed table,
-#orderHeaderFixed thead,
-#orderHeaderFixed tr,
-#orderHeaderFixed th{
-  background:#123b63!important;
-  background-color:#123b63!important;
-  color:#f8fafc!important;
-}
-#orderHeaderFixed th{
-  color:#f8fafc!important;
-  border-color:#527da4!important;
-  white-space:nowrap!important;
-}
-html[data-ak-theme="dark"] #orderHeaderFixed,
-html[data-ak-theme="dark"] #orderHeaderFixed .order-header-x,
-html[data-ak-theme="dark"] #orderHeaderFixed table,
-html[data-ak-theme="dark"] #orderHeaderFixed th{
-  background:#123b63!important;background-color:#123b63!important;color:#f8fafc!important;
-}
-#orderHeaderFixed{display:block!important;position:sticky!important;top:0!important;z-index:150!important;}
-.app>aside{overflow-y:auto!important;overflow-x:hidden!important;}
-.app>main{overflow-y:auto!important;overflow-x:hidden!important;}
-@media(max-width:650px){
- .app>aside{flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important;}
-}
-</style>
-
-
-<style id="ak-unified-screen-motion-v1">
-/* نظام حركة موحد لكل صفحات التطبيق: تمرير رئيسي واحد للمحتوى */
+<style id="ak-unified-stationary-scroll-final-v3">
+/* هيكل تمرير موحّد: القائمة الجانبية ثابتة، ومحتوى الصفحة وحده يتحرك عمودياً، وعناوين الطلبات ثابتة */
 html,body{
   width:100%!important;height:100%!important;height:100dvh!important;
   min-height:0!important;max-height:100%!important;margin:0!important;
@@ -11686,9 +11481,9 @@ body{
   display:flex!important;flex-direction:column!important;
   overscroll-behavior:none!important;
 }
-#appHeader,body>header,header#appHeader{
-  flex:0 0 auto!important;position:relative!important;
-  top:auto!important;z-index:300!important;
+#appHeader,header#appHeader{
+  position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+  flex:0 0 auto!important;width:100%!important;z-index:300!important;
 }
 .app{
   display:flex!important;flex:1 1 0!important;
@@ -11696,20 +11491,19 @@ body{
   overflow:hidden!important;align-items:stretch!important;
 }
 .app>aside{
-  position:relative!important;inset:auto!important;
+  position:relative!important;inset:auto!important;align-self:stretch!important;
   flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;
   height:100%!important;min-height:0!important;max-height:100%!important;
-  overflow-x:hidden!important;overflow-y:auto!important;
-  overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
+  overflow:hidden!important;overscroll-behavior:none!important;
   touch-action:pan-y!important;z-index:100!important;
 }
 .app>main{
   position:relative!important;flex:1 1 0!important;
   width:0!important;min-width:0!important;max-width:100%!important;
   height:100%!important;min-height:0!important;max-height:100%!important;
-  overflow-x:auto!important;overflow-y:auto!important;
-  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
-  touch-action:pan-x pan-y!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;scroll-behavior:auto!important;
 }
 .app>main>.page,.app>main>.page.on,
 .app>main>section.page,.app>main>section.page.on{
@@ -11719,78 +11513,67 @@ body{
 }
 .app>main>.page{display:none!important}
 .app>main>.page.on{display:block!important}
-/* شريط عناوين الطلبات يتبع تمرير المحتوى العمودي */
-#list.page.on{display:block!important;height:auto!important;overflow:visible!important}
+#list.page.on{
+  display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;
+  touch-action:pan-y!important;
+}
 #orderHeaderFixed{
   display:block!important;position:sticky!important;top:0!important;
   z-index:250!important;width:100%!important;max-width:100%!important;
-  background:#123b63!important;
+  margin-top:0!important;background:#123b63!important;
 }
 #orderHeaderFixed .order-header-x{
-  display:block!important;max-width:100%!important;
+  display:block!important;width:100%!important;max-width:100%!important;
   overflow-x:auto!important;overflow-y:hidden!important;
-  -webkit-overflow-scrolling:touch!important;
+  -webkit-overflow-scrolling:touch!important;background:inherit!important;
 }
 #orderHeaderFixed table{margin:0!important}
+#orderHeaderFixed,#orderHeaderFixed .order-header-x,#orderHeaderFixed table,
+#orderHeaderFixed thead,#orderHeaderFixed tr,#orderHeaderFixed th{
+  background:#123b63!important;background-color:#123b63!important;color:#f8fafc!important;
+}
+#orderHeaderFixed th{
+  color:#f8fafc!important;border-color:#527da4!important;white-space:nowrap!important;
+}
 #orderListCard{
   width:100%!important;max-width:100%!important;height:auto!important;
   min-height:0!important;max-height:none!important;
-  overflow-x:auto!important;overflow-y:visible!important;
-  -webkit-overflow-scrolling:touch!important;
-  touch-action:pan-x pan-y!important;
+  overflow:visible!important;touch-action:pan-y!important;
+  overscroll-behavior-y:auto!important;
 }
+#orderListCard>table{position:relative!important}
 #orderListCard>table>thead{display:none!important}
-/* لا نغيّر التمرير الداخلي للنوافذ والجداول الأخرى */
-#overlay>.drawer{overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+#overlay>.drawer{
+  overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+}
 .ak218-table-scroll,.transfer-table-wrap,.pdf-import-table-wrap{
   max-width:100%!important;overflow-x:auto!important;overflow-y:visible!important;
   -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;
+}
+#orderHeaderFixed col:first-child,#orderListCard col:first-child{width:90px!important}
+#orderHeaderFixed th:first-child,#orderListCard thead th:first-child,
+#orderListCard tbody td:first-child{
+  display:table-cell!important;visibility:visible!important;opacity:1!important;
+  width:90px!important;min-width:90px!important;max-width:90px!important;
+  white-space:nowrap!important;text-align:center!important;
+}
+#orderListCard tbody td:first-child b{display:inline-block!important;visibility:visible!important;opacity:1!important}
+body.ak-order-detail-open #orderHeaderFixed{
+  display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+body.ak-order-detail-open #orderListCard>table>thead{
+  display:none!important;visibility:hidden!important;
 }
 @media(max-width:650px){
   .app>aside{
     flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important;
   }
   .app>main{padding:7px!important}
+  #orderListCard{padding:8px!important}
 }
 </style>
 </body></html>
-
-<style id="ak-home-touch-scroll-repair-v2">
-/* إصلاح السحب العمودي للصفحة دون تغيير تخطيط جدول الطلبات أو فرض عرض أفقي عليه. */
-.app>main{
-  touch-action:pan-y!important;
-  overscroll-behavior-y:auto!important;
-  -webkit-overflow-scrolling:touch!important;
-  scroll-behavior:auto!important;
-}
-#list.page.on{
-  touch-action:pan-y!important;
-  overflow:visible!important;
-  height:auto!important;
-  min-height:0!important;
-}
-#orderListCard{
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  overflow-x:visible!important;
-  overflow-y:visible!important;
-  touch-action:pan-y!important;
-  overscroll-behavior-y:auto!important;
-}
-@media(max-width:650px){
-  .app>main{overscroll-behavior-y:auto!important;}
-  #orderListCard{padding:8px!important;}
-}
-</style>
-
-
-
-<style id="ak-detail-hide-horizontal-header-v2">
-/* عند فتح تفاصيل الطلب، أخفِ شريط عناوين القائمة الثابت فقط. */
-body.ak-order-detail-open #orderHeaderFixed{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
-body.ak-order-detail-open #orderListCard>table>thead{display:none!important;visibility:hidden!important;}
-</style>
 
 
 
