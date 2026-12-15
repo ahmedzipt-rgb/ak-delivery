@@ -11741,3 +11741,37 @@ body{
 }
 </style>
 
+
+<style id="ak-mobile-detail-sidebar-overlap-repair-v1">
+/* إصلاح تداخل تفاصيل الطلب مع الشريط الجانبي على الهاتف فقط. */
+@media (max-width:650px){
+  #overlay{
+    position:fixed!important;
+    inset:0!important;
+    z-index:1000!important;
+    overflow:hidden!important;
+  }
+  #overlay > .drawer{
+    position:fixed!important;
+    top:0!important;
+    bottom:0!important;
+    right:var(--ak-sidebar-width,135px)!important;
+    left:0!important;
+    width:calc(100vw - var(--ak-sidebar-width,135px))!important;
+    max-width:calc(100vw - var(--ak-sidebar-width,135px))!important;
+    min-width:0!important;
+    margin:0!important;
+    transform:none!important;
+    box-sizing:border-box!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  #overlay > .drawer #detail{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
+</style>
