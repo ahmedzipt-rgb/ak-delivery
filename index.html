@@ -6908,6 +6908,61 @@ function exportPDF(){
 
 
 
+
+<style id="ak-mobile-main-scroll-repair">
+/* Mobile only: use one vertical scroll surface for the page content.
+   Keep the top header and side menu fixed; preserve horizontal table scrolling. */
+@media(max-width:650px){
+  html,body{
+    height:100%!important;min-height:100%!important;max-height:100%!important;
+    overflow:hidden!important;
+  }
+  body{
+    display:flex!important;flex-direction:column!important;
+    touch-action:pan-y!important;
+  }
+  #appHeader,header{
+    flex:0 0 auto!important;position:relative!important;
+  }
+  .app{
+    display:flex!important;flex:1 1 auto!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:hidden!important;align-items:stretch!important;
+  }
+  .app>aside{
+    flex:0 0 135px!important;width:135px!important;
+    height:100%!important;min-height:0!important;max-height:100%!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  .app>main{
+    flex:1 1 auto!important;min-width:0!important;
+    height:100%!important;min-height:0!important;max-height:100%!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;touch-action:pan-y!important;
+  }
+  .app>main>.page.on{
+    display:block!important;height:auto!important;min-height:100%!important;
+    max-height:none!important;overflow:visible!important;
+    touch-action:pan-y!important;
+  }
+  #list.page.on{
+    display:block!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+  }
+  #orderHeaderFixed{
+    position:sticky!important;top:0!important;z-index:250!important;
+  }
+  #orderListCard{
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow-x:auto!important;overflow-y:visible!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-x pan-y!important;
+  }
+}
+</style>
+
 </body></html>`);
  w.document.close();
 }
