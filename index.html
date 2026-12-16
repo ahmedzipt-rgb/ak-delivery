@@ -5121,8 +5121,8 @@ function openOrder(id){
  document.body.classList.add('ak-order-detail-open');
  const _overlay=document.getElementById('overlay');
  const _workerDetail=!!(typeof isWorker==='function'&&isWorker());
- if(_overlay&&_workerDetail){
-   // Worker details are a true responsive full-screen sheet on phone, tablet and desktop.
+ if(_overlay&&_workerDetail&&window.innerWidth<=650){
+   // Keep the portal move limited to phones; on tablets and desktops retain the original DOM layer.
    if(_overlay.parentElement!==document.body)document.body.appendChild(_overlay);
    _overlay.style.setProperty('position','fixed','important');
    _overlay.style.setProperty('inset','0','important');
