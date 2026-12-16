@@ -10609,12 +10609,41 @@ main{overflow-x:hidden!important}
   function mergeAux(localDb,cloudDb,protectedEntities){
     const out=clone(cloudDb);for(const type of ['deliveryTransfers','deliveryBatches','returnBatches','customerChangeRequests','settlements']){if(!Array.isArray(out[type]))out[type]=[];const idx=new Map(out[type].map((x,i)=>[String(x?.id),i]));for(const l of (localDb[type]||[])){if(!l||l.id==null)continue;const id=String(l.id),i=idx.get(id),r=i===undefined?null:out[type][i],explicit=protectedEntities.get(id)===type,localNewer=timeValue(l.modifiedAt||l.confirmedAt||l.receivedAt||l.createdAt)>timeValue(r?.modifiedAt||r?.confirmedAt||r?.receivedAt||r?.createdAt);if(explicit||localNewer){if(i===undefined){out[type].push(clone(l));idx.set(id,out[type].length-1)}else out[type][i]=clone(l)}}}return out;
   }
+  // لا نستبدل الطلب المحلي المحمي كاملاً؛ نحتفظ بتعديلات المالك على بياناته
+  // ونستقبل حقول الحالة من السحابة إذا كان حدثها أحدث أو هو الحدث نفسه.
+  function mergeProtectedOrder(local,remote){
+    if(!local)return clone(remote);
+    if(!remote)return clone(local);
+    const out=clone(local);
+    const localEvent=String(local.statusEventIdV173||''),remoteEvent=String(remote.statusEventIdV173||'');
+    const localStamp=timeValue(local.statusChangedAtV173)||timeValue(local.statusEnteredAt)||0;
+    const remoteStamp=timeValue(remote.statusChangedAtV173)||timeValue(remote.statusEnteredAt)||0;
+    const remoteStatusWins=(localEvent&&localEvent===remoteEvent)||remoteStamp>=localStamp;
+    if(remoteStatusWins){
+      const fields=['status','statusEnteredAt','statusChangedAtV173','statusEventIdV173','rejectReason','postponeDate',
+        'returnRequestedAt','returnCompletedAt','deliveryReceivedAt','deliveryReceivedLabel',
+        'deliveryReceivedByWorkerId','deliveryReceivedByWorkerName','cancelReason','cancelledAt'];
+      for(const key of fields){
+        if(Object.prototype.hasOwnProperty.call(remote,key))out[key]=clone(remote[key]);
+        else delete out[key];
+      }
+    }
+    const history=new Map();
+    for(const h of [...(remote.history||[]),...(local.history||[])])if(h)history.set(String(h.time||'')+'|'+String(h.text||''),clone(h));
+    if(history.size)out.history=[...history.values()];
+    return out;
+  }
   async function reconcile(reason='v226-start'){
     if(reconcileBusy||!navigator.onLine||!session?.role||document.visibilityState==='hidden')return false;if(typeof ak225CanCloud==='function'&&!ak225CanCloud(false))return false;const now=Date.now();if(now-lastReconcile<8000)return false;lastReconcile=now;reconcileBusy=true;
     try{
       const full=await akV4Get('v4_load',{},60000);if(String(full?.backend)!=='4'||!full?.db)throw new Error('تعذر قراءة CloudV4 لإصلاح المزامنة');scrubConfirmedIntents(full.db);
       const localBefore=clone(db),p=collectProtected(full.db);let merged=mergeAux(localBefore,full.db,p.protectedEntities),localOrders=orderMap(localBefore),mi=new Map((merged.orders||[]).map((o,i)=>[String(o.id),i]));
-      for(const id of p.protectedOrders){const lo=localOrders.get(String(id));if(!lo)continue;const i=mi.get(String(id));if(i===undefined){merged.orders.push(clone(lo));mi.set(String(id),merged.orders.length-1)}else merged.orders[i]=clone(lo)}
+      for(const id of p.protectedOrders){
+        const lo=localOrders.get(String(id));if(!lo)continue;
+        const i=mi.get(String(id)),ro=i===undefined?null:merged.orders[i];
+        const safe=mergeProtectedOrder(lo,ro);
+        if(i===undefined){merged.orders.push(safe);mi.set(String(id),merged.orders.length-1)}else merged.orders[i]=safe;
+      }
       db=merged;akV4SetFullBase(full.db,full.entityRevs||{},full.rev||0);localStorage.setItem(K,JSON.stringify(db));localStorage.setItem(RECON_KEY,JSON.stringify({build:BUILD,identity:String(session.role||'')+':'+String(session.workerId||'owner'),rev:Number(full.rev)||0,time:isoNow(),reason:String(reason||'')}));
       try{localStorage.setItem(CLOUD_LAST_OK_KEY,isoNow());localStorage.setItem('ak_delivery_last_cloud_pull',isoNow());localStorage.removeItem(CLOUD_LAST_ERROR_KEY)}catch(_){ }try{menu();render();renderWorkers();accountsRender();refreshLoginWorkers();refreshActiveCloudPage();updateSyncIndicators()}catch(_){ }
       const remain=Object.keys(v222Map()).length;if(session.role==='worker'&&remain&&typeof ak222Drain==='function')setTimeout(()=>ak222Drain(),80);else if((typeof ak208HasLocalDirty==='function'&&ak208HasLocalDirty())||events().length)setTimeout(()=>queueCloudSync(120),120);return true;
