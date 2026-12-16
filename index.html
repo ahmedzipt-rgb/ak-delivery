@@ -6909,59 +6909,7 @@ function exportPDF(){
 
 
 
-<style id="ak-mobile-main-scroll-repair">
-/* Mobile only: use one vertical scroll surface for the page content.
-   Keep the top header and side menu fixed; preserve horizontal table scrolling. */
-@media(max-width:650px){
-  html,body{
-    height:100%!important;min-height:100%!important;max-height:100%!important;
-    overflow:hidden!important;
-  }
-  body{
-    display:flex!important;flex-direction:column!important;
-    touch-action:pan-y!important;
-  }
-  #appHeader,header{
-    flex:0 0 auto!important;position:relative!important;
-  }
-  .app{
-    display:flex!important;flex:1 1 auto!important;
-    height:auto!important;min-height:0!important;max-height:none!important;
-    overflow:hidden!important;align-items:stretch!important;
-  }
-  .app>aside{
-    flex:0 0 135px!important;width:135px!important;
-    height:100%!important;min-height:0!important;max-height:100%!important;
-    overflow-x:hidden!important;overflow-y:auto!important;
-    -webkit-overflow-scrolling:touch!important;
-  }
-  .app>main{
-    flex:1 1 auto!important;min-width:0!important;
-    height:100%!important;min-height:0!important;max-height:100%!important;
-    overflow-x:hidden!important;overflow-y:auto!important;
-    -webkit-overflow-scrolling:touch!important;
-    overscroll-behavior-y:contain!important;touch-action:pan-y!important;
-  }
-  .app>main>.page.on{
-    display:block!important;height:auto!important;min-height:100%!important;
-    max-height:none!important;overflow:visible!important;
-    touch-action:pan-y!important;
-  }
-  #list.page.on{
-    display:block!important;height:auto!important;min-height:0!important;
-    max-height:none!important;overflow:visible!important;
-  }
-  #orderHeaderFixed{
-    position:sticky!important;top:0!important;z-index:250!important;
-  }
-  #orderListCard{
-    height:auto!important;min-height:0!important;max-height:none!important;
-    overflow-x:auto!important;overflow-y:visible!important;
-    -webkit-overflow-scrolling:touch!important;
-    touch-action:pan-x pan-y!important;
-  }
-}
-</style>
+
 
 </body></html>`);
  w.document.close();
@@ -11708,6 +11656,50 @@ html[data-role="worker"] #overlay > .drawer > .detailSplitLayout{
   html[data-role="worker"] #overlay > .drawer .detailInfoColumn #detail > .info{
     grid-template-columns:minmax(88px,.42fr) minmax(0,1fr)!important;
     gap:8px 10px!important;font-size:13px!important;
+  }
+}
+</style>
+
+<style id="ak-mobile-main-scroll-repair-v2">
+/* Final mobile override: vertical gestures scroll the main content, not nested edges. */
+@media (max-width:650px){
+  html,body{
+    width:100%!important;height:100%!important;height:100dvh!important;
+    min-height:0!important;max-height:100%!important;overflow:hidden!important;
+  }
+  body{display:flex!important;flex-direction:column!important;touch-action:pan-y!important;}
+  #appHeader,header#appHeader{flex:0 0 auto!important;position:relative!important;z-index:300!important;}
+  .app{
+    display:flex!important;flex:1 1 0!important;width:100%!important;
+    height:0!important;min-height:0!important;max-height:none!important;
+    overflow:hidden!important;align-items:stretch!important;
+  }
+  .app>aside{
+    flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important;
+    height:100%!important;min-height:0!important;max-height:100%!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+  }
+  .app>main{
+    position:relative!important;flex:1 1 0!important;width:0!important;min-width:0!important;
+    height:100%!important;min-height:0!important;max-height:100%!important;
+    overflow-x:hidden!important;overflow-y:scroll!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;
+  }
+  .app>main>.page,.app>main>.page.on,
+  .app>main>section.page,.app>main>section.page.on{
+    display:block!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;
+    touch-action:pan-y!important;
+  }
+  .app>main>.page:not(.on){display:none!important;}
+  #list.page.on{display:block!important;height:auto!important;overflow:visible!important;}
+  #orderHeaderFixed{position:sticky!important;top:0!important;z-index:250!important;}
+  #orderListCard{
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow-x:auto!important;overflow-y:visible!important;
+    -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;
   }
 }
 </style>
