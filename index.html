@@ -10050,7 +10050,7 @@ main{overflow-x:hidden!important}
   function setIntent(it){const m=intentsMap();m[String(it.orderId)]=it;writeJson(V222_KEY,m);return it}
   function clearIntent(id,eventId=''){const m=intentsMap(),k=String(id),it=m[k];if(!it)return false;if(eventId&&String(it.eventId||'')!==String(eventId))return false;delete m[k];writeJson(V222_KEY,m);return true}
   function archive(rows){if(!rows.length)return;const old=readJson(AUDIT_KEY,[]);writeJson(AUDIT_KEY,(Array.isArray(old)?old:[]).concat(rows).slice(-160))}
-  function remoteStamp(o){return timeValue(o?.statusChangedAtV173)||timeValue(o?.statusEnteredAt)||timeValue(o?.modifiedAt)||0}
+  function remoteStamp(o){return timeValue(o?.statusChangedAtV173)||timeValue(o?.statusEnteredAt)||0}
   function intentStamp(it){return timeValue(it?.changedAt)||timeValue(it?.snapshot?.statusChangedAtV173)||timeValue(it?.snapshot?.statusEnteredAt)||0}
 
   const STATUS_FIELDS=['status','statusEnteredAt','statusChangedAtV173','statusEventIdV173','remarks','rejectReason','postponeDate',
