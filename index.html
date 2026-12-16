@@ -7276,7 +7276,9 @@ function finishSettlement(){
  let fees=pending.reduce((s,o)=>s+deliveryFeeForOrder(o),0);
  let net=collected-fees;
  if(!confirm(`تأكيد تسليم ${cash(net)}؟`))return;
- db.settlements.push({id:Date.now()+'',date:tm(),collected,fees,net,orderIds:pending.map(o=>o.id),invoiceNo:'SET-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+String(Date.now()).slice(-6),orderSnapshot:pending.map(o=>({id:o.id,seq:o.seq,clientNo:o.clientNo,recipient:o.recipient,amount:+o.amount||0,worker:o.worker,settlementFee:deliveryFeeForOrder(o)}))});
+ const settlementNow=isoNow();
+ const settlementWorkerId=session?.role==='worker'?String(session.workerId||''):'';
+ db.settlements.push({id:Date.now()+'',date:tm(),createdAt:settlementNow,modifiedAt:settlementNow,workerId:settlementWorkerId,workerName:actorName(),confirmedByWorker:session?.role==='worker',workerConfirmedAt:session?.role==='worker'?settlementNow:'',collected,fees,net,orderIds:pending.map(o=>o.id),invoiceNo:'SET-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+String(Date.now()).slice(-6),orderSnapshot:pending.map(o=>({id:o.id,seq:o.seq,clientNo:o.clientNo,recipient:o.recipient,amount:+o.amount||0,worker:o.worker,settlementFee:deliveryFeeForOrder(o)}))});
  save();
  menu();
  accountsRender();
@@ -10623,7 +10625,7 @@ main{overflow-x:hidden!important}
   window.workerCloudPush=async function(silent=true){if(session?.role!=='worker')return typeof workerPushBase==='function'?workerPushBase.apply(this,arguments):false;if(workerPushBusy)return false;workerPushBusy=true;try{scrubConfirmedIntents();if(Object.keys(v222Map()).length&&typeof ak222Drain==='function'){await ak222Drain();if(Object.keys(v222Map()).length)return false}let done=null;try{done=JSON.parse(localStorage.getItem(RECON_KEY)||'null')}catch(_){ }const ident=String(session.role||'')+':'+String(session.workerId||'owner');if(!done||Number(done.build)!==BUILD||String(done.identity||'')!==ident)await reconcile('before-worker-general-push');return typeof workerPushBase==='function'?await workerPushBase.call(this,silent):false}finally{workerPushBusy=false}};
   workerCloudPush=window.workerCloudPush;
   const retryBase=window.retryStatusOutboxV173||retryStatusOutboxV173;
-  window.retryStatusOutboxV173=async function(){if(session?.role==='worker'){scrubConfirmedIntents();if(Object.keys(v222Map()).length&&typeof ak222Drain==='function')return ak222Drain();return true}return typeof retryBase==='function'?retryBase.apply(this,arguments):false};retryStatusOutboxV173=window.retryStatusOutboxV173;
+  window.retryStatusOutboxV173=async function(){if(session?.role==='worker'){scrubConfirmedIntents();if(Object.keys(v222Map()).length&&typeof ak222Drain==='function')return ak222Drain();return typeof retryBase==='function'?retryBase.apply(this,arguments):false}return typeof retryBase==='function'?retryBase.apply(this,arguments):false};retryStatusOutboxV173=window.retryStatusOutboxV173;
   async function boot(){cleanLegacyLocal();if(!session?.role||!navigator.onLine||document.visibilityState==='hidden')return;await reconcile('first-v226');scrubConfirmedIntents()}
   setInterval(()=>{try{scrubConfirmedIntents()}catch(_){}},1200);window.addEventListener('online',()=>setTimeout(boot,180),{passive:true});window.addEventListener('pageshow',()=>setTimeout(boot,220),{passive:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(boot,180)},{passive:true});setTimeout(boot,650);
   try{document.documentElement.dataset.build='227';const h=document.querySelector('#systemHealth h2');if(h)h.textContent='🩺 صحة النظام — AK Delivery 228'}catch(_){ }
