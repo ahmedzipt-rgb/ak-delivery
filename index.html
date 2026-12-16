@@ -5120,71 +5120,87 @@ function orderLifecycleSummary(o){
 function openOrder(id){
  document.body.classList.add('ak-order-detail-open');
  const _overlay=document.getElementById('overlay');
- if(_overlay&&window.innerWidth<=650){
-   // إعادة طبقة التفاصيل إلى مستوى الصفحة لتغطي الشاشة كاملة على الهاتف.
+ const _workerDetail=!!(typeof isWorker==='function'&&isWorker());
+ if(_overlay&&_workerDetail){
+   // Worker details are a true responsive full-screen sheet on phone, tablet and desktop.
    if(_overlay.parentElement!==document.body)document.body.appendChild(_overlay);
    _overlay.style.setProperty('position','fixed','important');
    _overlay.style.setProperty('inset','0','important');
-   _overlay.style.setProperty('top','0','important');
-   _overlay.style.setProperty('right','0','important');
-   _overlay.style.setProperty('bottom','0','important');
-   _overlay.style.setProperty('left','0','important');
    _overlay.style.setProperty('width','100vw','important');
    _overlay.style.setProperty('height','100dvh','important');
-   _overlay.style.setProperty('box-sizing','border-box','important');
+   _overlay.style.setProperty('max-width','100vw','important');
+   _overlay.style.setProperty('max-height','100dvh','important');
+   _overlay.style.setProperty('margin','0','important');
+   _overlay.style.setProperty('padding','0','important');
    _overlay.style.setProperty('overflow','hidden','important');
    _overlay.style.setProperty('background','transparent','important');
    _overlay.style.setProperty('z-index','2147483000','important');
  }
  const _drawer=document.querySelector('#overlay > .drawer');
  if(_drawer){
-   // v185: مكان اللوحة واتجاهها يتبعان اللغة ووضع العرض فعلياً.
    const root=document.documentElement;
-   const mode=root.getAttribute('data-view-mode')||'auto';
    const lang=(root.dataset.lang||root.lang||'ar').toLowerCase();
    const isFr=lang==='fr';
-   const desktopMode=(mode==='desktop'&&window.innerWidth>650);
-   _drawer.style.setProperty('position','fixed','important');
-   _drawer.style.setProperty('inset','0','important');
-   _drawer.style.setProperty('top','0','important');
-   _drawer.style.setProperty('right','0','important');
-   _drawer.style.setProperty('bottom','0','important');
-   _drawer.style.setProperty('left','0','important');
-   if(window.innerWidth<=650){
-     _drawer.style.setProperty('left','0','important');
+   if(_workerDetail){
+     // Inline important styles are intentional: they supersede legacy drawer sizing rules.
+     _drawer.style.setProperty('position','fixed','important');
+     _drawer.style.setProperty('inset','0','important');
+     _drawer.style.setProperty('top','0','important');
      _drawer.style.setProperty('right','0','important');
-     _drawer.style.setProperty('width','100%','important');
-     _drawer.style.setProperty('height','100%','important');
-     _drawer.style.setProperty('max-width','none','important');
+     _drawer.style.setProperty('bottom','0','important');
+     _drawer.style.setProperty('left','0','important');
+     _drawer.style.setProperty('width','100vw','important');
+     _drawer.style.setProperty('min-width','0','important');
+     _drawer.style.setProperty('max-width','100vw','important');
+     _drawer.style.setProperty('height','100dvh','important');
+     _drawer.style.setProperty('min-height','100dvh','important');
+     _drawer.style.setProperty('max-height','100dvh','important');
+     _drawer.style.setProperty('margin','0','important');
+     _drawer.style.setProperty('padding','12px 14px 28px','important');
      _drawer.style.setProperty('box-sizing','border-box','important');
-   }
-   if(desktopMode){
-     // العربية: القائمة يمين، الفرنسية: القائمة يسار.
-     if(isFr){
-       _drawer.style.setProperty('left','210px','important');
-       _drawer.style.setProperty('right','0','important');
+     _drawer.style.setProperty('border-radius','0','important');
+     _drawer.style.setProperty('transform','none','important');
+     _drawer.style.setProperty('direction',isFr?'ltr':'rtl','important');
+     _drawer.style.setProperty('text-align',isFr?'left':'right','important');
+     _drawer.style.setProperty('overflow-y','auto','important');
+     _drawer.style.setProperty('overflow-x','hidden','important');
+     _drawer.style.setProperty('-webkit-overflow-scrolling','touch','important');
+   }else{
+     // Keep the owner's established responsive layout unchanged.
+     const mode=root.getAttribute('data-view-mode')||'auto';
+     const desktopMode=(mode==='desktop'&&window.innerWidth>650);
+     _drawer.style.setProperty('position','fixed','important');
+     _drawer.style.setProperty('inset','0','important');
+     _drawer.style.setProperty('top','0','important');
+     _drawer.style.setProperty('right','0','important');
+     _drawer.style.setProperty('bottom','0','important');
+     _drawer.style.setProperty('left','0','important');
+     if(desktopMode){
+       if(isFr){
+         _drawer.style.setProperty('left','210px','important');
+         _drawer.style.setProperty('right','0','important');
+       }else{
+         _drawer.style.setProperty('left','0','important');
+         _drawer.style.setProperty('right','210px','important');
+       }
+       _drawer.style.setProperty('width','auto','important');
+       _drawer.style.setProperty('min-width','0','important');
+       _drawer.style.setProperty('max-width','none','important');
      }else{
        _drawer.style.setProperty('left','0','important');
-       _drawer.style.setProperty('right','210px','important');
+       _drawer.style.setProperty('right','0','important');
+       _drawer.style.setProperty('width','100%','important');
+       _drawer.style.setProperty('min-width','0','important');
+       _drawer.style.setProperty('max-width','100%','important');
      }
-     _drawer.style.setProperty('width','auto','important');
-     _drawer.style.setProperty('min-width','0','important');
-     _drawer.style.setProperty('max-width','none','important');
-   }else{
-     _drawer.style.setProperty('left','0','important');
-     _drawer.style.setProperty('right','0','important');
-     _drawer.style.setProperty('width','100%','important');
-     _drawer.style.setProperty('min-width','0','important');
-     _drawer.style.setProperty('max-width','100%','important');
+     _drawer.style.setProperty('margin','0','important');
+     _drawer.style.setProperty('transform','none','important');
+     _drawer.style.setProperty('direction',isFr?'ltr':'rtl','important');
+     _drawer.style.setProperty('text-align',isFr?'left':'right','important');
+     _drawer.style.setProperty('overflow-y','auto','important');
+     _drawer.style.setProperty('overflow-x','hidden','important');
    }
-   _drawer.style.setProperty('margin','0','important');
-   _drawer.style.setProperty('transform','none','important');
-   _drawer.style.setProperty('direction',isFr?'ltr':'rtl','important');
-   _drawer.style.setProperty('text-align',isFr?'left':'right','important');
-   _drawer.style.setProperty('overflow-y','auto','important');
-   _drawer.style.setProperty('overflow-x','hidden','important');
  }
-
  current=id;
  let o=db.orders.find(x=>x.id===id);
  if(!o)return;
