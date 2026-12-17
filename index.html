@@ -11495,32 +11495,43 @@ html[data-role="worker"] #overlay > .drawer > .detailSplitLayout{
 </style>
 
 <style id="ak-unified-scroll-root-v7">
-/* نظام حركة موحد: الشريط العلوي والجانبي ثابتان، ومساحة المحتوى تتحرك في الاتجاهين. */
-html,body{
+/* نظام حركة موحد للمالك والموزع ولكل أوضاع العرض. */
+html,html[data-view-mode="desktop"],html[data-view-mode="mobile"],html[data-view-mode="auto"],html[data-role="worker"],
+body,html[data-view-mode="desktop"] body,html[data-view-mode="mobile"] body,
+html[data-view-mode="auto"] body,html[data-role="worker"] body{
   height:100%!important;min-height:0!important;max-height:100dvh!important;
   overflow:hidden!important;overscroll-behavior:none!important;
 }
-body{
+body,html[data-view-mode="desktop"] body,html[data-view-mode="mobile"] body,
+html[data-view-mode="auto"] body,html[data-role="worker"] body{
   display:flex!important;flex-direction:column!important;
   width:100%!important;height:100dvh!important;margin:0!important;
 }
-#appHeader,body>#appHeader,body>header#appHeader{
+#appHeader,body>#appHeader,body>header#appHeader,
+html[data-view-mode="desktop"] #appHeader,html[data-view-mode="mobile"] #appHeader,
+html[data-view-mode="auto"] #appHeader,html[data-role="worker"] #appHeader,
+html[data-view-mode="desktop"] header,html[data-view-mode="mobile"] header,
+html[data-view-mode="auto"] header,html[data-role="worker"] header{
   position:relative!important;top:auto!important;flex:0 0 auto!important;
   width:100%!important;z-index:300!important;
 }
-body>.app,body>header#appHeader+.app,.app{
+body>.app,body>header#appHeader+.app,.app,
+html[data-view-mode="desktop"] .app,html[data-view-mode="mobile"] .app,
+html[data-view-mode="auto"] .app,html[data-role="worker"] .app{
   display:flex!important;flex:1 1 0!important;flex-direction:row!important;
   width:100%!important;height:0!important;min-height:0!important;max-height:none!important;
   overflow:hidden!important;align-items:stretch!important;
 }
-.app>aside{
+.app>aside,html[data-view-mode="desktop"] .app>aside,html[data-view-mode="mobile"] .app>aside,
+html[data-view-mode="auto"] .app>aside,html[data-role="worker"] .app>aside{
   position:relative!important;top:auto!important;inset:auto!important;align-self:stretch!important;
   flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;
   height:100%!important;min-height:0!important;max-height:100%!important;
   overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
   -webkit-overflow-scrolling:touch!important;touch-action:pan-y pinch-zoom!important;z-index:100!important;
 }
-.app>main{
+.app>main,html[data-view-mode="desktop"] .app>main,html[data-view-mode="mobile"] .app>main,
+html[data-view-mode="auto"] .app>main,html[data-role="worker"] .app>main{
   position:relative!important;display:block!important;flex:1 1 0!important;
   width:0!important;min-width:0!important;max-width:none!important;
   height:100%!important;min-height:0!important;max-height:100%!important;
@@ -11551,13 +11562,11 @@ html[data-view-mode="auto"] #list.page.on{
 }
 #orderHeaderFixed{
   display:block!important;position:sticky!important;top:0!important;z-index:250!important;
-  width:100%!important;max-width:100%!important;margin-top:0!important;
-  background:#123b63!important;
+  width:100%!important;max-width:100%!important;margin-top:0!important;background:#123b63!important;
 }
 #orderHeaderFixed .order-header-x{
   display:block!important;width:100%!important;max-width:100%!important;
-  overflow-x:auto!important;overflow-y:hidden!important;
-  -webkit-overflow-scrolling:touch!important;
+  overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;
   touch-action:pan-x pan-y pinch-zoom!important;background:inherit!important;
 }
 #orderHeaderFixed table{margin:0!important}
@@ -11565,19 +11574,22 @@ html[data-view-mode="auto"] #list.page.on{
 #orderHeaderFixed thead,#orderHeaderFixed tr,#orderHeaderFixed th{
   background:#123b63!important;background-color:#123b63!important;color:#f8fafc!important;
 }
-#orderHeaderFixed th{
-  color:#f8fafc!important;border-color:#527da4!important;white-space:nowrap!important;
+#orderHeaderFixed th{color:#f8fafc!important;border-color:#527da4!important;white-space:nowrap!important}
+#orderHeaderFixed col:first-child,#orderListCard col:first-child{width:90px!important}
+#orderHeaderFixed th:first-child,#orderListCard thead th:first-child,#orderListCard tbody td:first-child{
+  display:table-cell!important;visibility:visible!important;opacity:1!important;
+  width:90px!important;min-width:90px!important;max-width:90px!important;
+  white-space:nowrap!important;text-align:center!important;
 }
+#orderListCard tbody td:first-child b{display:inline-block!important;visibility:visible!important;opacity:1!important}
 #orderListCard,html[data-role="worker"] #orderListCard,
 html[data-view-mode="desktop"] #orderListCard,
 html[data-view-mode="mobile"] #orderListCard,
 html[data-view-mode="auto"] #orderListCard{
   width:100%!important;max-width:100%!important;height:auto!important;
   min-height:0!important;max-height:none!important;flex:none!important;
-  overflow-x:auto!important;overflow-y:visible!important;
-  -webkit-overflow-scrolling:touch!important;
-  touch-action:pan-x pan-y pinch-zoom!important;
-  overscroll-behavior:contain!important;
+  overflow-x:auto!important;overflow-y:visible!important;-webkit-overflow-scrolling:touch!important;
+  touch-action:pan-x pan-y pinch-zoom!important;overscroll-behavior:contain!important;
 }
 #orderListCard>table{position:relative!important}
 #orderListCard>table>thead{display:none!important}
@@ -11592,33 +11604,35 @@ html[data-view-mode="auto"] #orderListCard{
 body.ak-order-detail-open #orderHeaderFixed{
   display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
 }
-body.ak-order-detail-open #orderListCard>table>thead{
-  display:none!important;visibility:hidden!important;
-}
+body.ak-order-detail-open #orderListCard>table>thead{display:none!important;visibility:hidden!important}
 @media(max-width:650px){
-  .app>aside{
+  .app>aside,html[data-view-mode="desktop"] .app>aside,html[data-view-mode="mobile"] .app>aside,
+  html[data-view-mode="auto"] .app>aside,html[data-role="worker"] .app>aside{
     flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important;
   }
-  .app>main{padding:7px!important}
+  .app>main,html[data-view-mode="desktop"] .app>main,html[data-view-mode="mobile"] .app>main,
+  html[data-view-mode="auto"] .app>main,html[data-role="worker"] .app>main{padding:7px!important}
   #orderListCard{padding:8px!important}
 }
 /* وضع الحاسوب يحافظ على عرض 1180px الذي يعتمد عليه زر العرض الحالي. */
-html[data-view-mode="desktop"]{
-  width:1180px!important;min-width:1180px!important;max-width:none!important;
-}
+html[data-view-mode="desktop"]{width:1180px!important;min-width:1180px!important;max-width:none!important}
 html[data-view-mode="desktop"] body{
-  width:1180px!important;min-width:1180px!important;max-width:none!important;
+  display:flex!important;width:1180px!important;min-width:1180px!important;max-width:none!important;
+  overflow:hidden!important;
 }
-html[data-view-mode="desktop"] #appHeader,
-html[data-view-mode="desktop"] header{width:1180px!important;min-width:1180px!important}
+html[data-view-mode="desktop"] #appHeader,html[data-view-mode="desktop"] header{
+  width:1180px!important;min-width:1180px!important;
+}
 html[data-view-mode="desktop"] .app{
-  width:1180px!important;min-width:1180px!important;max-width:none!important;
+  display:flex!important;width:1180px!important;min-width:1180px!important;max-width:none!important;
+  overflow:hidden!important;
 }
 html[data-view-mode="desktop"] .app>aside{
   flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;
 }
 html[data-view-mode="desktop"] .app>main{
   flex:1 1 0!important;width:auto!important;min-width:970px!important;max-width:none!important;
+  overflow-x:auto!important;overflow-y:auto!important;
 }
 </style>
 
