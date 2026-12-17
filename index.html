@@ -11698,6 +11698,23 @@ body.ak-order-detail-open #orderListCard>table>thead{display:none!important;visi
 }
 </style>
 
+<style id="ak-scroll-table-axis-fix-v248">
+/* v248: الجدول يتحرك أفقياً فقط، وتنتقل الحركة العمودية إلى مساحة الصفحة. */
+#orderListCard{
+  overflow-x:auto!important;
+  overflow-y:clip!important;
+  overscroll-behavior-y:auto!important;
+  touch-action:pan-x pan-y!important;
+}
+</style>
+<script id="ak-scroll-table-axis-fix-v248-script">
+try{
+  document.documentElement.dataset.build='248';
+  const h=document.querySelector('#systemHealth h2');
+  if(h)h.textContent='🩺 صحة النظام — AK Delivery 248';
+}catch(_){}
+</script>
+
 </body></html>
 
 
