@@ -11698,6 +11698,20 @@ body.ak-order-detail-open #orderListCard>table>thead{display:none!important;visi
 }
 </style>
 
+<style id="ak-zoom-pan-main-fix-v249">
+/* v249: السماح بتحريك مساحة المحتوى أفقياً وعمودياً عند التكبير، مع إبقاء الشريط الجانبي خارج التمرير. */
+.app>main{
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+  touch-action:pan-x pan-y!important;
+  overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+.app>main>.page.on,
+.app>main>section.page.on{
+  touch-action:pan-x pan-y!important;
+}
+</style>
 <style id="ak-scroll-table-axis-fix-v248">
 /* v248: الجدول يتحرك أفقياً فقط، وتنتقل الحركة العمودية إلى مساحة الصفحة. */
 #orderListCard{
@@ -11709,9 +11723,9 @@ body.ak-order-detail-open #orderListCard>table>thead{display:none!important;visi
 </style>
 <script id="ak-scroll-table-axis-fix-v248-script">
 try{
-  document.documentElement.dataset.build='248';
+  document.documentElement.dataset.build='249';
   const h=document.querySelector('#systemHealth h2');
-  if(h)h.textContent='🩺 صحة النظام — AK Delivery 248';
+  if(h)h.textContent='🩺 صحة النظام — AK Delivery 249';
 }catch(_){}
 </script>
 
