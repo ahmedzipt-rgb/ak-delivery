@@ -11765,23 +11765,44 @@ html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
   html[data-ak-zoom-pan="on"] .app>main{min-width:calc(100vw - 135px)!important;padding:7px!important}
 }
 </style>
-<script id="ak-zoom-free-pan-script-v1">
+<script id="ak-zoom-free-pan-script-v2">
 (function(){
   var initialDpr=Number(window.devicePixelRatio||1);
+  var touchPinchZoomed=false;
+  var pinchStartDistance=0;
+  function touchDistance(touches){
+    if(!touches||touches.length<2)return 0;
+    var dx=touches[0].clientX-touches[1].clientX;
+    var dy=touches[0].clientY-touches[1].clientY;
+    return Math.sqrt(dx*dx+dy*dy);
+  }
   function updateZoomPan(){
     try{
       var root=document.documentElement;
       var overlay=document.getElementById('overlay');
       var login=document.getElementById('loginScreen');
-      var overlayOpen=overlay&&getComputedStyle(overlay).display!=='none';
-      var loginOpen=login&&getComputedStyle(login).display!=='none';
+      var overlayOpen=!!(overlay&&getComputedStyle(overlay).display!=='none');
+      var loginOpen=!!(login&&getComputedStyle(login).display!=='none');
       var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
       var currentDpr=Number(window.devicePixelRatio||initialDpr);
       var desktopZoom=Math.abs(currentDpr/initialDpr-1)>0.05;
-      if((scale>1.02||desktopZoom)&&!overlayOpen&&!loginOpen)root.setAttribute('data-ak-zoom-pan','on');
+      var zoomed=(scale>1.02)||desktopZoom||touchPinchZoomed;
+      if(zoomed&&!overlayOpen&&!loginOpen)root.setAttribute('data-ak-zoom-pan','on');
       else root.removeAttribute('data-ak-zoom-pan');
     }catch(e){console.error('AK zoom pan mode',e);}
   }
+  document.addEventListener('touchstart',function(e){
+    if(e.touches&&e.touches.length===2)pinchStartDistance=touchDistance(e.touches);
+    else pinchStartDistance=0;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!pinchStartDistance||!e.touches||e.touches.length!==2)return;
+    var d=touchDistance(e.touches);
+    if(d>pinchStartDistance*1.04)touchPinchZoomed=true;
+    else if(d<pinchStartDistance*0.96)touchPinchZoomed=false;
+    updateZoomPan();
+  },{passive:true,capture:true});
+  document.addEventListener('touchend',updateZoomPan,{passive:true});
   updateZoomPan();
   window.addEventListener('resize',updateZoomPan,{passive:true});
   if(window.visualViewport){
