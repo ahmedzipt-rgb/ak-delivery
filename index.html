@@ -11722,13 +11722,13 @@ html[data-ak-zoom-pan="on"] .app{
   max-height:none!important;overflow:visible!important;
 }
 html[data-ak-zoom-pan="on"] .app>aside{
-  position:static!important;flex:0 0 135px!important;width:135px!important;min-width:135px!important;
+  position:static!important;flex:0 0 210px!important;width:210px!important;min-width:210px!important;
   height:auto!important;min-height:0!important;max-height:none!important;
   overflow:visible!important;touch-action:auto!important;
 }
 html[data-ak-zoom-pan="on"] .app>main{
   position:static!important;display:block!important;flex:0 0 auto!important;
-  width:max-content!important;min-width:calc(100vw - 135px)!important;max-width:none!important;
+  width:max-content!important;min-width:calc(100vw - 210px)!important;max-width:none!important;
   height:auto!important;min-height:0!important;max-height:none!important;
   overflow:visible!important;touch-action:auto!important;overscroll-behavior:auto!important;
 }
@@ -11767,7 +11767,7 @@ html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
 </style>
 <script id="ak-zoom-free-pan-script-v1">
 (function(){
-  function updateZoomPan(){
+  var initialDpr=Number(window.devicePixelRatio||1);\n  function updateZoomPan(){
     try{
       var root=document.documentElement;
       var overlay=document.getElementById('overlay');
