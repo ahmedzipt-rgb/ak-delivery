@@ -6973,7 +6973,96 @@ function printInvoice(){
 </style></head><body><div class=head><h1>فاتورة / بيان طلبية</h1><p>رقم الترتيب: ${htmlEscape(formatSeq(o.seq))}</p></div>
  <table><tr><td>رمز الطلب</td><td>${htmlEscape(o.clientNo||'—')}</td></tr><tr><td>الزبون المرسل</td><td>${htmlEscape(o.sender)}</td></tr><tr><td>المستلم</td><td>${htmlEscape(o.recipient)}</td></tr><tr><td>الهاتف</td><td dir=ltr>${htmlEscape(o.phone)}</td></tr><tr><td>العنوان</td><td>${htmlEscape(o.address||'')}، ${htmlEscape(o.city||'')}</td></tr><tr><td>المنتج</td><td>${htmlEscape(o.product||'—')}</td></tr><tr><td>قيمة الطلب</td><td>${cash(o.amount)}</td></tr><tr><td>خدمة التوصيل</td><td>${cash(fee)}</td></tr><tr><td>الموزع</td><td>${htmlEscape(wkr?.name||'—')}</td></tr><tr><td>الحالة</td><td>${htmlEscape(o.status)}</td></tr></table>
  <div class=total>قيمة الطلب: ${cash(o.amount)}</div><p>تاريخ الطباعة: ${htmlEscape(tm())}</p>
- <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+ <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
+<style id="ak-zoom-free-pan-v1">
+/* عند التكبير باللمس فقط: تحرير الصفحة كاملة للتمرير الطبيعي في الاتجاهين.
+   يعود التخطيط المقيد والرأس/القائمة الثابتان تلقائياً عند إلغاء التكبير. */
+html[data-ak-zoom-pan="on"]{
+  width:auto!important;height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow:auto!important;overscroll-behavior:auto!important;
+}
+html[data-ak-zoom-pan="on"] body{
+  display:block!important;width:max-content!important;min-width:100vw!important;max-width:none!important;
+  height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow:visible!important;overscroll-behavior:auto!important;
+}
+html[data-ak-zoom-pan="on"] #appHeader,
+html[data-ak-zoom-pan="on"] header#appHeader{
+  position:static!important;top:auto!important;width:max-content!important;min-width:100vw!important;
+}
+html[data-ak-zoom-pan="on"] .app{
+  display:flex!important;flex-direction:row!important;align-items:stretch!important;
+  width:max-content!important;min-width:100vw!important;height:auto!important;min-height:0!important;
+  max-height:none!important;overflow:visible!important;
+}
+html[data-ak-zoom-pan="on"] .app>aside{
+  position:static!important;flex:0 0 135px!important;width:135px!important;min-width:135px!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;touch-action:auto!important;
+}
+html[data-ak-zoom-pan="on"] .app>main{
+  position:static!important;display:block!important;flex:0 0 auto!important;
+  width:max-content!important;min-width:calc(100vw - 135px)!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;touch-action:auto!important;overscroll-behavior:auto!important;
+}
+html[data-ak-zoom-pan="on"] .app>main>.page,
+html[data-ak-zoom-pan="on"] .app>main>.page.on{
+  display:block!important;width:max-content!important;min-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;touch-action:auto!important;
+}
+html[data-ak-zoom-pan="on"] #list.page.on{width:max-content!important;min-width:100%!important}
+html[data-ak-zoom-pan="on"] #orderHeaderFixed{
+  position:static!important;top:auto!important;width:max-content!important;min-width:100%!important;
+}
+html[data-ak-zoom-pan="on"] #orderHeaderFixed .order-header-x{
+  width:max-content!important;max-width:none!important;overflow:visible!important;
+}
+html[data-ak-zoom-pan="on"] #orderListCard{
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;touch-action:auto!important;
+}
+html[data-ak-zoom-pan="on"] #orderListCard>table,
+html[data-ak-zoom-pan="on"] #orderHeaderFixed table{
+  width:max-content!important;min-width:760px!important;max-width:none!important;
+}
+html[data-ak-zoom-pan="on"] #orderListCard>table>thead{display:table-header-group!important}
+html[data-ak-zoom-pan="on"] #orderListCard>table>thead>tr>th{position:static!important;top:auto!important}
+html[data-ak-zoom-pan="on"] .ak218-table-scroll,
+html[data-ak-zoom-pan="on"] .transfer-table-wrap,
+html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
+  width:max-content!important;max-width:none!important;overflow:visible!important;touch-action:auto!important;
+}
+@media(max-width:650px){
+  html[data-ak-zoom-pan="on"] .app>aside{flex-basis:135px!important;width:135px!important;min-width:135px!important}
+  html[data-ak-zoom-pan="on"] .app>main{min-width:calc(100vw - 135px)!important;padding:7px!important}
+}
+</style>
+<script id="ak-zoom-free-pan-script-v1">
+(function(){
+  function updateZoomPan(){
+    try{
+      var root=document.documentElement;
+      var overlay=document.getElementById('overlay');
+      var login=document.getElementById('loginScreen');
+      var overlayOpen=overlay&&getComputedStyle(overlay).display!=='none';
+      var loginOpen=login&&getComputedStyle(login).display!=='none';
+      var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
+      if(scale>1.02&&!overlayOpen&&!loginOpen)root.setAttribute('data-ak-zoom-pan','on');
+      else root.removeAttribute('data-ak-zoom-pan');
+    }catch(e){console.error('AK zoom pan mode',e);}
+  }
+  updateZoomPan();
+  window.addEventListener('resize',updateZoomPan,{passive:true});
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',updateZoomPan,{passive:true});
+    window.visualViewport.addEventListener('scroll',updateZoomPan,{passive:true});
+  }
+  document.addEventListener('visibilitychange',updateZoomPan);
+})();
+</script>
+</body></html>`);
  win.document.close();
 }
 function printSettlementInvoice(){
