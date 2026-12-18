@@ -11794,29 +11794,17 @@ html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
     }catch(e){console.error('AK zoom pan mode',e);}
   }
   document.addEventListener('touchstart',function(e){
-    if(e.touches&&e.touches.length===2){
-      pinchStartDistance=touchDistance(e.touches);
-      /* Activate pan mode as soon as a two-finger zoom gesture begins,
-         rather than waiting for a 4% distance threshold. */
-      touchPinchZoomed=true;
-      updateZoomPan();
-    }else{
-      pinchStartDistance=0;
-    }
+    if(e.touches&&e.touches.length===2)pinchStartDistance=touchDistance(e.touches);
+    else pinchStartDistance=0;
   },{passive:true});
   document.addEventListener('touchmove',function(e){
     if(!pinchStartDistance||!e.touches||e.touches.length!==2)return;
-    /* Do not switch layouts at intermediate pinch distances.
-       visualViewport.scale keeps the mode active after the gesture ends. */
+    var d=touchDistance(e.touches);
+    if(d>pinchStartDistance*1.04)touchPinchZoomed=true;
+    else if(d<pinchStartDistance*0.96)touchPinchZoomed=false;
     updateZoomPan();
   },{passive:true,capture:true});
-  document.addEventListener('touchend',function(e){
-    if(!e.touches||e.touches.length<2){
-      pinchStartDistance=0;
-      touchPinchZoomed=false;
-    }
-    updateZoomPan();
-  },{passive:true});
+  document.addEventListener('touchend',updateZoomPan,{passive:true});
   updateZoomPan();
   window.addEventListener('resize',updateZoomPan,{passive:true});
   if(window.visualViewport){
