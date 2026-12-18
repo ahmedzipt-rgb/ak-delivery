@@ -6975,6 +6975,8 @@ function printInvoice(){
  <div class=total>قيمة الطلب: ${cash(o.amount)}</div><p>تاريخ الطباعة: ${htmlEscape(tm())}</p>
  <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
 
+
+
 </body></html>`);
  win.document.close();
 }
@@ -10910,7 +10912,7 @@ main{overflow-x:hidden!important}
   if(header){
    if(!b){b=document.createElement('button');b.id='akCameraScannerMenu';b.type='button';b.dataset.menuKey='scanner';b.textContent='📷';b.title='ماسح الطلبات';b.setAttribute('aria-label','ماسح الطلبات');b.addEventListener('click',()=>go('scanner','scanner'));}
    if(b.parentElement!==header)header.appendChild(b);
-   Object.assign(b.style,{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',width:'auto',minWidth:'max-content',maxWidth:'42vw',padding:'8px 13px',margin:'0',border:'1px solid rgba(255,255,255,.75)',borderRadius:'22px',background:'#0d4055',color:'#fff',fontWeight:'bold',fontSize:'14px',lineHeight:'1.25',zIndex:'100',boxShadow:'0 2px 7px #0003',whiteSpace:'nowrap',textAlign:'center'});
+   Object.assign(b.style,{position:'relative',left:'auto',right:'auto',top:'auto',transform:'none',display:'inline-flex',verticalAlign:'middle',flex:'0 0 auto',width:'auto',minWidth:'max-content',maxWidth:'none',padding:'8px 13px',margin:'0 8px',border:'1px solid rgba(255,255,255,.75)',borderRadius:'22px',background:'#0d4055',color:'#fff',fontWeight:'bold',fontSize:'14px',lineHeight:'1.25',zIndex:'100',boxShadow:'0 2px 7px #0003',whiteSpace:'nowrap',textAlign:'center'});
   }
   if($('akScanStart'))$('akScanStart').onclick=start;
   if($('akScanStop'))$('akScanStop').onclick=stop;
@@ -11811,6 +11813,26 @@ html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
   document.addEventListener('visibilitychange',updateZoomPan);
 })();
 </script>
+<style id="ak-zoom-header-stability-v1">
+/* Stabilize the header and prevent scroll anchoring jumps while zoomed. */
+html[data-ak-zoom-pan="on"],html[data-ak-zoom-pan="on"] body,
+html[data-ak-zoom-pan="on"] .app,html[data-ak-zoom-pan="on"] .app>main,
+html[data-ak-zoom-pan="on"] .app>main>.page.on{overflow-anchor:none!important}
+html[data-ak-zoom-pan="on"] #appHeader{
+  display:block!important;box-sizing:border-box!important;
+  flex:0 0 auto!important;align-self:flex-start!important;
+  min-width:100vw!important;width:max-content!important;
+  white-space:nowrap!important;overflow:visible!important;
+}
+html[data-ak-zoom-pan="on"] #appHeader>*{
+  flex-shrink:0!important;vertical-align:middle!important;
+}
+html[data-ak-zoom-pan="on"] #akCameraScannerMenu{
+  position:relative!important;left:auto!important;right:auto!important;top:auto!important;
+  transform:none!important;display:inline-flex!important;vertical-align:middle!important;
+  flex:0 0 auto!important;margin:0 8px!important;max-width:none!important;
+}
+</style>
 </body></html>
 
 
