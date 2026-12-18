@@ -11804,11 +11804,15 @@ html[data-ak-zoom-pan="on"] *{
   var initialDpr=Number(window.devicePixelRatio||1);
   var touchPinchZoomed=false;
   var pinchStartDistance=0;
+  var pinchGestureActive=false;
   function touchDistance(touches){
     if(!touches||touches.length<2)return 0;
     var dx=touches[0].clientX-touches[1].clientX;
     var dy=touches[0].clientY-touches[1].clientY;
     return Math.sqrt(dx*dx+dy*dy);
+  }
+  function currentScale(){
+    return window.visualViewport?Number(window.visualViewport.scale||1):1;
   }
   function updateZoomPan(){
     try{
@@ -11817,36 +11821,51 @@ html[data-ak-zoom-pan="on"] *{
       var login=document.getElementById('loginScreen');
       var overlayOpen=!!(overlay&&getComputedStyle(overlay).display!=='none');
       var loginOpen=!!(login&&getComputedStyle(login).display!=='none');
-      var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
+      var scale=currentScale();
       var currentDpr=Number(window.devicePixelRatio||initialDpr);
       var desktopZoom=Math.abs(currentDpr/initialDpr-1)>0.05;
-      var zoomed=(scale>1.02)||desktopZoom||touchPinchZoomed;
+      /* Keep the free-pan layout latched for the whole pinch gesture.
+         Never switch back to nested page scrollers while the fingers are still moving. */
+      var zoomed=(scale>1.02)||desktopZoom||touchPinchZoomed||pinchGestureActive;
       if(zoomed&&!overlayOpen&&!loginOpen)root.setAttribute('data-ak-zoom-pan','on');
       else root.removeAttribute('data-ak-zoom-pan');
     }catch(e){console.error('AK zoom pan mode',e);}
   }
   document.addEventListener('touchstart',function(e){
-    if(e.touches&&e.touches.length===2)pinchStartDistance=touchDistance(e.touches);
-    else pinchStartDistance=0;
+    if(e.touches&&e.touches.length===2){
+      pinchStartDistance=touchDistance(e.touches);
+      pinchGestureActive=true;
+    }else if(!e.touches||e.touches.length<2){
+      pinchStartDistance=0;
+      pinchGestureActive=false;
+    }
+    updateZoomPan();
   },{passive:true});
   document.addEventListener('touchmove',function(e){
     if(!pinchStartDistance||!e.touches||e.touches.length!==2)return;
     var d=touchDistance(e.touches);
     if(d>pinchStartDistance*1.04)touchPinchZoomed=true;
     else if(d<pinchStartDistance*0.96){
-      /* Keep pan mode through small zoom-outs; leave only when the viewport is effectively back at 1x. */
-      var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
-      touchPinchZoomed=scale>1.005;
+      /* Do not clear the zoom latch during an active pinch-out.
+         The browser's scale can briefly report its baseline before the gesture ends. */
+      if(currentScale()>1.005)touchPinchZoomed=true;
     }
     updateZoomPan();
   },{passive:true,capture:true});
-  document.addEventListener('touchend',updateZoomPan,{passive:true});
-  /* Clear stale pinch state if the browser cancels an active touch gesture. */
+  document.addEventListener('touchend',function(e){
+    if(!e.touches||e.touches.length<2){
+      pinchGestureActive=false;
+      pinchStartDistance=0;
+      /* Leave zoom-pan only after the pinch has ended and the viewport is back at 1x. */
+      if(currentScale()<=1.005)touchPinchZoomed=false;
+    }
+    updateZoomPan();
+  },{passive:true});
   document.addEventListener('touchcancel',function(){
+    pinchGestureActive=false;
     pinchStartDistance=0;
-    /* A browser-cancelled gesture must not discard an active zoomed viewport. */
-    var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
-    touchPinchZoomed=scale>1.005;
+    /* Preserve the zoomed layout after cancellation unless the viewport is truly back at 1x. */
+    if(currentScale()<=1.005)touchPinchZoomed=false;
     updateZoomPan();
   },{passive:true});
   updateZoomPan();
