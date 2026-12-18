@@ -11518,28 +11518,22 @@ html[data-role="worker"] #overlay > .drawer > .detailSplitLayout{
 }
 </style>
 
-<style id="ak-unified-scroll-root-v9">
+<style id="ak-unified-scroll-root-v10">
 /*
- v9: إعادة بناء الحركة على تمرير المستند الطبيعي.
- - المستند هو جذر الحركة العمودية والأفقية؛ لا نحصرها داخل main ثابت الارتفاع.
- - الشريط العلوي ثابت بصرياً عبر sticky، والقائمة الجانبية ثابتة أثناء الحركة العمودية.
- - لا نغيّر HTML أو JavaScript أو بيانات الطلبات أو المزامنة.
+ v10: فصل تمرير جدول الطلبات عن تمرير المستند، وإلغاء تثبيت عناصر الصفحة
+ أثناء التكبير باللمس فقط. لا تعديل على بيانات الطلبات أو منطق المزامنة.
 */
 html{
   width:auto!important;min-width:0!important;max-width:none!important;
   height:auto!important;min-height:100%!important;max-height:none!important;
   overflow-x:auto!important;overflow-y:auto!important;
-  overscroll-behavior:auto!important;
-  touch-action:pan-x pan-y pinch-zoom!important;
-  -webkit-overflow-scrolling:touch!important;
-  scrollbar-width:thin!important;
+  overscroll-behavior:auto!important;touch-action:pan-x pan-y pinch-zoom!important;
+  -webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important;
 }
 body{
-  display:block!important;
-  width:auto!important;min-width:0!important;max-width:none!important;
+  display:block!important;width:auto!important;min-width:0!important;max-width:none!important;
   height:auto!important;min-height:100%!important;max-height:none!important;
-  margin:0!important;overflow:visible!important;
-  overscroll-behavior:auto!important;
+  margin:0!important;overflow:visible!important;overscroll-behavior:auto!important;
   touch-action:pan-x pan-y pinch-zoom!important;
 }
 #appHeader,body>#appHeader,body>header#appHeader,body>header{
@@ -11552,23 +11546,19 @@ body{
   height:auto!important;min-height:calc(100dvh - 58px)!important;max-height:none!important;
   flex:none!important;overflow:visible!important;
 }
-/* القائمة الجانبية تبقى في موضعها أثناء تمرير محتوى الصفحة. */
 .app>aside{
   position:sticky!important;top:58px!important;align-self:flex-start!important;
   flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;
   height:calc(100dvh - 58px)!important;min-height:0!important;max-height:calc(100dvh - 58px)!important;
-  overflow-x:hidden!important;overflow-y:auto!important;
-  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
-  touch-action:pan-y pinch-zoom!important;z-index:100!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-y pinch-zoom!important;z-index:100!important;
 }
-/* main والصفحات لا تنشئ جذور تمرير داخلية؛ حركة الصفحة من المستند. */
 .app>main{
-  position:relative!important;display:block!important;
-  flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+  position:relative!important;display:block!important;flex:1 1 auto!important;
+  width:auto!important;min-width:0!important;max-width:none!important;
   height:auto!important;min-height:calc(100dvh - 58px)!important;max-height:none!important;
   overflow:visible!important;overscroll-behavior:auto!important;
-  -webkit-overflow-scrolling:auto!important;
-  touch-action:pan-x pan-y pinch-zoom!important;
+  -webkit-overflow-scrolling:auto!important;touch-action:pan-x pan-y pinch-zoom!important;
 }
 .app>main>.page,.app>main>.page.on,.app>main>section.page,.app>main>section.page.on{
   box-sizing:border-box!important;width:100%!important;min-width:0!important;
@@ -11582,17 +11572,22 @@ body{
   display:block!important;width:100%!important;height:auto!important;
   min-height:0!important;max-height:none!important;overflow:visible!important;
 }
-/* رأس أعمدة الطلبات يبقى أسفل الشريط العلوي، ويتحرك أفقياً مع المستند. */
+/* رأس الأعمدة يثبت رأسياً، لكن محتواه يمرّر أفقياً مع صفوف الجدول. */
 #orderHeaderFixed{
-  display:block!important;position:sticky!important;top:58px!important;
-  z-index:250!important;width:100%!important;max-width:none!important;
-  margin-top:0!important;background:#123b63!important;
+  display:block!important;position:sticky!important;top:58px!important;z-index:250!important;
+  width:100%!important;max-width:100%!important;margin-top:0!important;
+  background:#123b63!important;overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y pinch-zoom!important;
 }
 #orderHeaderFixed .order-header-x{
   display:block!important;width:100%!important;max-width:none!important;
-  overflow:visible!important;touch-action:pan-x pan-y pinch-zoom!important;background:inherit!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y pinch-zoom!important;
+  background:inherit!important;
 }
-#orderHeaderFixed table{margin:0!important}
+#orderHeaderFixed table{
+  width:max-content!important;min-width:100%!important;table-layout:auto!important;margin:0!important;
+}
 #orderHeaderFixed,#orderHeaderFixed .order-header-x,#orderHeaderFixed table,
 #orderHeaderFixed thead,#orderHeaderFixed tr,#orderHeaderFixed th{
   background:#123b63!important;background-color:#123b63!important;color:#f8fafc!important;
@@ -11605,17 +11600,21 @@ body{
   white-space:nowrap!important;text-align:center!important;
 }
 #orderListCard tbody td:first-child b{display:inline-block!important;visibility:visible!important;opacity:1!important}
-#orderListCard,#orderListCard table{
-  width:100%!important;max-width:none!important;height:auto!important;
-  min-height:0!important;max-height:none!important;flex:none!important;
-  overflow:visible!important;overscroll-behavior:auto!important;
-  -webkit-overflow-scrolling:auto!important;touch-action:pan-x pan-y pinch-zoom!important;
+/* حاوية صفوف الطلبات هي المسؤولة وحدها عن التمرير الأفقي. */
+#orderListCard{
+  display:block!important;width:100%!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;flex:none!important;
+  overflow-x:auto!important;overflow-y:visible!important;overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y pinch-zoom!important;
 }
-#orderListCard>table{position:relative!important}
+#orderListCard>table{
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+  height:auto!important;table-layout:auto!important;position:relative!important;
+}
 #orderListCard>table>thead{display:none!important}
 .ak218-table-scroll,.transfer-table-wrap,.pdf-import-table-wrap{
-  width:auto!important;max-width:none!important;overflow:visible!important;
-  overscroll-behavior:auto!important;-webkit-overflow-scrolling:auto!important;
+  width:auto!important;max-width:100%!important;overflow-x:auto!important;overflow-y:visible!important;
+  overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important;
   touch-action:pan-x pan-y pinch-zoom!important;
 }
 #overlay>.drawer{
@@ -11626,36 +11625,46 @@ body.ak-order-detail-open #orderHeaderFixed{
   display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
 }
 body.ak-order-detail-open #orderListCard>table>thead{display:none!important;visibility:hidden!important}
-/* وضع الحاسوب يحتفظ بعرض التصميم 1180 بكسل؛ المستند نفسه يمرّر أفقياً عند الحاجة. */
-html[data-view-mode="desktop"]{
-  width:1180px!important;min-width:1180px!important;max-width:none!important;
-}
+/* وضع الحاسوب يحافظ على عرض التصميم الحالي. */
+html[data-view-mode="desktop"]{width:1180px!important;min-width:1180px!important;max-width:none!important}
 html[data-view-mode="desktop"] body{
-  display:block!important;width:1180px!important;min-width:1180px!important;max-width:none!important;
+  display:block!important;width:1180px!important;min-width:1180px!important;max-width:none!important;overflow:visible!important;
+}
+html[data-view-mode="desktop"] #appHeader,html[data-view-mode="desktop"] header{width:1180px!important;min-width:1180px!important}
+html[data-view-mode="desktop"] .app{display:flex!important;width:1180px!important;min-width:1180px!important;max-width:none!important;overflow:visible!important}
+html[data-view-mode="desktop"] .app>aside{flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important}
+html[data-view-mode="desktop"] .app>main{flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;overflow:visible!important}
+/* عند التكبير باللمس فقط: ألغِ sticky وثبّت عناصر الصفحة في تدفقها الطبيعي،
+   واجعل عرض الصفحة كاملاً قابلاً للتحريك أفقياً وعمودياً. */
+html.ak-zoomed,html.ak-zoomed body{
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+  height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow-x:auto!important;overflow-y:auto!important;
+}
+html.ak-zoomed #appHeader,html.ak-zoomed body>header{
+  position:static!important;top:auto!important;left:auto!important;right:auto!important;
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+}
+html.ak-zoomed .app{
+  width:max-content!important;min-width:100%!important;max-width:none!important;
   overflow:visible!important;
 }
-html[data-view-mode="desktop"] #appHeader,html[data-view-mode="desktop"] header{
-  width:1180px!important;min-width:1180px!important;
+html.ak-zoomed .app>aside{
+  position:static!important;top:auto!important;align-self:stretch!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;z-index:auto!important;
 }
-html[data-view-mode="desktop"] .app{
-  display:flex!important;width:1180px!important;min-width:1180px!important;max-width:none!important;
-  overflow:visible!important;
+html.ak-zoomed .app>main{
+  min-width:760px!important;width:760px!important;max-width:none!important;
 }
-html[data-view-mode="desktop"] .app>aside{
-  flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;
-}
-html[data-view-mode="desktop"] .app>main{
-  flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
-  overflow:visible!important;
-}
+html.ak-zoomed #orderHeaderFixed{position:static!important;top:auto!important}
 @media(max-width:650px){
-  .app>aside{
-    flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important;
-  }
+  .app>aside{flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important}
   .app>main{padding:7px!important}
   #orderListCard{padding:8px!important}
   #appHeader,body>header{z-index:300!important}
   #orderHeaderFixed{top:58px!important}
+  html.ak-zoomed .app>aside{flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important}
 }
 </style>
 
@@ -11674,6 +11683,29 @@ body > #loginScreen,
   box-sizing: border-box !important;
 }
 </style>
+<script id="ak-zoom-scroll-and-header-sync-v10">
+(function(){
+  var root=document.documentElement, vv=window.visualViewport;
+  function updateZoom(){
+    var scale=vv&&typeof vv.scale==="number"?vv.scale:1;
+    root.classList.toggle("ak-zoomed",scale>1.03);
+  }
+  if(vv){vv.addEventListener("resize",updateZoom,{passive:true});vv.addEventListener("scroll",updateZoom,{passive:true});}
+  window.addEventListener("resize",updateZoom,{passive:true});
+  updateZoom();
+  var header=document.querySelector("#orderHeaderFixed .order-header-x");
+  var rows=document.getElementById("orderListCard");
+  if(header&&rows){
+    var lock=false;
+    header.addEventListener("scroll",function(){
+      if(lock)return;lock=true;rows.scrollLeft=header.scrollLeft;lock=false;
+    },{passive:true});
+    rows.addEventListener("scroll",function(){
+      if(lock)return;lock=true;header.scrollLeft=rows.scrollLeft;lock=false;
+    },{passive:true});
+  }
+})();
+</script>
 </body></html>
 
 
