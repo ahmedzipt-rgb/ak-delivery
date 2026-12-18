@@ -6973,7 +6973,48 @@ function printInvoice(){
 </style></head><body><div class=head><h1>فاتورة / بيان طلبية</h1><p>رقم الترتيب: ${htmlEscape(formatSeq(o.seq))}</p></div>
  <table><tr><td>رمز الطلب</td><td>${htmlEscape(o.clientNo||'—')}</td></tr><tr><td>الزبون المرسل</td><td>${htmlEscape(o.sender)}</td></tr><tr><td>المستلم</td><td>${htmlEscape(o.recipient)}</td></tr><tr><td>الهاتف</td><td dir=ltr>${htmlEscape(o.phone)}</td></tr><tr><td>العنوان</td><td>${htmlEscape(o.address||'')}، ${htmlEscape(o.city||'')}</td></tr><tr><td>المنتج</td><td>${htmlEscape(o.product||'—')}</td></tr><tr><td>قيمة الطلب</td><td>${cash(o.amount)}</td></tr><tr><td>خدمة التوصيل</td><td>${cash(fee)}</td></tr><tr><td>الموزع</td><td>${htmlEscape(wkr?.name||'—')}</td></tr><tr><td>الحالة</td><td>${htmlEscape(o.status)}</td></tr></table>
  <div class=total>قيمة الطلب: ${cash(o.amount)}</div><p>تاريخ الطباعة: ${htmlEscape(tm())}</p>
- <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+ <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
+<style id="ak-natural-page-scroll-review-v1">
+/* مراجعة التمرير: إعادة التمرير الطبيعي للصفحة كاملة دون تغيير ألوان أو بيانات أو منطق التطبيق. */
+html,html[data-view-mode="desktop"],html[data-view-mode="mobile"],html[data-view-mode="auto"]{
+  height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow-x:auto!important;overflow-y:auto!important;overscroll-behavior:auto!important;
+}
+body,html[data-view-mode="desktop"] body,html[data-view-mode="mobile"] body,
+html[data-view-mode="auto"] body,html[data-role="worker"] body{
+  display:block!important;height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow:visible!important;overscroll-behavior:auto!important;
+}
+#appHeader,header,html[data-role="worker"] #appHeader,html[data-role="worker"] header{
+  position:static!important;top:auto!important;
+}
+.app,html[data-view-mode="desktop"] .app,html[data-view-mode="mobile"] .app,
+html[data-view-mode="auto"] .app,html[data-role="worker"] .app{
+  height:auto!important;min-height:100dvh!important;max-height:none!important;
+  overflow:visible!important;align-items:stretch!important;
+}
+aside,html[data-role="worker"] aside{
+  height:auto!important;min-height:100dvh!important;max-height:none!important;
+  overflow:visible!important;touch-action:auto!important;overscroll-behavior:auto!important;
+}
+main,html[data-view-mode="desktop"] main,html[data-view-mode="mobile"] main,
+html[data-view-mode="auto"] main,html[data-role="worker"] main{
+  height:auto!important;min-height:100dvh!important;max-height:none!important;
+  overflow:visible!important;touch-action:auto!important;overscroll-behavior:auto!important;
+}
+#list.page.on,html[data-role="worker"] #list.page.on,
+html[data-view-mode="desktop"] #list.page.on,html[data-view-mode="mobile"] #list.page.on,
+html[data-view-mode="auto"] #list.page.on{
+  display:block!important;height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;
+}
+#orderListCard,html[data-role="worker"] #orderListCard{
+  flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;touch-action:auto!important;overscroll-behavior:auto!important;
+}
+#orderListCard thead th{position:static!important;top:auto!important;z-index:auto!important;}
+</style>
+</body></html>`);
  win.document.close();
 }
 function printSettlementInvoice(){
