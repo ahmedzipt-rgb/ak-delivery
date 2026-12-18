@@ -11758,10 +11758,11 @@ html[data-ak-zoom-pan="on"] #orderHeaderFixed table{
   width:900px!important;min-width:900px!important;max-width:none!important;
   table-layout:fixed!important;
 }
-html[data-ak-zoom-pan="on"] #orderListCard tbody td:nth-child(3),
-html[data-ak-zoom-pan="on"] #orderListCard tbody td:nth-child(4),
-html[data-ak-zoom-pan="on"] #orderListCard tbody td:nth-child(7),
-html[data-ak-zoom-pan="on"] #orderListCard tbody td:nth-child(9){
+/* Keep long order-table text wrapping identical in normal view and every zoom state. */
+#orderListCard tbody td:nth-child(3),
+#orderListCard tbody td:nth-child(4),
+#orderListCard tbody td:nth-child(7),
+#orderListCard tbody td:nth-child(9){
   white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
 }
 html[data-ak-zoom-pan="on"] #orderListCard>table>thead{display:table-header-group!important}
