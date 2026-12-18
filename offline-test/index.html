@@ -6997,6 +6997,45 @@ function printInvoice(){
  <div class=total>قيمة الطلب: ${cash(o.amount)}</div><p>تاريخ الطباعة: ${htmlEscape(tm())}</p>
  <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
 
+
+<style id="ak-scroll-runtime-diagnostic-v1">
+#akScrollDiag{position:fixed!important;left:6px!important;right:6px!important;bottom:6px!important;z-index:2147483646!important;max-height:42vh!important;overflow:auto!important;background:rgba(10,20,32,.94)!important;color:#fff!important;border:1px solid #8bb7df!important;border-radius:8px!important;padding:8px!important;font:11px/1.45 monospace!important;direction:ltr!important;white-space:pre-wrap!important;pointer-events:none!important;box-sizing:border-box!important}
+#akScrollDiag b{color:#9fe0ff!important}
+</style>
+<script id="ak-scroll-runtime-diagnostic-v1">
+(function(){
+  if(document.getElementById('akScrollDiag'))return;
+  var panel=document.createElement('pre');panel.id='akScrollDiag';panel.textContent='AK scroll diagnostic starting…';
+  function mount(){if(document.body&&!panel.isConnected)document.body.appendChild(panel);}
+  mount();document.addEventListener('DOMContentLoaded',mount);
+  var vv=window.visualViewport, touches=0, pinch=1, last=0, lastEvent='none';
+  function dist(a,b){var x=a.clientX-b.clientX,y=a.clientY-b.clientY;return Math.sqrt(x*x+y*y);}
+  document.addEventListener('touchstart',function(e){touches=e.touches?e.touches.length:0;lastEvent='touchstart';if(touches===2)last=dist(e.touches[0],e.touches[1]);},{passive:true,capture:true});
+  document.addEventListener('touchmove',function(e){touches=e.touches?e.touches.length:0;lastEvent='touchmove';if(touches===2){var n=dist(e.touches[0],e.touches[1]);if(last>0&&n>0)pinch*=n/last;last=n;}},{passive:true,capture:true});
+  function end(e){touches=e.touches?e.touches.length:0;lastEvent=e.type;if(touches<2)last=0;}
+  document.addEventListener('touchend',end,{passive:true,capture:true});
+  document.addEventListener('touchcancel',end,{passive:true,capture:true});
+  function css(el){if(!el)return 'missing';var c=getComputedStyle(el);return 'pos='+c.position+' ov='+c.overflowX+'/'+c.overflowY+' w='+c.width;}
+  function update(){
+    mount();
+    var root=document.documentElement,aside=document.querySelector('.app>aside'),main=document.querySelector('.app>main'),header=document.querySelector('#appHeader,body>header');
+    var scale=vv?vv.scale:'n/a',width=vv?Math.round(vv.width):'n/a';
+    panel.textContent=
+      'AK DELIVERY — RUNTIME DIAGNOSTIC (test copy only)\n'+
+      'zoomClass='+root.classList.contains('ak-zoomed')+' | viewMode='+((root.getAttribute('data-view-mode'))||'none')+'\n'+
+      'visualViewport.scale='+scale+' | width='+width+' | touches='+touches+' | pinchFactor='+pinch.toFixed(3)+'\n'+
+      'lastTouchEvent='+lastEvent+'\n'+
+      'HTML: '+css(root)+'\n'+
+      'BODY: '+css(document.body)+'\n'+
+      'HEADER: '+css(header)+'\n'+
+      'ASIDE: '+css(aside)+'\n'+
+      'MAIN: '+css(main)+'\n'+
+      'orderListCard: '+css(document.getElementById('orderListCard'));
+    requestAnimationFrame(update);
+  }
+  update();
+})();
+</script>
 </body></html>`);
  win.document.close();
 }
