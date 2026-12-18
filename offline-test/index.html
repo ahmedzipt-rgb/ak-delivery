@@ -1158,9 +1158,12 @@ table.pdf-import-table tr.pdf-dup > td *{
 <button class=c onclick="statusSet('مبرمج')">برمجة</button>
 <button class=c onclick="statusSet('موعد ثابت')">📅 موعد ثابت</button></div><div id=history class=log></div><hr><h3>التعليقات</h3><div id=remarks class=log></div><textarea id=remark placeholder="تعليق جديد"></textarea><button class=btn onclick=remarkAdd()>إضافة تعليق</button><button id="detailCloseFloating" class="btn gr" style="display:block;width:100%;margin-top:18px;padding:12px;font-weight:800" onclick="closeDrawer()">✕ إغلاق تفاصيل الطلب</button></div></div>
 <script id="ak-offline-test-bootstrap">
+
+<style id="ak-offline-test-auth-v1">html[data-ak-offline-test="owner"] #loginScreen{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>
 /* Offline-only preview: all records below are synthetic and local to this preview origin. */
 (function(){
   try {
+    document.documentElement.setAttribute('data-ak-offline-test','owner');
     Object.defineProperty(navigator,'onLine',{configurable:true,get:function(){return false;}});
   } catch(_) {}
   try {
@@ -1192,6 +1195,11 @@ if(localStorage.getItem('ak_owner_pin_migration_v73')!=='done'){
 }
 
 let session=JSON.parse(localStorage.getItem('delivery_session_v43')||'null')||{role:null,workerId:null};
+if(document.documentElement.getAttribute('data-ak-offline-test')==='owner'){
+  session={role:'owner',workerId:null};
+  ownerMode=true;
+  try{localStorage.setItem('delivery_session_v43',JSON.stringify(session));}catch(_){}
+}
 
 
 const BACKUP_VERSION='45';
