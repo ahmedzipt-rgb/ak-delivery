@@ -6977,6 +6977,17 @@ function printInvoice(){
 
 
 
+
+<style id="ak-order-table-word-integrity-v1">
+/* Keep each word intact in order tables; wrap only at natural word boundaries. */
+#orderListCard tbody td,
+#orderListCard tbody td *{
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+</style>
 </body></html>`);
  win.document.close();
 }
