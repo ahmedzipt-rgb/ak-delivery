@@ -1160,6 +1160,29 @@ table.pdf-import-table tr.pdf-dup > td *{
 <script id="ak-offline-test-bootstrap">
 
 <style id="ak-offline-test-auth-v1">html[data-ak-offline-test="owner"] #loginScreen{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>
+/* Offline-only preview: isolate every app storage key from any real AK Delivery data on this origin. */
+(function(){
+  try {
+    const p=Storage.prototype, prefix='AK_OFFLINE_TEST_V1:';
+    const nativeGet=p.getItem, nativeSet=p.setItem, nativeRemove=p.removeItem, nativeKey=p.key;
+    p.getItem=function(k){return nativeGet.call(this,prefix+String(k));};
+    p.setItem=function(k,v){return nativeSet.call(this,prefix+String(k),String(v));};
+    p.removeItem=function(k){return nativeRemove.call(this,prefix+String(k));};
+    p.clear=function(){
+      const keys=[];
+      for(let i=0;i<this.length;i++){const k=nativeKey.call(this,i);if(k&&k.startsWith(prefix))keys.push(k);}
+      keys.forEach(k=>nativeRemove.call(this,k));
+    };
+    Object.defineProperty(p,'length',{configurable:true,get:function(){
+      let n=0;for(let i=0;i<this.length;i++){const k=nativeKey.call(this,i);if(k&&k.startsWith(prefix))n++;}
+      return n;
+    }});
+    p.key=function(i){
+      let n=-1;for(let j=0;j<this.length;j++){const k=nativeKey.call(this,j);if(k&&k.startsWith(prefix)){n++;if(n===i)return k.slice(prefix.length);}}
+      return null;
+    };
+  } catch(e) { console.error('offline storage isolation failed',e); }
+})();
 /* Offline-only preview: all records below are synthetic and local to this preview origin. */
 (function(){
   try {
