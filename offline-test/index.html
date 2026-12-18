@@ -11675,6 +11675,57 @@ html[data-view-mode="desktop"].ak-zoomed #orderHeaderFixed{position:static!impor
 }
 </style>
 
+<style id="ak-zoom-layout-override-v12">
+/* Zoom mode overrides both mobile and desktop layout locks. */
+html.ak-zoomed,
+html.ak-zoomed body,
+html[data-view-mode="desktop"].ak-zoomed,
+html[data-view-mode="desktop"].ak-zoomed body,
+html[data-view-mode="mobile"].ak-zoomed,
+html[data-view-mode="mobile"].ak-zoomed body{
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+  height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow-x:auto!important;overflow-y:auto!important;
+  touch-action:pan-x pan-y pinch-zoom!important;
+}
+html.ak-zoomed #appHeader,
+html.ak-zoomed body>header,
+html[data-view-mode="desktop"].ak-zoomed #appHeader,
+html[data-view-mode="desktop"].ak-zoomed body>header,
+html[data-view-mode="mobile"].ak-zoomed #appHeader,
+html[data-view-mode="mobile"].ak-zoomed body>header{
+  position:static!important;top:auto!important;left:auto!important;right:auto!important;
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+}
+html.ak-zoomed .app,
+html[data-view-mode="desktop"].ak-zoomed .app,
+html[data-view-mode="mobile"].ak-zoomed .app{
+  display:flex!important;position:relative!important;
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;align-items:stretch!important;
+}
+html.ak-zoomed .app>aside,
+html[data-view-mode="desktop"].ak-zoomed .app>aside,
+html[data-view-mode="mobile"].ak-zoomed .app>aside{
+  position:static!important;top:auto!important;align-self:stretch!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;z-index:auto!important;
+}
+html.ak-zoomed .app>main,
+html[data-view-mode="desktop"].ak-zoomed .app>main,
+html[data-view-mode="mobile"].ak-zoomed .app>main{
+  position:relative!important;flex:0 0 760px!important;
+  width:760px!important;min-width:760px!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;
+}
+html.ak-zoomed #orderHeaderFixed,
+html[data-view-mode="desktop"].ak-zoomed #orderHeaderFixed,
+html[data-view-mode="mobile"].ak-zoomed #orderHeaderFixed{
+  position:static!important;top:auto!important;
+}
+</style>
 <style id="ak-login-overlay-layer-v9">
 /* Login must cover the full application in mobile and desktop modes. */
 body > #loginScreen,
@@ -11690,25 +11741,45 @@ body > #loginScreen,
   box-sizing: border-box !important;
 }
 </style>
-<script id="ak-zoom-scroll-and-header-sync-v11">
+<script id="ak-zoom-scroll-and-header-sync-v12">
 (function(){
   var root=document.documentElement, vv=window.visualViewport;
-  var baseScale=vv&&typeof vv.scale==="number"&&vv.scale>0?vv.scale:1;
-  var baseRatio=vv&&vv.width>0?window.innerWidth/vv.width:1;
-  function updateZoom(){
-    var scale=vv&&typeof vv.scale==="number"&&vv.scale>0?vv.scale:baseScale;
-    var ratio=vv&&vv.width>0?window.innerWidth/vv.width:baseRatio;
-    var scaleZoom=scale>baseScale*1.08;
-    var ratioZoom=ratio>baseRatio*1.08;
-    root.classList.toggle("ak-zoomed",!!(scaleZoom||ratioZoom));
+  var baseScale=vv&&vv.scale>0?vv.scale:1;
+  var pinchFactor=1, lastDistance=0;
+  function distance(a,b){
+    var x=a.clientX-b.clientX, y=a.clientY-b.clientY;
+    return Math.sqrt(x*x+y*y);
   }
+  function setZoomState(){
+    var scale=vv&&vv.scale>0?vv.scale:baseScale;
+    var viewportZoom=scale>baseScale*1.08;
+    root.classList.toggle("ak-zoomed",viewportZoom||pinchFactor>1.06);
+  }
+  document.addEventListener("touchstart",function(e){
+    if(e.touches&&e.touches.length===2) lastDistance=distance(e.touches[0],e.touches[1]);
+  },{passive:true,capture:true});
+  document.addEventListener("touchmove",function(e){
+    if(!e.touches||e.touches.length!==2)return;
+    var next=distance(e.touches[0],e.touches[1]);
+    if(lastDistance>0&&next>0){
+      pinchFactor*=next/lastDistance;
+      pinchFactor=Math.max(0.35,Math.min(4,pinchFactor));
+      setZoomState();
+    }
+    lastDistance=next;
+  },{passive:true,capture:true});
+  function endPinch(e){
+    if(!e.touches||e.touches.length<2)lastDistance=0;
+    setZoomState();
+  }
+  document.addEventListener("touchend",endPinch,{passive:true,capture:true});
+  document.addEventListener("touchcancel",endPinch,{passive:true,capture:true});
   if(vv){
-    vv.addEventListener("resize",updateZoom,{passive:true});
-    vv.addEventListener("scroll",updateZoom,{passive:true});
+    vv.addEventListener("resize",setZoomState,{passive:true});
+    vv.addEventListener("scroll",setZoomState,{passive:true});
   }
-  window.addEventListener("resize",updateZoom,{passive:true});
-  window.addEventListener("orientationchange",function(){setTimeout(updateZoom,250);},{passive:true});
-  updateZoom();
+  window.addEventListener("resize",setZoomState,{passive:true});
+  setZoomState();
   var header=document.querySelector("#orderHeaderFixed .order-header-x");
   var rows=document.getElementById("orderListCard");
   if(header&&rows){
