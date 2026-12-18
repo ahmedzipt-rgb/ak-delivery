@@ -11496,7 +11496,7 @@ html[data-role="worker"] #overlay > .drawer > .detailSplitLayout{
 </style>
 
 <style id="ak-natural-page-scroll-review-v2">
-/* تمرير موحّد داخل مساحة المحتوى فقط؛ لا تغيير للبيانات أو وظائف التطبيق. */
+/* مساحة تمرير رئيسية واحدة؛ إبقاء الرأس والقائمة الجانبية خارج حركة المحتوى. */
 html,html[data-view-mode="desktop"],html[data-view-mode="mobile"],html[data-view-mode="auto"],html[data-role="worker"]{
   height:100%!important;min-height:100%!important;max-height:100%!important;overflow:hidden!important;
 }
@@ -11504,9 +11504,13 @@ body,html[data-view-mode="desktop"] body,html[data-view-mode="mobile"] body,html
   display:flex!important;flex-direction:column!important;
   height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
 }
-#appHeader,header{
+#appHeader,header,
+html[data-view-mode="desktop"] #appHeader,html[data-view-mode="desktop"] header,
+html[data-view-mode="mobile"] #appHeader,html[data-view-mode="mobile"] header,
+html[data-view-mode="auto"] #appHeader,html[data-view-mode="auto"] header,
+html[data-role="worker"] #appHeader,html[data-role="worker"] header{
   position:relative!important;top:auto!important;flex:0 0 auto!important;
-  z-index:50!important;width:100%;box-sizing:border-box!important;
+  z-index:50!important;width:100%!important;box-sizing:border-box!important;
 }
 .app,html[data-view-mode="desktop"] .app,html[data-view-mode="mobile"] .app,html[data-view-mode="auto"] .app,html[data-role="worker"] .app{
   display:flex!important;flex:1 1 auto!important;flex-direction:row!important;align-items:stretch!important;
@@ -11525,24 +11529,36 @@ main,html[data-view-mode="desktop"] main,html[data-view-mode="mobile"] main,html
   overflow:auto!important;-webkit-overflow-scrolling:touch!important;
   overscroll-behavior:contain!important;touch-action:pan-x pan-y!important;
 }
-main>.page.on,html[data-role="worker"] main>.page.on{
+main>.page.on,
+html[data-view-mode="desktop"] main>.page.on,html[data-view-mode="mobile"] main>.page.on,html[data-view-mode="auto"] main>.page.on,
+html[data-role="worker"] main>.page.on{
   display:block!important;width:max-content!important;min-width:100%!important;
   height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;
 }
-#list.page.on,html[data-role="worker"] #list.page.on{
+#list.page.on,
+html[data-view-mode="desktop"] #list.page.on,html[data-view-mode="mobile"] #list.page.on,html[data-view-mode="auto"] #list.page.on,
+html[data-role="worker"] #list.page.on{
   display:block!important;width:max-content!important;min-width:100%!important;
   height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;
 }
-#list.page.on>#orderListCard,#orderListCard,html[data-role="worker"] #orderListCard{
+#list.page.on>#orderListCard,#orderListCard,
+html[data-view-mode="desktop"] #orderListCard,html[data-view-mode="mobile"] #orderListCard,html[data-view-mode="auto"] #orderListCard,
+html[data-role="worker"] #orderListCard{
   display:block!important;flex:none!important;width:max-content!important;min-width:100%!important;
   height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
   touch-action:pan-x pan-y!important;overscroll-behavior:auto!important;
 }
-#orderListCard table{
+#orderListCard table,
+html[data-view-mode="desktop"] #orderListCard table,html[data-view-mode="mobile"] #orderListCard table,html[data-view-mode="auto"] #orderListCard table,
+html[data-role="worker"] #orderListCard table{
   min-width:760px!important;width:100%!important;max-width:none!important;
 }
-#orderListCard>table>thead{display:table-header-group!important;}
-#orderListCard>table>thead>tr>th{
+#orderListCard>table>thead,
+html[data-view-mode="desktop"] #orderListCard>table>thead,html[data-view-mode="mobile"] #orderListCard>table>thead,html[data-view-mode="auto"] #orderListCard>table>thead,
+html[data-role="worker"] #orderListCard>table>thead{display:table-header-group!important;}
+#orderListCard>table>thead>tr>th,
+html[data-view-mode="desktop"] #orderListCard>table>thead>tr>th,html[data-view-mode="mobile"] #orderListCard>table>thead>tr>th,html[data-view-mode="auto"] #orderListCard>table>thead>tr>th,
+html[data-role="worker"] #orderListCard>table>thead>tr>th{
   position:sticky!important;top:0!important;z-index:9!important;
 }
 @media(max-width:650px){
