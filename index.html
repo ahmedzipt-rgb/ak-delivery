@@ -831,7 +831,7 @@ table.pdf-import-table tr.pdf-dup > td *{
   <button type="button" onclick="showLoginChooserV214()" class="btn gr" style="width:100%;margin-top:8px">رجوع</button>
  </div>
 </div>
-<header id="appHeader" onclick="ownerTap()">مسيّر التوصيل <button class="logout" onclick="event.stopPropagation();logout()">خروج</button> <span style="display:inline-flex;gap:4px;margin-right:8px">
+<header id="appHeader" onclick="ownerTap()"><span id="akHeaderTitle">مسيّر التوصيل</span> <button class="logout" onclick="event.stopPropagation();logout()">خروج</button> <span style="display:inline-flex;gap:4px;margin-right:8px">
 <button id="viewDesktopBtn" type="button" onclick="event.stopPropagation();saveViewMode('desktop')" style="width:auto;padding:5px 7px">🖥️</button>
 <button id="viewMobileBtn" type="button" onclick="event.stopPropagation();saveViewMode('mobile')" style="width:auto;padding:5px 7px">📱</button>
 <button id="langToggleBtn" type="button" onclick="event.stopPropagation();toggleAppLanguage()" title="Français / العربية">FR</button>
@@ -11819,13 +11819,18 @@ html[data-ak-zoom-pan="on"],html[data-ak-zoom-pan="on"] body,
 html[data-ak-zoom-pan="on"] .app,html[data-ak-zoom-pan="on"] .app>main,
 html[data-ak-zoom-pan="on"] .app>main>.page.on{overflow-anchor:none!important}
 html[data-ak-zoom-pan="on"] #appHeader{
-  display:block!important;box-sizing:border-box!important;
-  flex:0 0 auto!important;align-self:flex-start!important;
-  min-width:100vw!important;width:max-content!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:flex-start!important;gap:8px!important;
+  box-sizing:border-box!important;flex:0 0 auto!important;align-self:flex-start!important;
+  min-width:100vw!important;width:max-content!important;max-width:none!important;
   white-space:nowrap!important;overflow:visible!important;
 }
 html[data-ak-zoom-pan="on"] #appHeader>*{
-  flex-shrink:0!important;vertical-align:middle!important;
+  display:inline-flex!important;flex:0 0 auto!important;flex-shrink:0!important;
+  width:auto!important;max-width:none!important;vertical-align:middle!important;
+}
+html[data-ak-zoom-pan="on"] #appHeader #akHeaderTitle{
+  white-space:nowrap!important;flex:0 0 auto!important;
 }
 html[data-ak-zoom-pan="on"] #akCameraScannerMenu{
   position:relative!important;left:auto!important;right:auto!important;top:auto!important;
