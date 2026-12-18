@@ -11706,13 +11706,18 @@ body.ak-order-detail-open #orderListCard>table>thead{display:none!important;visi
 /* عند التكبير باللمس فقط: تحرير الصفحة كاملة للتمرير الطبيعي في الاتجاهين.
    يعود التخطيط المقيد والرأس/القائمة الثابتان تلقائياً عند إلغاء التكبير. */
 html[data-ak-zoom-pan="on"]{
-  width:auto!important;height:auto!important;min-height:100%!important;max-height:none!important;
-  overflow:auto!important;overscroll-behavior:auto!important;
+  /* Keep the document root fixed; the body becomes the single pan surface. */
+  width:100%!important;height:100%!important;min-height:100%!important;max-height:100%!important;
+  overflow:hidden!important;overscroll-behavior:none!important;touch-action:pan-x pan-y!important;
 }
 html[data-ak-zoom-pan="on"] body{
-  display:block!important;width:max-content!important;min-width:100vw!important;max-width:none!important;
+  /* A viewport-sized scrollport lets gestures start on blank space while
+     the wider app remains its scrollable child. */
+  display:block!important;width:100vw!important;min-width:100vw!important;max-width:100vw!important;
   height:auto!important;min-height:100vh!important;min-height:100dvh!important;max-height:none!important;
-  overflow:visible!important;overscroll-behavior:auto!important;
+  overflow:auto!important;overflow-x:auto!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior:auto!important;
+  touch-action:pan-x pan-y!important;
 }
 html[data-ak-zoom-pan="on"] #appHeader,
 html[data-ak-zoom-pan="on"] header#appHeader{
@@ -11792,20 +11797,6 @@ html[data-ak-zoom-pan="on"] .app>main,
 html[data-ak-zoom-pan="on"] .app>main>.page.on,
 html[data-ak-zoom-pan="on"] *{
   touch-action:pan-x pan-y!important;
-}
-</style>
-<style id="ak-zoom-bottom-empty-pan-v1">
-/* أثناء التكبير: اجعل المساحة الفارغة أسفل محتوى الصفحة جزءاً من سطح التمرير نفسه. */
-html[data-ak-zoom-pan="on"] .app>main::after{
-  content:"";
-  display:block;
-  width:max-content;
-  min-width:100%;
-  height:24vh;
-  min-height:120px;
-  flex:0 0 auto;
-  touch-action:pan-x pan-y!important;
-  pointer-events:auto;
 }
 </style>
 <script id="ak-zoom-free-pan-script-v2">
