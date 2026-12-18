@@ -11775,7 +11775,9 @@ html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
       var overlayOpen=overlay&&getComputedStyle(overlay).display!=='none';
       var loginOpen=login&&getComputedStyle(login).display!=='none';
       var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
-      if(scale>1.02&&!overlayOpen&&!loginOpen)root.setAttribute('data-ak-zoom-pan','on');
+      var currentDpr=Number(window.devicePixelRatio||initialDpr);
+      var desktopZoom=Math.abs(currentDpr/initialDpr-1)>0.05;
+      if((scale>1.02||desktopZoom)&&!overlayOpen&&!loginOpen)root.setAttribute('data-ak-zoom-pan','on');
       else root.removeAttribute('data-ak-zoom-pan');
     }catch(e){console.error('AK zoom pan mode',e);}
   }
