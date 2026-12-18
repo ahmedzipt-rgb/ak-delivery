@@ -11783,6 +11783,15 @@ html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
   html[data-ak-zoom-pan="on"] .app>aside{flex-basis:135px!important;width:135px!important;min-width:135px!important}
   html[data-ak-zoom-pan="on"] .app>main{min-width:calc(100vw - 135px)!important;padding:7px!important}
 }
+/* Accept native two-axis gestures from every zoomed surface, including empty space. */
+html[data-ak-zoom-pan="on"],
+html[data-ak-zoom-pan="on"] body,
+html[data-ak-zoom-pan="on"] .app,
+html[data-ak-zoom-pan="on"] .app>aside,
+html[data-ak-zoom-pan="on"] .app>main,
+html[data-ak-zoom-pan="on"] .app>main>.page.on{
+  touch-action:pan-x pan-y!important;
+}
 </style>
 <script id="ak-zoom-free-pan-script-v2">
 (function(){
@@ -11819,9 +11828,9 @@ html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
     var d=touchDistance(e.touches);
     if(d>pinchStartDistance*1.04)touchPinchZoomed=true;
     else if(d<pinchStartDistance*0.96){
-      /* Do not leave zoom-pan mode on a small pinch-in while the viewport is still zoomed. */
+      /* Keep pan mode through small zoom-outs; leave only when the viewport is effectively back at 1x. */
       var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
-      touchPinchZoomed=scale>1.02;
+      touchPinchZoomed=scale>1.005;
     }
     updateZoomPan();
   },{passive:true,capture:true});
@@ -11829,7 +11838,9 @@ html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
   /* Clear stale pinch state if the browser cancels an active touch gesture. */
   document.addEventListener('touchcancel',function(){
     pinchStartDistance=0;
-    touchPinchZoomed=false;
+    /* A browser-cancelled gesture must not discard an active zoomed viewport. */
+    var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
+    touchPinchZoomed=scale>1.005;
     updateZoomPan();
   },{passive:true});
   updateZoomPan();
