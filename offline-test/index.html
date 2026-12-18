@@ -7031,7 +7031,7 @@ function printInvoice(){
       'ASIDE: '+css(aside)+'\n'+
       'MAIN: '+css(main)+'\n'+
       'orderListCard: '+css(document.getElementById('orderListCard'));
-    requestAnimationFrame(update);
+    setTimeout(update,500);
   }
   update();
 })();
