@@ -11753,7 +11753,16 @@ html[data-ak-zoom-pan="on"] #orderListCard{
 }
 html[data-ak-zoom-pan="on"] #orderListCard>table,
 html[data-ak-zoom-pan="on"] #orderHeaderFixed table{
-  width:max-content!important;min-width:760px!important;max-width:none!important;
+  /* Keep the same fixed table width as normal mode so long cell text wraps,
+     while the 900px table remains horizontally pannable when zoomed. */
+  width:900px!important;min-width:900px!important;max-width:none!important;
+  table-layout:fixed!important;
+}
+html[data-ak-zoom-pan="on"] #orderListCard tbody td:nth-child(3),
+html[data-ak-zoom-pan="on"] #orderListCard tbody td:nth-child(4),
+html[data-ak-zoom-pan="on"] #orderListCard tbody td:nth-child(7),
+html[data-ak-zoom-pan="on"] #orderListCard tbody td:nth-child(9){
+  white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
 }
 html[data-ak-zoom-pan="on"] #orderListCard>table>thead{display:table-header-group!important}
 html[data-ak-zoom-pan="on"] #orderListCard>table>thead>tr>th{position:static!important;top:auto!important}
