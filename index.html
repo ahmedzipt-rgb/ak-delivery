@@ -11814,11 +11814,25 @@ html[data-ak-zoom-pan="on"] *{
   var pinchEndFrame=0;
   function updateZoomPan(){
     try{
-      /* Do not switch the app's scroll/layout CSS while a two-finger pinch is
-         in progress. Chrome can emit visualViewport resize events mid-pinch;
-         toggling the attribute there interrupts horizontal pan and can freeze
-         pages that rely on the normal main scroller. */
-      if(pinchActive)return;
+      /* During a pinch, allow the pan layout to turn on as soon as the
+         viewport is actually enlarged, but never turn it off until the
+         gesture ends. This keeps dragging available from the start of zoom
+         without switching back to the normal scroller during zoom-out. */
+      if(pinchActive){
+        var pinchScale=window.visualViewport?Number(window.visualViewport.scale||1):1;
+        if(pinchScale>1.005){
+          var pinchRoot=document.documentElement;
+          var pinchOverlay=document.getElementById('overlay');
+          var pinchLogin=document.getElementById('loginScreen');
+          var pinchOverlayOpen=!!(pinchOverlay&&getComputedStyle(pinchOverlay).display!=='none');
+          var pinchLoginOpen=!!(pinchLogin&&getComputedStyle(pinchLogin).display!=='none');
+          if(!pinchOverlayOpen&&!pinchLoginOpen){
+            touchPinchZoomed=true;
+            pinchRoot.setAttribute('data-ak-zoom-pan','on');
+          }
+        }
+        return;
+      }
       var root=document.documentElement;
       var overlay=document.getElementById('overlay');
       var login=document.getElementById('loginScreen');
