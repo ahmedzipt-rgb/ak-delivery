@@ -11496,57 +11496,59 @@ html[data-role="worker"] #overlay > .drawer > .detailSplitLayout{
 </style>
 
 <style id="ak-natural-page-scroll-review-v2">
-/* تمرير موحّد داخل مساحة المحتوى: إبقاء الشريط العلوي والجانبي ثابتين،
-   مع تمرير المحتوى عمودياً وأفقياً من أي موضع داخله. */
-html,body{
-  height:100%!important;min-height:0!important;max-height:100%!important;
-  overflow:hidden!important;
+/* تمرير موحّد داخل مساحة المحتوى فقط؛ لا تغيير للبيانات أو وظائف التطبيق. */
+html,html[data-view-mode="desktop"],html[data-view-mode="mobile"],html[data-view-mode="auto"],html[data-role="worker"]{
+  height:100%!important;min-height:100%!important;max-height:100%!important;overflow:hidden!important;
 }
-body{
+body,html[data-view-mode="desktop"] body,html[data-view-mode="mobile"] body,html[data-view-mode="auto"] body,html[data-role="worker"] body{
   display:flex!important;flex-direction:column!important;
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
 }
 #appHeader,header{
   position:relative!important;top:auto!important;flex:0 0 auto!important;
-  z-index:50!important;
+  z-index:50!important;width:100%;box-sizing:border-box!important;
 }
-.app{
-  display:flex!important;flex:1 1 auto!important;
-  height:auto!important;min-height:0!important;max-height:none!important;
-  overflow:hidden!important;align-items:stretch!important;
+.app,html[data-view-mode="desktop"] .app,html[data-view-mode="mobile"] .app,html[data-view-mode="auto"] .app,html[data-role="worker"] .app{
+  display:flex!important;flex:1 1 auto!important;flex-direction:row!important;align-items:stretch!important;
+  width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;
+  overflow:hidden!important;
 }
-aside{
-  flex:0 0 210px!important;width:210px!important;
-  height:100%!important;min-height:0!important;max-height:none!important;
-  overflow-x:hidden!important;overflow-y:auto!important;
-  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+aside,html[data-view-mode="desktop"] aside,html[data-view-mode="mobile"] aside,html[data-view-mode="auto"] aside,html[data-role="worker"] aside{
+  display:block!important;flex:0 0 210px!important;width:210px!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
 }
-main{
-  flex:1 1 auto!important;min-width:0!important;
-  height:100%!important;min-height:0!important;max-height:none!important;
+main,html[data-view-mode="desktop"] main,html[data-view-mode="mobile"] main,html[data-view-mode="auto"] main,html[data-role="worker"] main{
+  display:block!important;flex:1 1 0!important;min-width:0!important;width:0!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
   overflow:auto!important;-webkit-overflow-scrolling:touch!important;
   overscroll-behavior:contain!important;touch-action:pan-x pan-y!important;
 }
-main>.page.on{
+main>.page.on,html[data-role="worker"] main>.page.on{
   display:block!important;width:max-content!important;min-width:100%!important;
-  height:auto!important;min-height:100%!important;max-height:none!important;
-  overflow:visible!important;
+  height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;
 }
-#list.page.on{
-  display:block!important;height:auto!important;min-height:100%!important;
-  max-height:none!important;overflow:visible!important;
+#list.page.on,html[data-role="worker"] #list.page.on{
+  display:block!important;width:max-content!important;min-width:100%!important;
+  height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;
 }
-#list.page.on>#orderListCard,#orderListCard{
-  flex:0 0 auto!important;height:auto!important;min-height:0!important;
-  max-height:none!important;overflow:visible!important;
+#list.page.on>#orderListCard,#orderListCard,html[data-role="worker"] #orderListCard{
+  display:block!important;flex:none!important;width:max-content!important;min-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
   touch-action:pan-x pan-y!important;overscroll-behavior:auto!important;
 }
-#orderListCard table{min-width:900px!important;width:100%!important;}
+#orderListCard table{
+  min-width:760px!important;width:100%!important;max-width:none!important;
+}
 #orderListCard>table>thead{display:table-header-group!important;}
 #orderListCard>table>thead>tr>th{
   position:sticky!important;top:0!important;z-index:9!important;
 }
 @media(max-width:650px){
-  aside{flex-basis:135px!important;width:135px!important;}
+  aside,html[data-view-mode="desktop"] aside,html[data-view-mode="mobile"] aside,html[data-view-mode="auto"] aside,html[data-role="worker"] aside{
+    flex-basis:135px!important;width:135px!important;
+  }
 }
 </style>
 </body></html>
