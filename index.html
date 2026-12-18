@@ -11740,7 +11740,13 @@ html[data-ak-zoom-pan="on"] .app>main>.page.on{
   height:auto!important;min-height:0!important;max-height:none!important;
   overflow:visible!important;touch-action:auto!important;
 }
-html[data-ak-zoom-pan="on"] #list.page.on{width:max-content!important;min-width:100%!important}
+html[data-ak-zoom-pan="on"] #list.page.on{
+  /* Release the legacy fixed-height/clipped list layout while the document is zoom-pannable. */
+  display:block!important;flex:none!important;flex-direction:initial!important;
+  width:max-content!important;min-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;touch-action:auto!important;overscroll-behavior:auto!important;
+}
 html[data-ak-zoom-pan="on"] #orderHeaderFixed{
   position:static!important;top:auto!important;width:max-content!important;min-width:100%!important;
 }
