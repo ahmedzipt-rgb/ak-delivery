@@ -11557,43 +11557,6 @@ html[data-role="worker"] #overlay > .drawer > .detailSplitLayout{
 }
 </style>
 
-<style id="ak-unified-scroll-root-v13">
-/* v13: قبل التكبير حاويات التمرير المعتادة؛ بعده يصبح المستند مساحة التمرير الوحيدة. */
-html{overflow-x:auto!important;overflow-y:auto!important;overscroll-behavior:auto!important;-webkit-overflow-scrolling:touch!important}
-body{margin:0!important}
-#appHeader,body>header{position:sticky!important;top:0!important;z-index:300!important}
-.app{display:flex!important;align-items:stretch!important;overflow:visible!important}
-.app>aside{position:sticky!important;top:58px!important;align-self:flex-start!important;flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;height:calc(100dvh - 58px)!important;max-height:calc(100dvh - 58px)!important;overflow-x:hidden!important;overflow-y:auto!important;z-index:100!important;-webkit-overflow-scrolling:touch!important}
-.app>main{flex:1 1 auto!important;min-width:0!important;overflow:visible!important}
-.app>main>.page{overflow:visible!important}.app>main>.page.on{display:block!important}#list.page.on{overflow:visible!important}
-#orderHeaderFixed{display:block!important;position:sticky!important;top:58px!important;z-index:250!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important}
-#orderHeaderFixed .order-header-x{display:block!important;width:100%!important;max-width:none!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important}
-#orderHeaderFixed table{width:max-content!important;min-width:100%!important;table-layout:auto!important}
-#orderListCard{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important}
-#orderListCard>table{width:max-content!important;min-width:100%!important;max-width:none!important;table-layout:auto!important}
-#orderListCard>table>thead{display:none!important}
-.ak218-table-scroll,.transfer-table-wrap,.pdf-import-table-wrap{max-width:100%!important;overflow-x:auto!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
-#overlay>.drawer{overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
-body.ak-order-detail-open #orderHeaderFixed,body.ak-order-detail-open #orderListCard>table>thead{display:none!important}
-html[data-view-mode="desktop"]{width:1180px!important;min-width:1180px!important}
-html[data-view-mode="desktop"] body{width:1180px!important;min-width:1180px!important}
-html[data-view-mode="desktop"] #appHeader,html[data-view-mode="desktop"] header{width:1180px!important;min-width:1180px!important}
-html[data-view-mode="desktop"] .app{width:1180px!important;min-width:1180px!important}
-html[data-view-mode="desktop"] .app>aside{flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important}
-html[data-view-mode="desktop"] .app>main{min-width:0!important;flex:1 1 auto!important}
-/* أثناء التكبير: إلغاء التثبيت والتمرير الداخلي من جميع الحاويات ذات الصلة. */
-html.ak-zoomed,html.ak-zoomed body,html[data-view-mode="desktop"].ak-zoomed,html[data-view-mode="desktop"].ak-zoomed body,html[data-view-mode="mobile"].ak-zoomed,html[data-view-mode="mobile"].ak-zoomed body,html[data-view-mode="auto"].ak-zoomed,html[data-view-mode="auto"].ak-zoomed body{width:max-content!important;min-width:100%!important;max-width:none!important;height:max-content!important;min-height:100%!important;max-height:none!important;overflow-x:auto!important;overflow-y:auto!important;overscroll-behavior:auto!important;touch-action:pan-x pan-y pinch-zoom!important}
-html.ak-zoomed #appHeader,html.ak-zoomed body>header{position:static!important;top:auto!important;width:max-content!important;min-width:100%!important;max-width:none!important}
-html.ak-zoomed .app{display:flex!important;position:relative!important;width:max-content!important;min-width:100%!important;max-width:none!important;height:max-content!important;min-height:0!important;max-height:none!important;overflow:visible!important;align-items:stretch!important}
-html.ak-zoomed .app>aside,html[data-view-mode="desktop"].ak-zoomed .app>aside,html[data-view-mode="mobile"].ak-zoomed .app>aside,html[data-view-mode="auto"].ak-zoomed .app>aside{position:static!important;top:auto!important;align-self:stretch!important;flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;z-index:auto!important}
-html.ak-zoomed .app>main,html[data-view-mode="desktop"].ak-zoomed .app>main,html[data-view-mode="mobile"].ak-zoomed .app>main,html[data-view-mode="auto"].ak-zoomed .app>main{position:relative!important;display:block!important;flex:0 0 max-content!important;width:max-content!important;min-width:760px!important;max-width:none!important;height:max-content!important;min-height:0!important;max-height:none!important;overflow:visible!important}
-html.ak-zoomed .app>main>.page,html.ak-zoomed .app>main>.page.on,html.ak-zoomed #list.page.on{display:block!important;width:max-content!important;min-width:100%!important;max-width:none!important;height:max-content!important;min-height:0!important;max-height:none!important;overflow:visible!important}
-html.ak-zoomed #orderHeaderFixed,html.ak-zoomed #orderHeaderFixed .order-header-x,html.ak-zoomed #orderListCard,html.ak-zoomed .ak218-table-scroll,html.ak-zoomed .transfer-table-wrap,html.ak-zoomed .pdf-import-table-wrap{position:static!important;display:block!important;width:max-content!important;min-width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;touch-action:pan-x pan-y pinch-zoom!important}
-html.ak-zoomed #orderListCard>table,html.ak-zoomed #orderHeaderFixed table{width:max-content!important;min-width:100%!important;max-width:none!important}
-@media(max-width:650px){.app>aside{flex-basis:135px!important;width:135px!important;min-width:135px!important;max-width:135px!important}.app>main{padding:7px!important}#orderListCard{padding:8px!important}html.ak-zoomed .app>aside{flex-basis:135px!important;width:135px!important;min-width:135px!important}}
-</style>
-
-
 <style id="ak-login-overlay-layer-v9">
 /* Login must cover the full application in mobile and desktop modes. */
 body > #loginScreen,
@@ -11609,27 +11572,7 @@ body > #loginScreen,
   box-sizing: border-box !important;
 }
 </style>
-<script id="ak-zoom-scroll-and-header-sync-v13">
-(function(){
- var root=document.documentElement,vv=window.visualViewport;
- var baseScale=vv&&vv.scale>0?vv.scale:1,zoomed=false;
- function check(){
-  var scale=vv&&vv.scale>0?vv.scale:baseScale;
-  var next=scale>baseScale*1.08;
-  if(!next&&scale<baseScale*1.035)next=false;
-  if(next!==zoomed){zoomed=next;root.classList.toggle("ak-zoomed",zoomed);}
- }
- if(vv){vv.addEventListener("resize",check,{passive:true});vv.addEventListener("scroll",check,{passive:true});}
- window.addEventListener("resize",check,{passive:true});
- requestAnimationFrame(function(){baseScale=vv&&vv.scale>0?vv.scale:baseScale;check();});
- check();
- var head=document.querySelector("#orderHeaderFixed .order-header-x"),rows=document.getElementById("orderListCard"),lock=false;
- if(head&&rows){
-  head.addEventListener("scroll",function(){if(lock||root.classList.contains("ak-zoomed"))return;lock=true;rows.scrollLeft=head.scrollLeft;lock=false;},{passive:true});
-  rows.addEventListener("scroll",function(){if(lock||root.classList.contains("ak-zoomed"))return;lock=true;head.scrollLeft=rows.scrollLeft;lock=false;},{passive:true});
- }
-})();
-</script>
+
 </body></html>
 
 
