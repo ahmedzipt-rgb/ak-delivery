@@ -11765,7 +11765,8 @@ html[data-ak-zoom-pan="on"] #orderHeaderFixed table{
 #orderListCard tbody td:nth-child(9){
   white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
 }
-html[data-ak-zoom-pan="on"] #orderListCard>table>thead{display:table-header-group!important}
+/* Keep the separate fixed header as the only visible header during zoom/pan. */
+html[data-ak-zoom-pan="on"] #orderListCard>table>thead{display:none!important}
 html[data-ak-zoom-pan="on"] #orderListCard>table>thead>tr>th{position:static!important;top:auto!important}
 html[data-ak-zoom-pan="on"] .ak218-table-scroll,
 html[data-ak-zoom-pan="on"] .transfer-table-wrap,
