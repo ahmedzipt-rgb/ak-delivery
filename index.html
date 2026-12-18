@@ -11711,7 +11711,7 @@ html[data-ak-zoom-pan="on"]{
 }
 html[data-ak-zoom-pan="on"] body{
   display:block!important;width:max-content!important;min-width:100vw!important;max-width:none!important;
-  height:auto!important;min-height:100%!important;max-height:none!important;
+  height:auto!important;min-height:100vh!important;min-height:100dvh!important;max-height:none!important;
   overflow:visible!important;overscroll-behavior:auto!important;
 }
 html[data-ak-zoom-pan="on"] #appHeader,
@@ -11721,7 +11721,7 @@ html[data-ak-zoom-pan="on"] header#appHeader{
 }
 html[data-ak-zoom-pan="on"] .app{
   display:flex!important;flex-direction:row!important;align-items:stretch!important;
-  width:max-content!important;min-width:100vw!important;height:auto!important;min-height:0!important;
+  width:max-content!important;min-width:100vw!important;height:auto!important;min-height:100vh!important;min-height:100dvh!important;
   max-height:none!important;overflow:visible!important;
 }
 html[data-ak-zoom-pan="on"] .app>aside{
@@ -11812,7 +11812,11 @@ html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
     if(!pinchStartDistance||!e.touches||e.touches.length!==2)return;
     var d=touchDistance(e.touches);
     if(d>pinchStartDistance*1.04)touchPinchZoomed=true;
-    else if(d<pinchStartDistance*0.96)touchPinchZoomed=false;
+    else if(d<pinchStartDistance*0.96){
+      /* Do not leave zoom-pan mode on a small pinch-in while the viewport is still zoomed. */
+      var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
+      touchPinchZoomed=scale>1.02;
+    }
     updateZoomPan();
   },{passive:true,capture:true});
   document.addEventListener('touchend',updateZoomPan,{passive:true});
