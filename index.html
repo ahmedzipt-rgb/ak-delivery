@@ -11774,7 +11774,7 @@ html[data-ak-zoom-pan="on"] #orderHeaderFixed table{
 #orderListCard tbody td:nth-child(4),
 #orderListCard tbody td:nth-child(7),
 #orderListCard tbody td:nth-child(9){
-  white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;
 }
 /* Keep the separate fixed header as the only visible header during zoom/pan. */
 html[data-ak-zoom-pan="on"] #orderListCard>table>thead{display:none!important}
@@ -11934,5 +11934,19 @@ html[data-ak-zoom-pan="on"] #akCameraScannerMenu{
 #overlay > .drawer .detailInfoColumn #detail > .info{
   justify-content:center!important;
   margin-left:auto!important;margin-right:auto!important;
+}
+</style>
+
+
+<style id="ak-order-table-word-integrity-v2">
+/* v2: Do not split words inside recipient, address, product, or status cells. */
+#orderListCard tbody td:nth-child(3),
+#orderListCard tbody td:nth-child(4),
+#orderListCard tbody td:nth-child(7),
+#orderListCard tbody td:nth-child(9){
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
 }
 </style>
