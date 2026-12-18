@@ -6976,26 +6976,7 @@ function printInvoice(){
  <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
 
 
-<style id="ak-zoom-header-stability-v1">
-/* Stabilize the header and prevent scroll anchoring jumps while zoomed. */
-html[data-ak-zoom-pan="on"],html[data-ak-zoom-pan="on"] body,
-html[data-ak-zoom-pan="on"] .app,html[data-ak-zoom-pan="on"] .app>main,
-html[data-ak-zoom-pan="on"] .app>main>.page.on{overflow-anchor:none!important}
-html[data-ak-zoom-pan="on"] #appHeader{
-  display:block!important;box-sizing:border-box!important;
-  flex:0 0 auto!important;align-self:flex-start!important;
-  min-width:100vw!important;width:max-content!important;
-  white-space:nowrap!important;overflow:visible!important;
-}
-html[data-ak-zoom-pan="on"] #appHeader>*{
-  flex-shrink:0!important;vertical-align:middle!important;
-}
-html[data-ak-zoom-pan="on"] #akCameraScannerMenu{
-  position:relative!important;left:auto!important;right:auto!important;top:auto!important;
-  transform:none!important;display:inline-flex!important;vertical-align:middle!important;
-  flex:0 0 auto!important;margin:0 8px!important;max-width:none!important;
-}
-</style>
+
 </body></html>`);
  win.document.close();
 }
@@ -11832,6 +11813,26 @@ html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
   document.addEventListener('visibilitychange',updateZoomPan);
 })();
 </script>
+<style id="ak-zoom-header-stability-v1">
+/* Stabilize the header and prevent scroll anchoring jumps while zoomed. */
+html[data-ak-zoom-pan="on"],html[data-ak-zoom-pan="on"] body,
+html[data-ak-zoom-pan="on"] .app,html[data-ak-zoom-pan="on"] .app>main,
+html[data-ak-zoom-pan="on"] .app>main>.page.on{overflow-anchor:none!important}
+html[data-ak-zoom-pan="on"] #appHeader{
+  display:block!important;box-sizing:border-box!important;
+  flex:0 0 auto!important;align-self:flex-start!important;
+  min-width:100vw!important;width:max-content!important;
+  white-space:nowrap!important;overflow:visible!important;
+}
+html[data-ak-zoom-pan="on"] #appHeader>*{
+  flex-shrink:0!important;vertical-align:middle!important;
+}
+html[data-ak-zoom-pan="on"] #akCameraScannerMenu{
+  position:relative!important;left:auto!important;right:auto!important;top:auto!important;
+  transform:none!important;display:inline-flex!important;vertical-align:middle!important;
+  flex:0 0 auto!important;margin:0 8px!important;max-width:none!important;
+}
+</style>
 </body></html>
 
 
