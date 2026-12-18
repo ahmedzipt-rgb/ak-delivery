@@ -1164,21 +1164,21 @@ table.pdf-import-table tr.pdf-dup > td *{
 (function(){
   try {
     const p=Storage.prototype, prefix='AK_OFFLINE_TEST_V1:';
-    const nativeGet=p.getItem, nativeSet=p.setItem, nativeRemove=p.removeItem, nativeKey=p.key;
+    const nativeGet=p.getItem, nativeSet=p.setItem, nativeRemove=p.removeItem, nativeKey=p.key, nativeLength=Object.getOwnPropertyDescriptor(p,'length').get;
     p.getItem=function(k){return nativeGet.call(this,prefix+String(k));};
     p.setItem=function(k,v){return nativeSet.call(this,prefix+String(k),String(v));};
     p.removeItem=function(k){return nativeRemove.call(this,prefix+String(k));};
     p.clear=function(){
       const keys=[];
-      for(let i=0;i<this.length;i++){const k=nativeKey.call(this,i);if(k&&k.startsWith(prefix))keys.push(k);}
+      for(let i=0;i<nativeLength.call(this);i++){const k=nativeKey.call(this,i);if(k&&k.startsWith(prefix))keys.push(k);}
       keys.forEach(k=>nativeRemove.call(this,k));
     };
     Object.defineProperty(p,'length',{configurable:true,get:function(){
-      let n=0;for(let i=0;i<this.length;i++){const k=nativeKey.call(this,i);if(k&&k.startsWith(prefix))n++;}
+      let n=0;for(let i=0;i<nativeLength.call(this);i++){const k=nativeKey.call(this,i);if(k&&k.startsWith(prefix))n++;}
       return n;
     }});
     p.key=function(i){
-      let n=-1;for(let j=0;j<this.length;j++){const k=nativeKey.call(this,j);if(k&&k.startsWith(prefix)){n++;if(n===i)return k.slice(prefix.length);}}
+      let n=-1;for(let j=0;j<nativeLength.call(this);j++){const k=nativeKey.call(this,j);if(k&&k.startsWith(prefix)){n++;if(n===i)return k.slice(prefix.length);}}
       return null;
     };
   } catch(e) { console.error('offline storage isolation failed',e); }
