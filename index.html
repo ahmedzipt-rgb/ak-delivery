@@ -11872,15 +11872,24 @@ html[data-ak-zoom-pan="on"] *{
     }
     updateZoomPan();
   },{passive:true,capture:true});
-  document.addEventListener('touchend',updateZoomPan,{passive:true});
-  /* Clear stale pinch state if the browser cancels an active touch gesture. */
-  document.addEventListener('touchcancel',function(){
+  var pinchEndFrame=0;
+  function finishPinch(){
     pinchStartDistance=0;
-    /* A browser-cancelled gesture must not discard an active zoomed viewport. */
-    var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
-    touchPinchZoomed=scale>1.005;
-    updateZoomPan();
+    if(pinchEndFrame)cancelAnimationFrame(pinchEndFrame);
+    /* اقرأ مقياس العرض بعد أن ينهي Chrome تحديث التخطيط عقب التصغير. */
+    pinchEndFrame=requestAnimationFrame(function(){
+      pinchEndFrame=requestAnimationFrame(function(){
+        pinchEndFrame=0;
+        var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
+        touchPinchZoomed=scale>1.005;
+        updateZoomPan();
+      });
+    });
+  }
+  document.addEventListener('touchend',function(e){
+    if(!e.touches||e.touches.length<2)finishPinch();
   },{passive:true});
+  document.addEventListener('touchcancel',finishPinch,{passive:true});
   updateZoomPan();
   window.addEventListener('resize',updateZoomPan,{passive:true});
   if(window.visualViewport){
