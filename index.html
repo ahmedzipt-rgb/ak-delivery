@@ -11669,16 +11669,16 @@ html[data-view-mode="auto"] .app>aside,html[data-role="worker"] .app>aside{
   position:relative!important;top:auto!important;inset:auto!important;align-self:stretch!important;
   flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;
   height:100%!important;min-height:0!important;max-height:100%!important;
-  overflow:hidden!important;overscroll-behavior:none!important;touch-action:pan-y!important;
+  overflow:hidden!important;overscroll-behavior:none!important;touch-action:pan-x pan-y!important;
 }
 .app>main,html[data-view-mode="desktop"] .app>main,html[data-view-mode="mobile"] .app>main,
 html[data-view-mode="auto"] .app>main,html[data-role="worker"] .app>main{
   position:relative!important;display:block!important;flex:1 1 0!important;
   width:0!important;min-width:0!important;max-width:100%!important;
   height:100%!important;min-height:0!important;max-height:100%!important;
-  overflow-x:hidden!important;overflow-y:auto!important;
+  overflow-x:auto!important;overflow-y:auto!important;
   overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
-  touch-action:pan-y!important;scroll-behavior:auto!important;
+  touch-action:pan-x pan-y!important;scroll-behavior:auto!important;
 }
 html[data-view-mode="desktop"] .app>main>.page.on,
 html[data-view-mode="mobile"] .app>main>.page.on,
@@ -11687,7 +11687,7 @@ html[data-role="worker"] .app>main>.page.on,
 .app>main>.page.on{
   display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
   height:auto!important;min-height:0!important;max-height:none!important;
-  overflow:visible!important;overscroll-behavior:auto!important;touch-action:pan-y!important;
+  overflow:visible!important;overscroll-behavior:auto!important;touch-action:pan-x pan-y!important;
 }
 html[data-view-mode="desktop"] #list.page.on,html[data-view-mode="mobile"] #list.page.on,
 html[data-view-mode="auto"] #list.page.on,html[data-role="worker"] #list.page.on,#list.page.on{
@@ -11852,7 +11852,8 @@ html[data-ak-zoom-pan="on"] *{
       var scale=window.visualViewport?Number(window.visualViewport.scale||1):1;
       var currentDpr=Number(window.devicePixelRatio||initialDpr);
       var desktopZoom=Math.abs(currentDpr/initialDpr-1)>0.05;
-      var zoomed=(scale>1.02)||desktopZoom||touchPinchZoomed;
+      var desktopMode=root.getAttribute("data-view-mode")==="desktop";
+      var zoomed=desktopMode||(scale>1.02)||desktopZoom||touchPinchZoomed;
       if(zoomed&&!overlayOpen&&!loginOpen)root.setAttribute('data-ak-zoom-pan','on');
       else root.removeAttribute('data-ak-zoom-pan');
     }catch(e){console.error('AK zoom pan mode',e);}
@@ -11971,7 +11972,7 @@ html[data-ak-zoom-pan="on"] .app>aside{
   flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;
   height:100%!important;min-height:0!important;max-height:100%!important;
   overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
-  touch-action:pan-y!important;z-index:100!important;
+  touch-action:pan-x pan-y!important;z-index:100!important;
 }
 html[data-ak-zoom-pan="on"] .app>main{
   position:relative!important;display:block!important;flex:1 1 0!important;
