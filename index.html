@@ -12036,6 +12036,39 @@ html[data-ak-zoom-pan="on"] .app>aside{
   overflow-y:auto!important;overflow-x:hidden!important;
   overscroll-behavior: auto!important;touch-action:pan-y!important;
 }
+
+
+<style id="ak-home-zoom-full-list-v3">
+/* عند التصغير: اجعل الصفحة الرئيسية تتمرر بطول محتواها كاملاً،
+   بدلاً من حصر جدول الطلبات داخل ارتفاع داخلي قد يقطع آخر الصفوف. */
+html[data-ak-zoom-pan="on"] .app>main{
+  overflow-x:auto!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-x:auto!important;overscroll-behavior-y:auto!important;
+  touch-action:pan-x pan-y!important;
+  align-self:stretch!important;
+}
+html[data-ak-zoom-pan="on"] .app>main>#list.page.on{
+  display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+  width:max-content!important;min-width:100%!important;
+  height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow:visible!important;
+}
+html[data-ak-zoom-pan="on"] #list.page.on>#orderHeaderFixed{
+  position:sticky!important;top:0!important;z-index:250!important;
+  flex:0 0 auto!important;
+}
+html[data-ak-zoom-pan="on"] #list.page.on>#orderListCard{
+  display:block!important;flex:0 0 auto!important;
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;
+}
+html[data-ak-zoom-pan="on"] #orderListCard>table{
+  width:900px!important;min-width:900px!important;max-width:none!important;
+  table-layout:fixed!important;
+}
+</style>
 </style>
 </body></html>
 
