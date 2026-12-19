@@ -11901,6 +11901,92 @@ html[data-ak-zoom-pan="on"] #akCameraScannerMenu{
   window.addEventListener('resize',bind,{passive:true});
 })();
 </script>
+
+<style id="ak-home-scroll-stability-v1">
+/* إصلاح الصفحة الرئيسية: إبقاء الرأس والقائمة الجانبية ثابتين حتى عند التكبير،
+   وجعل مساحة المحتوى هي سطح التمرير بدلاً من تحويل الصفحة كلها إلى سطح واحد. */
+html[data-ak-zoom-pan="on"]{
+  width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow:hidden!important;overscroll-behavior:none!important;
+}
+html[data-ak-zoom-pan="on"] body{
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  margin:0!important;overflow:hidden!important;overscroll-behavior:none!important;
+}
+html[data-ak-zoom-pan="on"] #appHeader,
+html[data-ak-zoom-pan="on"] header#appHeader{
+  position:relative!important;top:auto!important;flex:0 0 auto!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+}
+html[data-ak-zoom-pan="on"] body>.app,
+html[data-ak-zoom-pan="on"] .app{
+  display:flex!important;flex:1 1 0!important;flex-direction:row!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;height:0!important;min-height:0!important;max-height:none!important;
+  overflow:hidden!important;
+}
+html[data-ak-zoom-pan="on"] .app>aside{
+  position:relative!important;inset:auto!important;align-self:stretch!important;
+  flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  touch-action:pan-y!important;z-index:100!important;
+}
+html[data-ak-zoom-pan="on"] .app>main{
+  position:relative!important;display:block!important;flex:1 1 0!important;
+  width:0!important;min-width:0!important;max-width:none!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow-x:auto!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+  touch-action:pan-x pan-y!important;scroll-behavior:auto!important;
+}
+html[data-ak-zoom-pan="on"] .app>main>.page.on{
+  display:block!important;box-sizing:border-box!important;width:max-content!important;min-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;touch-action:pan-x pan-y!important;
+}
+html[data-ak-zoom-pan="on"] #list.page.on{
+  display:block!important;width:max-content!important;min-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+}
+html[data-ak-zoom-pan="on"] #orderHeaderFixed{
+  display:block!important;position:sticky!important;top:0!important;z-index:250!important;
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+}
+html[data-ak-zoom-pan="on"] #orderHeaderFixed .order-header-x{
+  width:max-content!important;max-width:none!important;overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;
+}
+html[data-ak-zoom-pan="on"] #orderListCard{
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow-x:auto!important;overflow-y:visible!important;touch-action:pan-x pan-y!important;
+}
+html[data-ak-zoom-pan="on"] #orderListCard>table,
+html[data-ak-zoom-pan="on"] #orderHeaderFixed table{
+  width:900px!important;min-width:900px!important;max-width:none!important;table-layout:fixed!important;
+}
+html[data-ak-zoom-pan="on"] #orderListCard>table>thead{display:none!important}
+html[data-ak-zoom-pan="on"] .ak218-table-scroll,
+html[data-ak-zoom-pan="on"] .transfer-table-wrap,
+html[data-ak-zoom-pan="on"] .pdf-import-table-wrap{
+  max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;
+}
+@media(max-width:650px){
+  html[data-ak-zoom-pan="on"] .app>aside{
+    flex:0 0 135px!important;width:135px!important;min-width:135px!important;max-width:135px!important;
+  }
+  html[data-ak-zoom-pan="on"] .app>main{padding:7px!important}
+}
+html[data-ak-zoom-pan="on"] #appHeader,
+html[data-ak-zoom-pan="on"] .app,
+html[data-ak-zoom-pan="on"] .app>aside,
+html[data-ak-zoom-pan="on"] .app>main,
+html[data-ak-zoom-pan="on"] .app>main>.page.on{
+  overflow-anchor:none!important;
+}
+</style>
 </body></html>
 
 
