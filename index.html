@@ -11853,7 +11853,14 @@ html[data-ak-zoom-pan="on"] *{
       var currentDpr=Number(window.devicePixelRatio||initialDpr);
       var desktopZoom=Math.abs(currentDpr/initialDpr-1)>0.05;
       var desktopMode=root.getAttribute("data-view-mode")==="desktop";
-      var zoomed=desktopMode||(scale>1.02)||desktopZoom||touchPinchZoomed;
+      /* Tablets with touch input use the proven free-pan layout even at native zoom.
+         Keep phones and non-touch desktop computers on their existing layout. */
+      var tabletTouch=false;
+      try{
+        tabletTouch=!!(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches&&
+          window.screen&&Math.min(Number(window.screen.width||0),Number(window.screen.height||0))>=600);
+      }catch(_){}
+      var zoomed=desktopMode||tabletTouch||(scale>1.02)||desktopZoom||touchPinchZoomed;
       if(zoomed&&!overlayOpen&&!loginOpen)root.setAttribute('data-ak-zoom-pan','on');
       else root.removeAttribute('data-ak-zoom-pan');
     }catch(e){console.error('AK zoom pan mode',e);}
