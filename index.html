@@ -5168,7 +5168,15 @@ function openOrder(id){
    }else{
      // Keep the owner's established responsive layout unchanged.
      const mode=root.getAttribute('data-view-mode')||'auto';
-     const desktopMode=(mode==='desktop'&&window.innerWidth>650);
+     var tabletTouch=false;
+     try{
+       tabletTouch=!!(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches&&
+         window.screen&&Math.min(Number(window.screen.width||0),Number(window.screen.height||0))>=600);
+     }catch(_){}
+     const desktopMode=(mode==='desktop'&&window.innerWidth>650)||tabletTouch;
+     const ownerSidebar=document.querySelector('.app > aside');
+     const ownerSidebarWidth=ownerSidebar?Math.ceil(ownerSidebar.getBoundingClientRect().width):210;
+     const ownerSidebarOffset=ownerSidebarWidth>0?ownerSidebarWidth:210;
      _drawer.style.setProperty('position','fixed','important');
      _drawer.style.setProperty('inset','0','important');
      _drawer.style.setProperty('top','0','important');
@@ -5177,11 +5185,11 @@ function openOrder(id){
      _drawer.style.setProperty('left','0','important');
      if(desktopMode){
        if(isFr){
-         _drawer.style.setProperty('left','210px','important');
+         _drawer.style.setProperty('left',ownerSidebarOffset+'px','important');
          _drawer.style.setProperty('right','0','important');
        }else{
          _drawer.style.setProperty('left','0','important');
-         _drawer.style.setProperty('right','210px','important');
+         _drawer.style.setProperty('right',ownerSidebarOffset+'px','important');
        }
        _drawer.style.setProperty('width','auto','important');
        _drawer.style.setProperty('min-width','0','important');
