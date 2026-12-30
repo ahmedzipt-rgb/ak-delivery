@@ -4207,8 +4207,14 @@ function updateReturnRequestCount(){
  let te=document.getElementById('deliveryTransferCount');
  if(te){
    if(session.role==='worker'){
-     // يعرض فقط الطلبات التي أرسلها المالك لهذا الموزع ولم يؤكد استلامها بعد.
-     te.textContent=(db.deliveryTransfers||[]).filter(t=>!t.deletedAt&&t.status==='sent'&&String(t.workerId)===String(session.workerId)).length;
+     // يجب أن يطابق العداد قائمة «طلبات في الانتظار»؛ لا نحتسب سجلاً بلا طلب صالح أو طلباً تم تسليمه.
+     te.textContent=(db.deliveryTransfers||[]).filter(t=>{
+       if(!t||t.deletedAt||t.status!=='sent'||String(t.workerId)!==String(session.workerId))return false;
+       const o=(db.orders||[]).find(x=>x&&String(x.id)===String(t.orderId)&&!x.deletedAt&&!x.duplicateHidden);
+       if(!o||o.status==='تم التسليم'||!workerCanSeeOrder(o,session.workerId))return false;
+       const latest=latestDeliveryTransferForOrder(t.orderId);
+       return !!latest&&String(latest.id)===String(t.id)&&String(latest.workerId)===String(session.workerId);
+     }).length;
    }else{
      // لدى المالك: جميع الطلبات الموجودة في مرحلة في الطريق، سواء أُسندت للموزع أم ما زالت جاهزة للإرسال.
      te.textContent=db.orders.filter(o=>!o.deletedAt&&!o.duplicateHidden&&o.status==='في الطريق').length;
