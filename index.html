@@ -5799,6 +5799,8 @@ async function sendOrderToWorker(orderId){
  if(!o.worker)return alert('يجب إسناد الطلب إلى موزع أولاً');
  const w=db.workers.find(x=>String(x.id)===String(o.worker)&&!x.deletedAt);
  if(!w)return alert('الموزع غير موجود أو محذوف');
+ const batch=activeDeliveryBatchForOrder(o.id);
+ if(batch)return alert(batch.status==='received'?'هذا الطلب سبق تأكيد استلامه ضمن حزمة توزيع':'هذا الطلب موجود بالفعل ضمن حزمة توزيع بانتظار التأكيد');
  const old=latestDeliveryTransferForOrder(o.id);
  if(old)return alert(old.status==='received'?'هذا الطلب استلمه الموزع بالفعل':'هذا الطلب أُرسل للموزع بالفعل وينتظر التأكيد');
 
@@ -5821,8 +5823,13 @@ async function confirmOrderReceipt(transferId){
  if(!t)return alert('سجل الإرسال غير موجود');
  if(String(t.workerId)!==String(session.workerId))return alert('هذا الطلب ليس مخصصاً لحسابك');
  if(t.status==='received')return alert('تم تأكيد استلام هذا الطلب سابقاً');
+ if(t.status!=='sent')return alert('هذا الإرسال لم يعد نشطاً، يرجى تحديث الصفحة');
+ const latest=latestDeliveryTransferForOrder(t.orderId);
+ if(!latest||String(latest.id)!==String(t.id))return alert('هذا الإرسال قديم أو استُبدل بإرسال أحدث، لن يتم تأكيده');
  const o=db.orders.find(x=>String(x.id)===String(t.orderId)&&!x.deletedAt);
  if(!o)return alert('الطلب غير موجود');
+ if(o.status==='تم التسليم')return alert('هذا الطلب مسجل بأنه تم تسليمه للزبون، لذلك لن نغيّر حالته أو نكرر استلامه');
+ if(activeDeliveryBatchForOrder(o.id))return alert('هذا الطلب مرتبط بحزمة توزيع؛ لا يمكن تأكيده من سجل إرسال فردي');
 
  if(!confirm('تأكيد استلام الطلب '+formatSeq(o.seq)+'؟'))return;
  const now=isoNow(), label=tm();
@@ -5885,6 +5892,20 @@ function renderDeliveryTransferControls(o){
 
 function ensureDeliveryBatches(){
  if(!Array.isArray(db.deliveryBatches))db.deliveryBatches=[];
+}
+// يمنع إعادة إرسال الطلب نفسه عبر مسار فردي أو ضمن حزمة بعد تسجيل إرساله/استلامه.
+function activeDeliveryBatchForOrder(orderId){
+ ensureDeliveryBatches();
+ return (db.deliveryBatches||[]).find(b=>b&&!b.deletedAt&&
+   (b.status==='sent'||b.status==='received')&&
+   (String(b.id)===String((db.orders||[]).find(o=>o&&String(o.id)===String(orderId))?.deliveryBatchId||'')||
+    (Array.isArray(b.orderIds)&&b.orderIds.some(id=>String(id)===String(orderId)))))||null;
+}
+function hasActiveDeliveryDispatch(orderId){
+ const batch=activeDeliveryBatchForOrder(orderId);
+ if(batch)return true;
+ const transfer=latestDeliveryTransferForOrder(orderId);
+ return !!transfer&&(transfer.status==='sent'||transfer.status==='received');
 }
 
 function renderDeliveryBatches(){
@@ -5954,7 +5975,8 @@ async function createDeliveryBatches(){
    !o.deletedAt &&
    o.status==='قيد التوزيع' &&
    o.worker &&
-   !o.deliveryBatchId
+   !o.deliveryBatchId &&
+   !hasActiveDeliveryDispatch(o.id)
  );
  if(!eligible.length)return alert('لا توجد طلبات جديدة مسندة إلى موزع لإرسالها كحزمة');
 
@@ -6006,8 +6028,10 @@ async function confirmDeliveryBatchReceived(batchId){
  const b=db.deliveryBatches.find(x=>String(x.id)===String(batchId));if(!b)return;
  if(String(b.workerId)!==String(session.workerId))return alert('هذه الحزمة ليست مخصصة لحسابك');
  if(b.status==='received')return alert('تم تأكيد استلام هذه الحزمة سابقاً');
+ if(b.status!=='sent')return alert('هذه الحزمة لم تعد في حالة انتظار، يرجى تحديث الصفحة');
 
  const ids=(b.orderIds||[]).map(String);
+ if(!ids.length)return alert('هذه الحزمة لا تحتوي على طلبات قابلة للتأكيد');
  if(!confirm('تأكيد استلام الحزمة كاملة وعددها '+ids.length+' طلبات؟'))return;
 
  const now=isoNow(), label=tm();
@@ -6018,7 +6042,7 @@ async function confirmDeliveryBatchReceived(batchId){
  b.modifiedBy=actorName();
 
  for(const o of db.orders){
-   if(ids.includes(String(o.id))){
+   if(ids.includes(String(o.id))&&!o.deletedAt&&o.status!=='تم التسليم'&&!o.deliveryReceivedAt){
      o.deliveryReceivedAt=label;
      appendOrderHistory(o,'أكد الموزع استلام الطلب ضمن الحزمة '+(b.code||b.id));
    }
