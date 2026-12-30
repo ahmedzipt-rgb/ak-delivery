@@ -8419,6 +8419,9 @@ function ak212CloudFinalBlocksLocal(remote,targetStatus){
     if(remote.status==='مرتجع'&&remote.returnCompletedAt&&targetStatus==='طلب رجوع')return true;
     if(remote.deliveryReceivedAt&&targetStatus==='في الطريق')return true;
     if(remote.status==='تم التسليم'&&targetStatus!=='تم التسليم'){
+      // لا نسمح لنسخة الموزع المحلية القديمة بإرجاع طلب سلّمه المالك،
+      // حتى لو لم تكن تسوية المالك قد وصلت بعد إلى جهاز الموزع.
+      if(session&&session.role==='worker')return true;
       const locked=(db.settlements||[]).some(st=>st&&!st.deletedAt&&!st.duplicateHidden&&
         (st.confirmedAt||st.confirmedByWorker||st.status==='confirmed')&&
         (st.orderIds||[]).map(String).includes(String(remote.id)));
