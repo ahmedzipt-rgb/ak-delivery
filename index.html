@@ -5720,7 +5720,8 @@ function renderDeliveryTransfers(){
      .filter(t=>{
        if(!t||t.deletedAt||t.status!=='sent'||String(t.workerId)!==String(session.workerId))return false;
        const o=db.orders.find(x=>String(x.id)===String(t.orderId)&&!x.deletedAt&&!x.duplicateHidden);
-       if(!o||!workerCanSeeOrder(o,session.workerId))return false;
+       // لا نعرض الطلب المكتمل في قائمة انتظار الاستلام، مع الإبقاء على سجل الإرسال كما هو.
+       if(!o||o.status==='تم التسليم'||!workerCanSeeOrder(o,session.workerId))return false;
        const latest=latestDeliveryTransferForOrder(t.orderId);
        return !!latest&&String(latest.id)===String(t.id)&&String(latest.workerId)===String(session.workerId);
      })
